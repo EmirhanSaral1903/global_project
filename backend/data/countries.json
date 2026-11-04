@@ -1,0 +1,4305 @@
+{
+  "AFG": {
+    "name": "Afghanistan",
+    "official_name": "افغانستان",
+    "capital": [
+      "Kabul"
+    ],
+    "population": 40218234,
+    "area_km2": 652230,
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Flag_of_the_Taliban.svg",
+    "flag_alt": "",
+    "borders": [
+      "IRN",
+      "PAK",
+      "TKM",
+      "UZB",
+      "TJK",
+      "CHN"
+    ]
+  },
+  "ALA": {
+    "name": "Åland Islands",
+    "official_name": "Åland",
+    "capital": [
+      "Mariehamn"
+    ],
+    "population": 28875,
+    "area_km2": 1580,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/ax.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "ALB": {
+    "name": "Albania",
+    "official_name": "Shqipëria",
+    "capital": [
+      "Tirana"
+    ],
+    "population": 2837743,
+    "area_km2": 28748,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/al.svg",
+    "flag_alt": "",
+    "borders": [
+      "MNE",
+      "GRC",
+      "MKD",
+      "UNK"
+    ]
+  },
+  "DZA": {
+    "name": "Algeria",
+    "official_name": "الجزائر",
+    "capital": [
+      "Algiers"
+    ],
+    "population": 44700000,
+    "area_km2": 2381741,
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "flag_url": "https://flagcdn.com/dz.svg",
+    "flag_alt": "",
+    "borders": [
+      "TUN",
+      "LBY",
+      "NER",
+      "ESH",
+      "MRT",
+      "MLI",
+      "MAR"
+    ]
+  },
+  "ASM": {
+    "name": "American Samoa",
+    "official_name": "American Samoa",
+    "capital": [
+      "Pago Pago"
+    ],
+    "population": 55197,
+    "area_km2": 199,
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "flag_url": "https://flagcdn.com/as.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "AND": {
+    "name": "Andorra",
+    "official_name": "Andorra",
+    "capital": [
+      "Andorra la Vella"
+    ],
+    "population": 77265,
+    "area_km2": 468,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/ad.svg",
+    "flag_alt": "",
+    "borders": [
+      "FRA",
+      "ESP"
+    ]
+  },
+  "AGO": {
+    "name": "Angola",
+    "official_name": "Angola",
+    "capital": [
+      "Luanda"
+    ],
+    "population": 32866268,
+    "area_km2": 1246700,
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag_url": "https://flagcdn.com/ao.svg",
+    "flag_alt": "",
+    "borders": [
+      "COG",
+      "COD",
+      "ZMB",
+      "NAM"
+    ]
+  },
+  "AIA": {
+    "name": "Anguilla",
+    "official_name": "Anguilla",
+    "capital": [
+      "The Valley"
+    ],
+    "population": 13452,
+    "area_km2": 91,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/ai.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "ATA": {
+    "name": "Antarctica",
+    "official_name": "Antarctica",
+    "capital": [],
+    "population": 1000,
+    "area_km2": 14000000,
+    "region": "Polar",
+    "subregion": "Antarctica",
+    "flag_url": "https://flagcdn.com/aq.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "ATG": {
+    "name": "Antigua and Barbuda",
+    "official_name": "Antigua and Barbuda",
+    "capital": [
+      "Saint John's"
+    ],
+    "population": 97928,
+    "area_km2": 442,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/ag.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "ARG": {
+    "name": "Argentina",
+    "official_name": "Argentina",
+    "capital": [
+      "Buenos Aires"
+    ],
+    "population": 45376763,
+    "area_km2": 2780400,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/ar.svg",
+    "flag_alt": "",
+    "borders": [
+      "BOL",
+      "BRA",
+      "CHL",
+      "PRY",
+      "URY"
+    ]
+  },
+  "ARM": {
+    "name": "Armenia",
+    "official_name": "Հայաստան",
+    "capital": [
+      "Yerevan"
+    ],
+    "population": 2963234,
+    "area_km2": 29743,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/am.svg",
+    "flag_alt": "",
+    "borders": [
+      "AZE",
+      "GEO",
+      "IRN",
+      "TUR"
+    ]
+  },
+  "ABW": {
+    "name": "Aruba",
+    "official_name": "Aruba",
+    "capital": [
+      "Oranjestad"
+    ],
+    "population": 106766,
+    "area_km2": 180,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/aw.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "AUS": {
+    "name": "Australia",
+    "official_name": "Australia",
+    "capital": [
+      "Canberra"
+    ],
+    "population": 25687041,
+    "area_km2": 7692024,
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "flag_url": "https://flagcdn.com/au.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "AUT": {
+    "name": "Austria",
+    "official_name": "Österreich",
+    "capital": [
+      "Vienna"
+    ],
+    "population": 8917205,
+    "area_km2": 83871,
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag_url": "https://flagcdn.com/at.svg",
+    "flag_alt": "",
+    "borders": [
+      "CZE",
+      "DEU",
+      "HUN",
+      "ITA",
+      "LIE",
+      "SVK",
+      "SVN",
+      "CHE"
+    ]
+  },
+  "AZE": {
+    "name": "Azerbaijan",
+    "official_name": "Azərbaycan",
+    "capital": [
+      "Baku"
+    ],
+    "population": 10110116,
+    "area_km2": 86600,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/az.svg",
+    "flag_alt": "",
+    "borders": [
+      "ARM",
+      "GEO",
+      "IRN",
+      "RUS",
+      "TUR"
+    ]
+  },
+  "BHS": {
+    "name": "Bahamas",
+    "official_name": "Bahamas",
+    "capital": [
+      "Nassau"
+    ],
+    "population": 393248,
+    "area_km2": 13943,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/bs.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "BHR": {
+    "name": "Bahrain",
+    "official_name": "‏البحرين",
+    "capital": [
+      "Manama"
+    ],
+    "population": 1701583,
+    "area_km2": 765,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/bh.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "BGD": {
+    "name": "Bangladesh",
+    "official_name": "Bangladesh",
+    "capital": [
+      "Dhaka"
+    ],
+    "population": 164689383,
+    "area_km2": 147570,
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag_url": "https://flagcdn.com/bd.svg",
+    "flag_alt": "",
+    "borders": [
+      "MMR",
+      "IND"
+    ]
+  },
+  "BRB": {
+    "name": "Barbados",
+    "official_name": "Barbados",
+    "capital": [
+      "Bridgetown"
+    ],
+    "population": 287371,
+    "area_km2": 430,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/bb.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "BLR": {
+    "name": "Belarus",
+    "official_name": "Белару́сь",
+    "capital": [
+      "Minsk"
+    ],
+    "population": 9398861,
+    "area_km2": 207600,
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "flag_url": "https://flagcdn.com/by.svg",
+    "flag_alt": "",
+    "borders": [
+      "LVA",
+      "LTU",
+      "POL",
+      "RUS",
+      "UKR"
+    ]
+  },
+  "BEL": {
+    "name": "Belgium",
+    "official_name": "België",
+    "capital": [
+      "Brussels"
+    ],
+    "population": 11555997,
+    "area_km2": 30528,
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "flag_url": "https://flagcdn.com/be.svg",
+    "flag_alt": "",
+    "borders": [
+      "FRA",
+      "DEU",
+      "LUX",
+      "NLD"
+    ]
+  },
+  "BLZ": {
+    "name": "Belize",
+    "official_name": "Belize",
+    "capital": [
+      "Belmopan"
+    ],
+    "population": 397621,
+    "area_km2": 22966,
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag_url": "https://flagcdn.com/bz.svg",
+    "flag_alt": "",
+    "borders": [
+      "GTM",
+      "MEX"
+    ]
+  },
+  "BEN": {
+    "name": "Benin",
+    "official_name": "Bénin",
+    "capital": [
+      "Porto-Novo"
+    ],
+    "population": 12123198,
+    "area_km2": 112622,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/bj.svg",
+    "flag_alt": "",
+    "borders": [
+      "BFA",
+      "NER",
+      "NGA",
+      "TGO"
+    ]
+  },
+  "BMU": {
+    "name": "Bermuda",
+    "official_name": "Bermuda",
+    "capital": [
+      "Hamilton"
+    ],
+    "population": 63903,
+    "area_km2": 54,
+    "region": "Americas",
+    "subregion": "Northern America",
+    "flag_url": "https://flagcdn.com/bm.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "BTN": {
+    "name": "Bhutan",
+    "official_name": "ʼbrug-yul",
+    "capital": [
+      "Thimphu"
+    ],
+    "population": 771612,
+    "area_km2": 38394,
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag_url": "https://flagcdn.com/bt.svg",
+    "flag_alt": "",
+    "borders": [
+      "CHN",
+      "IND"
+    ]
+  },
+  "BOL": {
+    "name": "Bolivia (Plurinational State of)",
+    "official_name": "Bolivia",
+    "capital": [
+      "Sucre"
+    ],
+    "population": 11673029,
+    "area_km2": 1098581,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/bo.svg",
+    "flag_alt": "",
+    "borders": [
+      "ARG",
+      "BRA",
+      "CHL",
+      "PRY",
+      "PER"
+    ]
+  },
+  "BES": {
+    "name": "Bonaire, Sint Eustatius and Saba",
+    "official_name": "Bonaire",
+    "capital": [
+      "Kralendijk"
+    ],
+    "population": 17408,
+    "area_km2": 294,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/bq.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "BIH": {
+    "name": "Bosnia and Herzegovina",
+    "official_name": "Bosna i Hercegovina",
+    "capital": [
+      "Sarajevo"
+    ],
+    "population": 3280815,
+    "area_km2": 51209,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/ba.svg",
+    "flag_alt": "",
+    "borders": [
+      "HRV",
+      "MNE",
+      "SRB"
+    ]
+  },
+  "BWA": {
+    "name": "Botswana",
+    "official_name": "Botswana",
+    "capital": [
+      "Gaborone"
+    ],
+    "population": 2351625,
+    "area_km2": 582000,
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "flag_url": "https://flagcdn.com/bw.svg",
+    "flag_alt": "",
+    "borders": [
+      "NAM",
+      "ZAF",
+      "ZMB",
+      "ZWE"
+    ]
+  },
+  "BVT": {
+    "name": "Bouvet Island",
+    "official_name": "Bouvetøya",
+    "capital": [],
+    "population": 0,
+    "area_km2": 49,
+    "region": "Antarctic Ocean",
+    "subregion": "South Antarctic Ocean",
+    "flag_url": "https://flagcdn.com/bv.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "BRA": {
+    "name": "Brazil",
+    "official_name": "Brasil",
+    "capital": [
+      "Brasília"
+    ],
+    "population": 212559409,
+    "area_km2": 8515767,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/br.svg",
+    "flag_alt": "",
+    "borders": [
+      "ARG",
+      "BOL",
+      "COL",
+      "FRA",
+      "GUF",
+      "GUY",
+      "PRY",
+      "PER",
+      "SUR",
+      "URY",
+      "VEN"
+    ]
+  },
+  "IOT": {
+    "name": "British Indian Ocean Territory",
+    "official_name": "British Indian Ocean Territory",
+    "capital": [
+      "Diego Garcia"
+    ],
+    "population": 3000,
+    "area_km2": 60,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/io.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "UMI": {
+    "name": "United States Minor Outlying Islands",
+    "official_name": "United States Minor Outlying Islands",
+    "capital": [],
+    "population": 300,
+    "area_km2": 0,
+    "region": "Americas",
+    "subregion": "Northern America",
+    "flag_url": "https://flagcdn.com/um.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "VGB": {
+    "name": "Virgin Islands (British)",
+    "official_name": "British Virgin Islands",
+    "capital": [
+      "Road Town"
+    ],
+    "population": 30237,
+    "area_km2": 151,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/vg.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "VIR": {
+    "name": "Virgin Islands (U.S.)",
+    "official_name": "Virgin Islands of the United States",
+    "capital": [
+      "Charlotte Amalie"
+    ],
+    "population": 106290,
+    "area_km2": 346.36,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/vi.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "BRN": {
+    "name": "Brunei Darussalam",
+    "official_name": "Negara Brunei Darussalam",
+    "capital": [
+      "Bandar Seri Begawan"
+    ],
+    "population": 437483,
+    "area_km2": 5765,
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag_url": "https://flagcdn.com/bn.svg",
+    "flag_alt": "",
+    "borders": [
+      "MYS"
+    ]
+  },
+  "BGR": {
+    "name": "Bulgaria",
+    "official_name": "България",
+    "capital": [
+      "Sofia"
+    ],
+    "population": 6927288,
+    "area_km2": 110879,
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "flag_url": "https://flagcdn.com/bg.svg",
+    "flag_alt": "",
+    "borders": [
+      "GRC",
+      "MKD",
+      "ROU",
+      "SRB",
+      "TUR"
+    ]
+  },
+  "BFA": {
+    "name": "Burkina Faso",
+    "official_name": "Burkina Faso",
+    "capital": [
+      "Ouagadougou"
+    ],
+    "population": 20903278,
+    "area_km2": 272967,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/bf.svg",
+    "flag_alt": "",
+    "borders": [
+      "BEN",
+      "CIV",
+      "GHA",
+      "MLI",
+      "NER",
+      "TGO"
+    ]
+  },
+  "BDI": {
+    "name": "Burundi",
+    "official_name": "Burundi",
+    "capital": [
+      "Gitega"
+    ],
+    "population": 11890781,
+    "area_km2": 27834,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/bi.svg",
+    "flag_alt": "",
+    "borders": [
+      "COD",
+      "RWA",
+      "TZA"
+    ]
+  },
+  "KHM": {
+    "name": "Cambodia",
+    "official_name": "Kâmpŭchéa",
+    "capital": [
+      "Phnom Penh"
+    ],
+    "population": 16718971,
+    "area_km2": 181035,
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag_url": "https://flagcdn.com/kh.svg",
+    "flag_alt": "",
+    "borders": [
+      "LAO",
+      "THA",
+      "VNM"
+    ]
+  },
+  "CMR": {
+    "name": "Cameroon",
+    "official_name": "Cameroon",
+    "capital": [
+      "Yaoundé"
+    ],
+    "population": 26545864,
+    "area_km2": 475442,
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag_url": "https://flagcdn.com/cm.svg",
+    "flag_alt": "",
+    "borders": [
+      "CAF",
+      "TCD",
+      "COG",
+      "GNQ",
+      "GAB",
+      "NGA"
+    ]
+  },
+  "CAN": {
+    "name": "Canada",
+    "official_name": "Canada",
+    "capital": [
+      "Ottawa"
+    ],
+    "population": 38005238,
+    "area_km2": 9984670,
+    "region": "Americas",
+    "subregion": "Northern America",
+    "flag_url": "https://flagcdn.com/ca.svg",
+    "flag_alt": "",
+    "borders": [
+      "USA"
+    ]
+  },
+  "CPV": {
+    "name": "Cabo Verde",
+    "official_name": "Cabo Verde",
+    "capital": [
+      "Praia"
+    ],
+    "population": 555988,
+    "area_km2": 4033,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/cv.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "CYM": {
+    "name": "Cayman Islands",
+    "official_name": "Cayman Islands",
+    "capital": [
+      "George Town"
+    ],
+    "population": 65720,
+    "area_km2": 264,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/ky.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "CAF": {
+    "name": "Central African Republic",
+    "official_name": "Ködörösêse tî Bêafrîka",
+    "capital": [
+      "Bangui"
+    ],
+    "population": 4829764,
+    "area_km2": 622984,
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag_url": "https://flagcdn.com/cf.svg",
+    "flag_alt": "",
+    "borders": [
+      "CMR",
+      "TCD",
+      "COD",
+      "COG",
+      "SSD",
+      "SDN"
+    ]
+  },
+  "TCD": {
+    "name": "Chad",
+    "official_name": "Tchad",
+    "capital": [
+      "N'Djamena"
+    ],
+    "population": 16425859,
+    "area_km2": 1284000,
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag_url": "https://flagcdn.com/td.svg",
+    "flag_alt": "",
+    "borders": [
+      "CMR",
+      "CAF",
+      "LBY",
+      "NER",
+      "NGA",
+      "SDN"
+    ]
+  },
+  "CHL": {
+    "name": "Chile",
+    "official_name": "Chile",
+    "capital": [
+      "Santiago"
+    ],
+    "population": 19116209,
+    "area_km2": 756102,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/cl.svg",
+    "flag_alt": "",
+    "borders": [
+      "ARG",
+      "BOL",
+      "PER"
+    ]
+  },
+  "CHN": {
+    "name": "China",
+    "official_name": "中国",
+    "capital": [
+      "Beijing"
+    ],
+    "population": 1402112000,
+    "area_km2": 9640011,
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "flag_url": "https://flagcdn.com/cn.svg",
+    "flag_alt": "",
+    "borders": [
+      "AFG",
+      "BTN",
+      "MMR",
+      "HKG",
+      "IND",
+      "KAZ",
+      "PRK",
+      "KGZ",
+      "LAO",
+      "MAC",
+      "MNG",
+      "PAK",
+      "RUS",
+      "TJK",
+      "VNM",
+      "NPL"
+    ]
+  },
+  "CXR": {
+    "name": "Christmas Island",
+    "official_name": "Christmas Island",
+    "capital": [
+      "Flying Fish Cove"
+    ],
+    "population": 2072,
+    "area_km2": 135,
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "flag_url": "https://flagcdn.com/cx.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "CCK": {
+    "name": "Cocos (Keeling) Islands",
+    "official_name": "Cocos (Keeling) Islands",
+    "capital": [
+      "West Island"
+    ],
+    "population": 550,
+    "area_km2": 14,
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "flag_url": "https://flagcdn.com/cc.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "COL": {
+    "name": "Colombia",
+    "official_name": "Colombia",
+    "capital": [
+      "Bogotá"
+    ],
+    "population": 50882884,
+    "area_km2": 1141748,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/co.svg",
+    "flag_alt": "",
+    "borders": [
+      "BRA",
+      "ECU",
+      "PAN",
+      "PER",
+      "VEN"
+    ]
+  },
+  "COM": {
+    "name": "Comoros",
+    "official_name": "Komori",
+    "capital": [
+      "Moroni"
+    ],
+    "population": 869595,
+    "area_km2": 1862,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/km.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "COG": {
+    "name": "Congo",
+    "official_name": "République du Congo",
+    "capital": [
+      "Brazzaville"
+    ],
+    "population": 5518092,
+    "area_km2": 342000,
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag_url": "https://flagcdn.com/cg.svg",
+    "flag_alt": "",
+    "borders": [
+      "AGO",
+      "CMR",
+      "CAF",
+      "COD",
+      "GAB"
+    ]
+  },
+  "COD": {
+    "name": "Congo (Democratic Republic of the)",
+    "official_name": "République démocratique du Congo",
+    "capital": [
+      "Kinshasa"
+    ],
+    "population": 89561404,
+    "area_km2": 2344858,
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag_url": "https://flagcdn.com/cd.svg",
+    "flag_alt": "",
+    "borders": [
+      "AGO",
+      "BDI",
+      "CAF",
+      "COG",
+      "RWA",
+      "SSD",
+      "TZA",
+      "UGA",
+      "ZMB"
+    ]
+  },
+  "COK": {
+    "name": "Cook Islands",
+    "official_name": "Cook Islands",
+    "capital": [
+      "Avarua"
+    ],
+    "population": 18100,
+    "area_km2": 236,
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "flag_url": "https://flagcdn.com/ck.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "CRI": {
+    "name": "Costa Rica",
+    "official_name": "Costa Rica",
+    "capital": [
+      "San José"
+    ],
+    "population": 5094114,
+    "area_km2": 51100,
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag_url": "https://flagcdn.com/cr.svg",
+    "flag_alt": "",
+    "borders": [
+      "NIC",
+      "PAN"
+    ]
+  },
+  "HRV": {
+    "name": "Croatia",
+    "official_name": "Hrvatska",
+    "capital": [
+      "Zagreb"
+    ],
+    "population": 4047200,
+    "area_km2": 56594,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/hr.svg",
+    "flag_alt": "",
+    "borders": [
+      "BIH",
+      "HUN",
+      "MNE",
+      "SRB",
+      "SVN"
+    ]
+  },
+  "CUB": {
+    "name": "Cuba",
+    "official_name": "Cuba",
+    "capital": [
+      "Havana"
+    ],
+    "population": 11326616,
+    "area_km2": 109884,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/cu.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "CUW": {
+    "name": "Curaçao",
+    "official_name": "Curaçao",
+    "capital": [
+      "Willemstad"
+    ],
+    "population": 155014,
+    "area_km2": 444,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/cw.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "CYP": {
+    "name": "Cyprus",
+    "official_name": "Κύπρος",
+    "capital": [
+      "Nicosia"
+    ],
+    "population": 1207361,
+    "area_km2": 9251,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/cy.svg",
+    "flag_alt": "",
+    "borders": [
+      "GBR"
+    ]
+  },
+  "CZE": {
+    "name": "Czech Republic",
+    "official_name": "Česká republika",
+    "capital": [
+      "Prague"
+    ],
+    "population": 10698896,
+    "area_km2": 78865,
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag_url": "https://flagcdn.com/cz.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "DNK": {
+    "name": "Denmark",
+    "official_name": "Danmark",
+    "capital": [
+      "Copenhagen"
+    ],
+    "population": 5831404,
+    "area_km2": 43094,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/dk.svg",
+    "flag_alt": "",
+    "borders": [
+      "DEU"
+    ]
+  },
+  "DJI": {
+    "name": "Djibouti",
+    "official_name": "Djibouti",
+    "capital": [
+      "Djibouti"
+    ],
+    "population": 988002,
+    "area_km2": 23200,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/dj.svg",
+    "flag_alt": "",
+    "borders": [
+      "ERI",
+      "ETH",
+      "SOM"
+    ]
+  },
+  "DMA": {
+    "name": "Dominica",
+    "official_name": "Dominica",
+    "capital": [
+      "Roseau"
+    ],
+    "population": 71991,
+    "area_km2": 751,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/dm.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "DOM": {
+    "name": "Dominican Republic",
+    "official_name": "República Dominicana",
+    "capital": [
+      "Santo Domingo"
+    ],
+    "population": 10847904,
+    "area_km2": 48671,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/do.svg",
+    "flag_alt": "",
+    "borders": [
+      "HTI"
+    ]
+  },
+  "ECU": {
+    "name": "Ecuador",
+    "official_name": "Ecuador",
+    "capital": [
+      "Quito"
+    ],
+    "population": 17643060,
+    "area_km2": 276841,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/ec.svg",
+    "flag_alt": "",
+    "borders": [
+      "COL",
+      "PER"
+    ]
+  },
+  "EGY": {
+    "name": "Egypt",
+    "official_name": "مصر‎",
+    "capital": [
+      "Cairo"
+    ],
+    "population": 102334403,
+    "area_km2": 1002450,
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "flag_url": "https://flagcdn.com/eg.svg",
+    "flag_alt": "",
+    "borders": [
+      "ISR",
+      "LBY",
+      "SDN"
+    ]
+  },
+  "SLV": {
+    "name": "El Salvador",
+    "official_name": "El Salvador",
+    "capital": [
+      "San Salvador"
+    ],
+    "population": 6486201,
+    "area_km2": 21041,
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag_url": "https://flagcdn.com/sv.svg",
+    "flag_alt": "",
+    "borders": [
+      "GTM",
+      "HND"
+    ]
+  },
+  "GNQ": {
+    "name": "Equatorial Guinea",
+    "official_name": "Guinea Ecuatorial",
+    "capital": [
+      "Malabo"
+    ],
+    "population": 1402985,
+    "area_km2": 28051,
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag_url": "https://flagcdn.com/gq.svg",
+    "flag_alt": "",
+    "borders": [
+      "CMR",
+      "GAB"
+    ]
+  },
+  "ERI": {
+    "name": "Eritrea",
+    "official_name": "ኤርትራ",
+    "capital": [
+      "Asmara"
+    ],
+    "population": 5352000,
+    "area_km2": 117600,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/er.svg",
+    "flag_alt": "",
+    "borders": [
+      "DJI",
+      "ETH",
+      "SDN"
+    ]
+  },
+  "EST": {
+    "name": "Estonia",
+    "official_name": "Eesti",
+    "capital": [
+      "Tallinn"
+    ],
+    "population": 1331057,
+    "area_km2": 45227,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/ee.svg",
+    "flag_alt": "",
+    "borders": [
+      "LVA",
+      "RUS"
+    ]
+  },
+  "ETH": {
+    "name": "Ethiopia",
+    "official_name": "ኢትዮጵያ",
+    "capital": [
+      "Addis Ababa"
+    ],
+    "population": 114963583,
+    "area_km2": 1104300,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/et.svg",
+    "flag_alt": "",
+    "borders": [
+      "DJI",
+      "ERI",
+      "KEN",
+      "SOM",
+      "SSD",
+      "SDN"
+    ]
+  },
+  "FLK": {
+    "name": "Falkland Islands (Malvinas)",
+    "official_name": "Falkland Islands",
+    "capital": [
+      "Stanley"
+    ],
+    "population": 2563,
+    "area_km2": 12173,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/fk.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "FRO": {
+    "name": "Faroe Islands",
+    "official_name": "Føroyar",
+    "capital": [
+      "Tórshavn"
+    ],
+    "population": 48865,
+    "area_km2": 1393,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/fo.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "FJI": {
+    "name": "Fiji",
+    "official_name": "Fiji",
+    "capital": [
+      "Suva"
+    ],
+    "population": 896444,
+    "area_km2": 18272,
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "flag_url": "https://flagcdn.com/fj.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "FIN": {
+    "name": "Finland",
+    "official_name": "Suomi",
+    "capital": [
+      "Helsinki"
+    ],
+    "population": 5530719,
+    "area_km2": 338424,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/fi.svg",
+    "flag_alt": "",
+    "borders": [
+      "NOR",
+      "SWE",
+      "RUS"
+    ]
+  },
+  "FRA": {
+    "name": "France",
+    "official_name": "France",
+    "capital": [
+      "Paris"
+    ],
+    "population": 67391582,
+    "area_km2": 640679,
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "flag_url": "https://flagcdn.com/fr.svg",
+    "flag_alt": "",
+    "borders": [
+      "AND",
+      "BEL",
+      "DEU",
+      "ITA",
+      "LUX",
+      "MCO",
+      "ESP",
+      "CHE"
+    ]
+  },
+  "GUF": {
+    "name": "French Guiana",
+    "official_name": "Guyane française",
+    "capital": [
+      "Cayenne"
+    ],
+    "population": 254541,
+    "area_km2": 0,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/gf.svg",
+    "flag_alt": "",
+    "borders": [
+      "BRA",
+      "SUR"
+    ]
+  },
+  "PYF": {
+    "name": "French Polynesia",
+    "official_name": "Polynésie française",
+    "capital": [
+      "Papeetē"
+    ],
+    "population": 280904,
+    "area_km2": 4167,
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "flag_url": "https://flagcdn.com/pf.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "ATF": {
+    "name": "French Southern Territories",
+    "official_name": "Territoire des Terres australes et antarctiques françaises",
+    "capital": [
+      "Port-aux-Français"
+    ],
+    "population": 140,
+    "area_km2": 7747,
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "flag_url": "https://flagcdn.com/tf.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "GAB": {
+    "name": "Gabon",
+    "official_name": "Gabon",
+    "capital": [
+      "Libreville"
+    ],
+    "population": 2225728,
+    "area_km2": 267668,
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag_url": "https://flagcdn.com/ga.svg",
+    "flag_alt": "",
+    "borders": [
+      "CMR",
+      "COG",
+      "GNQ"
+    ]
+  },
+  "GMB": {
+    "name": "Gambia",
+    "official_name": "Gambia",
+    "capital": [
+      "Banjul"
+    ],
+    "population": 2416664,
+    "area_km2": 11295,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/gm.svg",
+    "flag_alt": "",
+    "borders": [
+      "SEN"
+    ]
+  },
+  "GEO": {
+    "name": "Georgia",
+    "official_name": "საქართველო",
+    "capital": [
+      "Tbilisi"
+    ],
+    "population": 3714000,
+    "area_km2": 69700,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/ge.svg",
+    "flag_alt": "",
+    "borders": [
+      "ARM",
+      "AZE",
+      "RUS",
+      "TUR"
+    ]
+  },
+  "DEU": {
+    "name": "Germany",
+    "official_name": "Deutschland",
+    "capital": [
+      "Berlin"
+    ],
+    "population": 83240525,
+    "area_km2": 357114,
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag_url": "https://flagcdn.com/de.svg",
+    "flag_alt": "",
+    "borders": [
+      "AUT",
+      "BEL",
+      "CZE",
+      "DNK",
+      "FRA",
+      "LUX",
+      "NLD",
+      "POL",
+      "CHE"
+    ]
+  },
+  "GHA": {
+    "name": "Ghana",
+    "official_name": "Ghana",
+    "capital": [
+      "Accra"
+    ],
+    "population": 31072945,
+    "area_km2": 238533,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/gh.svg",
+    "flag_alt": "",
+    "borders": [
+      "BFA",
+      "CIV",
+      "TGO"
+    ]
+  },
+  "GIB": {
+    "name": "Gibraltar",
+    "official_name": "Gibraltar",
+    "capital": [
+      "Gibraltar"
+    ],
+    "population": 33691,
+    "area_km2": 6,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/gi.svg",
+    "flag_alt": "",
+    "borders": [
+      "ESP"
+    ]
+  },
+  "GRC": {
+    "name": "Greece",
+    "official_name": "Ελλάδα",
+    "capital": [
+      "Athens"
+    ],
+    "population": 10715549,
+    "area_km2": 131990,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/gr.svg",
+    "flag_alt": "",
+    "borders": [
+      "ALB",
+      "BGR",
+      "TUR",
+      "MKD"
+    ]
+  },
+  "GRL": {
+    "name": "Greenland",
+    "official_name": "Kalaallit Nunaat",
+    "capital": [
+      "Nuuk"
+    ],
+    "population": 56367,
+    "area_km2": 2166086,
+    "region": "Americas",
+    "subregion": "Northern America",
+    "flag_url": "https://flagcdn.com/gl.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "GRD": {
+    "name": "Grenada",
+    "official_name": "Grenada",
+    "capital": [
+      "St. George's"
+    ],
+    "population": 112519,
+    "area_km2": 344,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/gd.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "GLP": {
+    "name": "Guadeloupe",
+    "official_name": "Guadeloupe",
+    "capital": [
+      "Basse-Terre"
+    ],
+    "population": 400132,
+    "area_km2": 0,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/gp.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "GUM": {
+    "name": "Guam",
+    "official_name": "Guam",
+    "capital": [
+      "Hagåtña"
+    ],
+    "population": 168783,
+    "area_km2": 549,
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "flag_url": "https://flagcdn.com/gu.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "GTM": {
+    "name": "Guatemala",
+    "official_name": "Guatemala",
+    "capital": [
+      "Guatemala City"
+    ],
+    "population": 16858333,
+    "area_km2": 108889,
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag_url": "https://flagcdn.com/gt.svg",
+    "flag_alt": "",
+    "borders": [
+      "BLZ",
+      "SLV",
+      "HND",
+      "MEX"
+    ]
+  },
+  "GGY": {
+    "name": "Guernsey",
+    "official_name": "Guernsey",
+    "capital": [
+      "St. Peter Port"
+    ],
+    "population": 62999,
+    "area_km2": 78,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/gg.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "GIN": {
+    "name": "Guinea",
+    "official_name": "Guinée",
+    "capital": [
+      "Conakry"
+    ],
+    "population": 13132792,
+    "area_km2": 245857,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/gn.svg",
+    "flag_alt": "",
+    "borders": [
+      "CIV",
+      "GNB",
+      "LBR",
+      "MLI",
+      "SEN",
+      "SLE"
+    ]
+  },
+  "GNB": {
+    "name": "Guinea-Bissau",
+    "official_name": "Guiné-Bissau",
+    "capital": [
+      "Bissau"
+    ],
+    "population": 1967998,
+    "area_km2": 36125,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/gw.svg",
+    "flag_alt": "",
+    "borders": [
+      "GIN",
+      "SEN"
+    ]
+  },
+  "GUY": {
+    "name": "Guyana",
+    "official_name": "Guyana",
+    "capital": [
+      "Georgetown"
+    ],
+    "population": 786559,
+    "area_km2": 214969,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/gy.svg",
+    "flag_alt": "",
+    "borders": [
+      "BRA",
+      "SUR",
+      "VEN"
+    ]
+  },
+  "HTI": {
+    "name": "Haiti",
+    "official_name": "Haïti",
+    "capital": [
+      "Port-au-Prince"
+    ],
+    "population": 11402533,
+    "area_km2": 27750,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/ht.svg",
+    "flag_alt": "",
+    "borders": [
+      "DOM"
+    ]
+  },
+  "HMD": {
+    "name": "Heard Island and McDonald Islands",
+    "official_name": "Heard Island and McDonald Islands",
+    "capital": [],
+    "population": 0,
+    "area_km2": 412,
+    "region": "Antarctic",
+    "subregion": "Antarctic",
+    "flag_url": "https://flagcdn.com/hm.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "VAT": {
+    "name": "Vatican City",
+    "official_name": "Status Civitatis Vaticanae",
+    "capital": [
+      "Vatican City"
+    ],
+    "population": 451,
+    "area_km2": 0.44,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/va.svg",
+    "flag_alt": "",
+    "borders": [
+      "ITA"
+    ]
+  },
+  "HND": {
+    "name": "Honduras",
+    "official_name": "Honduras",
+    "capital": [
+      "Tegucigalpa"
+    ],
+    "population": 9904608,
+    "area_km2": 112492,
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag_url": "https://flagcdn.com/hn.svg",
+    "flag_alt": "",
+    "borders": [
+      "GTM",
+      "SLV",
+      "NIC"
+    ]
+  },
+  "HUN": {
+    "name": "Hungary",
+    "official_name": "Magyarország",
+    "capital": [
+      "Budapest"
+    ],
+    "population": 9749763,
+    "area_km2": 93028,
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag_url": "https://flagcdn.com/hu.svg",
+    "flag_alt": "",
+    "borders": [
+      "AUT",
+      "HRV",
+      "ROU",
+      "SRB",
+      "SVK",
+      "SVN",
+      "UKR"
+    ]
+  },
+  "HKG": {
+    "name": "Hong Kong",
+    "official_name": "香港",
+    "capital": [
+      "City of Victoria"
+    ],
+    "population": 7481800,
+    "area_km2": 1104,
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "flag_url": "https://flagcdn.com/hk.svg",
+    "flag_alt": "",
+    "borders": [
+      "CHN"
+    ]
+  },
+  "ISL": {
+    "name": "Iceland",
+    "official_name": "Ísland",
+    "capital": [
+      "Reykjavík"
+    ],
+    "population": 366425,
+    "area_km2": 103000,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/is.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "IND": {
+    "name": "India",
+    "official_name": "भारत",
+    "capital": [
+      "New Delhi"
+    ],
+    "population": 1380004385,
+    "area_km2": 3287590,
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag_url": "https://flagcdn.com/in.svg",
+    "flag_alt": "",
+    "borders": [
+      "AFG",
+      "BGD",
+      "BTN",
+      "MMR",
+      "CHN",
+      "NPL",
+      "PAK",
+      "LKA"
+    ]
+  },
+  "IDN": {
+    "name": "Indonesia",
+    "official_name": "Indonesia",
+    "capital": [
+      "Jakarta"
+    ],
+    "population": 273523621,
+    "area_km2": 1904569,
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag_url": "https://flagcdn.com/id.svg",
+    "flag_alt": "",
+    "borders": [
+      "TLS",
+      "MYS",
+      "PNG"
+    ]
+  },
+  "CIV": {
+    "name": "Ivory Coast",
+    "official_name": "Côte d'Ivoire",
+    "capital": [
+      "Yamoussoukro"
+    ],
+    "population": 26378275,
+    "area_km2": 322463,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/ci.svg",
+    "flag_alt": "",
+    "borders": [
+      "BFA",
+      "GHA",
+      "GIN",
+      "LBR",
+      "MLI"
+    ]
+  },
+  "IRN": {
+    "name": "Iran (Islamic Republic of)",
+    "official_name": "ایران",
+    "capital": [
+      "Tehran"
+    ],
+    "population": 83992953,
+    "area_km2": 1648195,
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag_url": "https://flagcdn.com/ir.svg",
+    "flag_alt": "",
+    "borders": [
+      "AFG",
+      "ARM",
+      "AZE",
+      "IRQ",
+      "PAK",
+      "TUR",
+      "TKM"
+    ]
+  },
+  "IRQ": {
+    "name": "Iraq",
+    "official_name": "العراق",
+    "capital": [
+      "Baghdad"
+    ],
+    "population": 40222503,
+    "area_km2": 438317,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/iq.svg",
+    "flag_alt": "",
+    "borders": [
+      "IRN",
+      "JOR",
+      "KWT",
+      "SAU",
+      "SYR",
+      "TUR"
+    ]
+  },
+  "IRL": {
+    "name": "Ireland",
+    "official_name": "Éire",
+    "capital": [
+      "Dublin"
+    ],
+    "population": 4994724,
+    "area_km2": 70273,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/ie.svg",
+    "flag_alt": "",
+    "borders": [
+      "GBR"
+    ]
+  },
+  "IMN": {
+    "name": "Isle of Man",
+    "official_name": "Isle of Man",
+    "capital": [
+      "Douglas"
+    ],
+    "population": 85032,
+    "area_km2": 572,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/im.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "ISR": {
+    "name": "Israel",
+    "official_name": "יִשְׂרָאֵל",
+    "capital": [
+      "Jerusalem"
+    ],
+    "population": 9216900,
+    "area_km2": 20770,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/il.svg",
+    "flag_alt": "",
+    "borders": [
+      "EGY",
+      "JOR",
+      "LBN",
+      "SYR"
+    ]
+  },
+  "ITA": {
+    "name": "Italy",
+    "official_name": "Italia",
+    "capital": [
+      "Rome"
+    ],
+    "population": 59554023,
+    "area_km2": 301336,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/it.svg",
+    "flag_alt": "",
+    "borders": [
+      "AUT",
+      "FRA",
+      "SMR",
+      "SVN",
+      "CHE",
+      "VAT"
+    ]
+  },
+  "JAM": {
+    "name": "Jamaica",
+    "official_name": "Jamaica",
+    "capital": [
+      "Kingston"
+    ],
+    "population": 2961161,
+    "area_km2": 10991,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/jm.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "JPN": {
+    "name": "Japan",
+    "official_name": "日本",
+    "capital": [
+      "Tokyo"
+    ],
+    "population": 125836021,
+    "area_km2": 377930,
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "flag_url": "https://flagcdn.com/jp.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "JEY": {
+    "name": "Jersey",
+    "official_name": "Jersey",
+    "capital": [
+      "Saint Helier"
+    ],
+    "population": 100800,
+    "area_km2": 116,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/je.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "JOR": {
+    "name": "Jordan",
+    "official_name": "الأردن",
+    "capital": [
+      "Amman"
+    ],
+    "population": 10203140,
+    "area_km2": 89342,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/jo.svg",
+    "flag_alt": "",
+    "borders": [
+      "IRQ",
+      "ISR",
+      "SAU",
+      "SYR"
+    ]
+  },
+  "KAZ": {
+    "name": "Kazakhstan",
+    "official_name": "Қазақстан",
+    "capital": [
+      "Nur-Sultan"
+    ],
+    "population": 18754440,
+    "area_km2": 2724900,
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "flag_url": "https://flagcdn.com/kz.svg",
+    "flag_alt": "",
+    "borders": [
+      "CHN",
+      "KGZ",
+      "RUS",
+      "TKM",
+      "UZB"
+    ]
+  },
+  "KEN": {
+    "name": "Kenya",
+    "official_name": "Kenya",
+    "capital": [
+      "Nairobi"
+    ],
+    "population": 53771300,
+    "area_km2": 580367,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/ke.svg",
+    "flag_alt": "",
+    "borders": [
+      "ETH",
+      "SOM",
+      "SSD",
+      "TZA",
+      "UGA"
+    ]
+  },
+  "KIR": {
+    "name": "Kiribati",
+    "official_name": "Kiribati",
+    "capital": [
+      "South Tarawa"
+    ],
+    "population": 119446,
+    "area_km2": 811,
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "flag_url": "https://flagcdn.com/ki.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "KWT": {
+    "name": "Kuwait",
+    "official_name": "الكويت",
+    "capital": [
+      "Kuwait City"
+    ],
+    "population": 4270563,
+    "area_km2": 17818,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/kw.svg",
+    "flag_alt": "",
+    "borders": [
+      "IRQ",
+      "SAU"
+    ]
+  },
+  "KGZ": {
+    "name": "Kyrgyzstan",
+    "official_name": "Кыргызстан",
+    "capital": [
+      "Bishkek"
+    ],
+    "population": 6591600,
+    "area_km2": 199951,
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "flag_url": "https://flagcdn.com/kg.svg",
+    "flag_alt": "",
+    "borders": [
+      "CHN",
+      "KAZ",
+      "TJK",
+      "UZB"
+    ]
+  },
+  "LAO": {
+    "name": "Lao People's Democratic Republic",
+    "official_name": "ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ",
+    "capital": [
+      "Vientiane"
+    ],
+    "population": 7275556,
+    "area_km2": 236800,
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag_url": "https://flagcdn.com/la.svg",
+    "flag_alt": "",
+    "borders": [
+      "MMR",
+      "KHM",
+      "CHN",
+      "THA",
+      "VNM"
+    ]
+  },
+  "LVA": {
+    "name": "Latvia",
+    "official_name": "Latvija",
+    "capital": [
+      "Riga"
+    ],
+    "population": 1901548,
+    "area_km2": 64559,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/lv.svg",
+    "flag_alt": "",
+    "borders": [
+      "BLR",
+      "EST",
+      "LTU",
+      "RUS"
+    ]
+  },
+  "LBN": {
+    "name": "Lebanon",
+    "official_name": "لبنان",
+    "capital": [
+      "Beirut"
+    ],
+    "population": 6825442,
+    "area_km2": 10452,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/lb.svg",
+    "flag_alt": "",
+    "borders": [
+      "ISR",
+      "SYR"
+    ]
+  },
+  "LSO": {
+    "name": "Lesotho",
+    "official_name": "Lesotho",
+    "capital": [
+      "Maseru"
+    ],
+    "population": 2142252,
+    "area_km2": 30355,
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "flag_url": "https://flagcdn.com/ls.svg",
+    "flag_alt": "",
+    "borders": [
+      "ZAF"
+    ]
+  },
+  "LBR": {
+    "name": "Liberia",
+    "official_name": "Liberia",
+    "capital": [
+      "Monrovia"
+    ],
+    "population": 5057677,
+    "area_km2": 111369,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/lr.svg",
+    "flag_alt": "",
+    "borders": [
+      "GIN",
+      "CIV",
+      "SLE"
+    ]
+  },
+  "LBY": {
+    "name": "Libya",
+    "official_name": "‏ليبيا",
+    "capital": [
+      "Tripoli"
+    ],
+    "population": 6871287,
+    "area_km2": 1759540,
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "flag_url": "https://flagcdn.com/ly.svg",
+    "flag_alt": "",
+    "borders": [
+      "DZA",
+      "TCD",
+      "EGY",
+      "NER",
+      "SDN",
+      "TUN"
+    ]
+  },
+  "LIE": {
+    "name": "Liechtenstein",
+    "official_name": "Liechtenstein",
+    "capital": [
+      "Vaduz"
+    ],
+    "population": 38137,
+    "area_km2": 160,
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag_url": "https://flagcdn.com/li.svg",
+    "flag_alt": "",
+    "borders": [
+      "AUT",
+      "CHE"
+    ]
+  },
+  "LTU": {
+    "name": "Lithuania",
+    "official_name": "Lietuva",
+    "capital": [
+      "Vilnius"
+    ],
+    "population": 2794700,
+    "area_km2": 65300,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/lt.svg",
+    "flag_alt": "",
+    "borders": [
+      "BLR",
+      "LVA",
+      "POL",
+      "RUS"
+    ]
+  },
+  "LUX": {
+    "name": "Luxembourg",
+    "official_name": "Lëtzebuerg",
+    "capital": [
+      "Luxembourg"
+    ],
+    "population": 632275,
+    "area_km2": 2586,
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "flag_url": "https://flagcdn.com/lu.svg",
+    "flag_alt": "",
+    "borders": [
+      "BEL",
+      "FRA",
+      "DEU"
+    ]
+  },
+  "MAC": {
+    "name": "Macao",
+    "official_name": "澳門",
+    "capital": [],
+    "population": 649342,
+    "area_km2": 30,
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "flag_url": "https://flagcdn.com/mo.svg",
+    "flag_alt": "",
+    "borders": [
+      "CHN"
+    ]
+  },
+  "MKD": {
+    "name": "North Macedonia",
+    "official_name": "Македонија",
+    "capital": [
+      "Skopje"
+    ],
+    "population": 2083380,
+    "area_km2": 25713,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/mk.svg",
+    "flag_alt": "",
+    "borders": [
+      "ALB",
+      "BGR",
+      "GRC",
+      "UNK",
+      "SRB"
+    ]
+  },
+  "MDG": {
+    "name": "Madagascar",
+    "official_name": "Madagasikara",
+    "capital": [
+      "Antananarivo"
+    ],
+    "population": 27691019,
+    "area_km2": 587041,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/mg.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "MWI": {
+    "name": "Malawi",
+    "official_name": "Malawi",
+    "capital": [
+      "Lilongwe"
+    ],
+    "population": 19129955,
+    "area_km2": 118484,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/mw.svg",
+    "flag_alt": "",
+    "borders": [
+      "MOZ",
+      "TZA",
+      "ZMB"
+    ]
+  },
+  "MYS": {
+    "name": "Malaysia",
+    "official_name": "Malaysia",
+    "capital": [
+      "Kuala Lumpur"
+    ],
+    "population": 32365998,
+    "area_km2": 330803,
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag_url": "https://flagcdn.com/my.svg",
+    "flag_alt": "",
+    "borders": [
+      "BRN",
+      "IDN",
+      "THA"
+    ]
+  },
+  "MDV": {
+    "name": "Maldives",
+    "official_name": "Maldives",
+    "capital": [
+      "Malé"
+    ],
+    "population": 540542,
+    "area_km2": 300,
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag_url": "https://flagcdn.com/mv.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "MLI": {
+    "name": "Mali",
+    "official_name": "Mali",
+    "capital": [
+      "Bamako"
+    ],
+    "population": 20250834,
+    "area_km2": 1240192,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/ml.svg",
+    "flag_alt": "",
+    "borders": [
+      "DZA",
+      "BFA",
+      "GIN",
+      "CIV",
+      "MRT",
+      "NER",
+      "SEN"
+    ]
+  },
+  "MLT": {
+    "name": "Malta",
+    "official_name": "Malta",
+    "capital": [
+      "Valletta"
+    ],
+    "population": 525285,
+    "area_km2": 316,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/mt.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "MHL": {
+    "name": "Marshall Islands",
+    "official_name": "M̧ajeļ",
+    "capital": [
+      "Majuro"
+    ],
+    "population": 59194,
+    "area_km2": 181,
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "flag_url": "https://flagcdn.com/mh.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "MTQ": {
+    "name": "Martinique",
+    "official_name": "Martinique",
+    "capital": [
+      "Fort-de-France"
+    ],
+    "population": 378243,
+    "area_km2": 0,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/mq.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "MRT": {
+    "name": "Mauritania",
+    "official_name": "موريتانيا",
+    "capital": [
+      "Nouakchott"
+    ],
+    "population": 4649660,
+    "area_km2": 1030700,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/mr.svg",
+    "flag_alt": "",
+    "borders": [
+      "DZA",
+      "MLI",
+      "SEN",
+      "ESH"
+    ]
+  },
+  "MUS": {
+    "name": "Mauritius",
+    "official_name": "Maurice",
+    "capital": [
+      "Port Louis"
+    ],
+    "population": 1265740,
+    "area_km2": 2040,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/mu.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "MYT": {
+    "name": "Mayotte",
+    "official_name": "Mayotte",
+    "capital": [
+      "Mamoudzou"
+    ],
+    "population": 226915,
+    "area_km2": 0,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/yt.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "MEX": {
+    "name": "Mexico",
+    "official_name": "México",
+    "capital": [
+      "Mexico City"
+    ],
+    "population": 128932753,
+    "area_km2": 1964375,
+    "region": "Americas",
+    "subregion": "North America",
+    "flag_url": "https://flagcdn.com/mx.svg",
+    "flag_alt": "",
+    "borders": [
+      "BLZ",
+      "GTM",
+      "USA"
+    ]
+  },
+  "FSM": {
+    "name": "Micronesia (Federated States of)",
+    "official_name": "Micronesia",
+    "capital": [
+      "Palikir"
+    ],
+    "population": 115021,
+    "area_km2": 702,
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "flag_url": "https://flagcdn.com/fm.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "MDA": {
+    "name": "Moldova (Republic of)",
+    "official_name": "Moldova",
+    "capital": [
+      "Chișinău"
+    ],
+    "population": 2617820,
+    "area_km2": 33846,
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "flag_url": "https://flagcdn.com/md.svg",
+    "flag_alt": "",
+    "borders": [
+      "ROU",
+      "UKR"
+    ]
+  },
+  "MCO": {
+    "name": "Monaco",
+    "official_name": "Monaco",
+    "capital": [
+      "Monaco"
+    ],
+    "population": 39244,
+    "area_km2": 2.02,
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "flag_url": "https://flagcdn.com/mc.svg",
+    "flag_alt": "",
+    "borders": [
+      "FRA"
+    ]
+  },
+  "MNG": {
+    "name": "Mongolia",
+    "official_name": "Монгол улс",
+    "capital": [
+      "Ulan Bator"
+    ],
+    "population": 3278292,
+    "area_km2": 1564110,
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "flag_url": "https://flagcdn.com/mn.svg",
+    "flag_alt": "",
+    "borders": [
+      "CHN",
+      "RUS"
+    ]
+  },
+  "MNE": {
+    "name": "Montenegro",
+    "official_name": "Црна Гора",
+    "capital": [
+      "Podgorica"
+    ],
+    "population": 621718,
+    "area_km2": 13812,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/me.svg",
+    "flag_alt": "",
+    "borders": [
+      "ALB",
+      "BIH",
+      "HRV",
+      "UNK",
+      "SRB"
+    ]
+  },
+  "MSR": {
+    "name": "Montserrat",
+    "official_name": "Montserrat",
+    "capital": [
+      "Plymouth"
+    ],
+    "population": 4922,
+    "area_km2": 102,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/ms.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "MAR": {
+    "name": "Morocco",
+    "official_name": "المغرب",
+    "capital": [
+      "Rabat"
+    ],
+    "population": 36910558,
+    "area_km2": 446550,
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "flag_url": "https://flagcdn.com/ma.svg",
+    "flag_alt": "",
+    "borders": [
+      "DZA",
+      "ESH",
+      "ESP"
+    ]
+  },
+  "MOZ": {
+    "name": "Mozambique",
+    "official_name": "Moçambique",
+    "capital": [
+      "Maputo"
+    ],
+    "population": 31255435,
+    "area_km2": 801590,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/mz.svg",
+    "flag_alt": "",
+    "borders": [
+      "MWI",
+      "ZAF",
+      "SWZ",
+      "TZA",
+      "ZMB",
+      "ZWE"
+    ]
+  },
+  "MMR": {
+    "name": "Myanmar",
+    "official_name": "Myanma",
+    "capital": [
+      "Naypyidaw"
+    ],
+    "population": 54409794,
+    "area_km2": 676578,
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag_url": "https://flagcdn.com/mm.svg",
+    "flag_alt": "",
+    "borders": [
+      "BGD",
+      "CHN",
+      "IND",
+      "LAO",
+      "THA"
+    ]
+  },
+  "NAM": {
+    "name": "Namibia",
+    "official_name": "Namibia",
+    "capital": [
+      "Windhoek"
+    ],
+    "population": 2540916,
+    "area_km2": 825615,
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "flag_url": "https://flagcdn.com/na.svg",
+    "flag_alt": "",
+    "borders": [
+      "AGO",
+      "BWA",
+      "ZAF",
+      "ZMB"
+    ]
+  },
+  "NRU": {
+    "name": "Nauru",
+    "official_name": "Nauru",
+    "capital": [
+      "Yaren"
+    ],
+    "population": 10834,
+    "area_km2": 21,
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "flag_url": "https://flagcdn.com/nr.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "NPL": {
+    "name": "Nepal",
+    "official_name": "नेपाल",
+    "capital": [
+      "Kathmandu"
+    ],
+    "population": 29136808,
+    "area_km2": 147181,
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag_url": "https://flagcdn.com/np.svg",
+    "flag_alt": "",
+    "borders": [
+      "CHN",
+      "IND"
+    ]
+  },
+  "NLD": {
+    "name": "Netherlands",
+    "official_name": "Nederland",
+    "capital": [
+      "Amsterdam"
+    ],
+    "population": 17441139,
+    "area_km2": 41850,
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "flag_url": "https://flagcdn.com/nl.svg",
+    "flag_alt": "",
+    "borders": [
+      "BEL",
+      "DEU"
+    ]
+  },
+  "NCL": {
+    "name": "New Caledonia",
+    "official_name": "Nouvelle-Calédonie",
+    "capital": [
+      "Nouméa"
+    ],
+    "population": 271960,
+    "area_km2": 18575,
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "flag_url": "https://flagcdn.com/nc.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "NZL": {
+    "name": "New Zealand",
+    "official_name": "New Zealand",
+    "capital": [
+      "Wellington"
+    ],
+    "population": 5084300,
+    "area_km2": 270467,
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "flag_url": "https://flagcdn.com/nz.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "NIC": {
+    "name": "Nicaragua",
+    "official_name": "Nicaragua",
+    "capital": [
+      "Managua"
+    ],
+    "population": 6624554,
+    "area_km2": 130373,
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag_url": "https://flagcdn.com/ni.svg",
+    "flag_alt": "",
+    "borders": [
+      "CRI",
+      "HND"
+    ]
+  },
+  "NER": {
+    "name": "Niger",
+    "official_name": "Niger",
+    "capital": [
+      "Niamey"
+    ],
+    "population": 24206636,
+    "area_km2": 1267000,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/ne.svg",
+    "flag_alt": "",
+    "borders": [
+      "DZA",
+      "BEN",
+      "BFA",
+      "TCD",
+      "LBY",
+      "MLI",
+      "NGA"
+    ]
+  },
+  "NGA": {
+    "name": "Nigeria",
+    "official_name": "Nigeria",
+    "capital": [
+      "Abuja"
+    ],
+    "population": 206139587,
+    "area_km2": 923768,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/ng.svg",
+    "flag_alt": "",
+    "borders": [
+      "BEN",
+      "CMR",
+      "TCD",
+      "NER"
+    ]
+  },
+  "NIU": {
+    "name": "Niue",
+    "official_name": "Niuē",
+    "capital": [
+      "Alofi"
+    ],
+    "population": 1470,
+    "area_km2": 260,
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "flag_url": "https://flagcdn.com/nu.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "NFK": {
+    "name": "Norfolk Island",
+    "official_name": "Norfolk Island",
+    "capital": [
+      "Kingston"
+    ],
+    "population": 2302,
+    "area_km2": 36,
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "flag_url": "https://flagcdn.com/nf.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "PRK": {
+    "name": "Korea (Democratic People's Republic of)",
+    "official_name": "북한",
+    "capital": [
+      "Pyongyang"
+    ],
+    "population": 25778815,
+    "area_km2": 120538,
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "flag_url": "https://flagcdn.com/kp.svg",
+    "flag_alt": "",
+    "borders": [
+      "CHN",
+      "KOR",
+      "RUS"
+    ]
+  },
+  "MNP": {
+    "name": "Northern Mariana Islands",
+    "official_name": "Northern Mariana Islands",
+    "capital": [
+      "Saipan"
+    ],
+    "population": 57557,
+    "area_km2": 464,
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "flag_url": "https://flagcdn.com/mp.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "NOR": {
+    "name": "Norway",
+    "official_name": "Norge",
+    "capital": [
+      "Oslo"
+    ],
+    "population": 5379475,
+    "area_km2": 323802,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/no.svg",
+    "flag_alt": "",
+    "borders": [
+      "FIN",
+      "SWE",
+      "RUS"
+    ]
+  },
+  "OMN": {
+    "name": "Oman",
+    "official_name": "عمان",
+    "capital": [
+      "Muscat"
+    ],
+    "population": 5106622,
+    "area_km2": 309500,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/om.svg",
+    "flag_alt": "",
+    "borders": [
+      "SAU",
+      "ARE",
+      "YEM"
+    ]
+  },
+  "PAK": {
+    "name": "Pakistan",
+    "official_name": "Pakistan",
+    "capital": [
+      "Islamabad"
+    ],
+    "population": 220892331,
+    "area_km2": 881912,
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag_url": "https://flagcdn.com/pk.svg",
+    "flag_alt": "",
+    "borders": [
+      "AFG",
+      "CHN",
+      "IND",
+      "IRN"
+    ]
+  },
+  "PLW": {
+    "name": "Palau",
+    "official_name": "Palau",
+    "capital": [
+      "Ngerulmud"
+    ],
+    "population": 18092,
+    "area_km2": 459,
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "flag_url": "https://flagcdn.com/pw.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "PSE": {
+    "name": "Palestine, State of",
+    "official_name": "فلسطين",
+    "capital": [
+      "Ramallah"
+    ],
+    "population": 4803269,
+    "area_km2": 0,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/ps.svg",
+    "flag_alt": "",
+    "borders": [
+      "ISR",
+      "EGY",
+      "JOR"
+    ]
+  },
+  "PAN": {
+    "name": "Panama",
+    "official_name": "Panamá",
+    "capital": [
+      "Panama City"
+    ],
+    "population": 4314768,
+    "area_km2": 75417,
+    "region": "Americas",
+    "subregion": "Central America",
+    "flag_url": "https://flagcdn.com/pa.svg",
+    "flag_alt": "",
+    "borders": [
+      "COL",
+      "CRI"
+    ]
+  },
+  "PNG": {
+    "name": "Papua New Guinea",
+    "official_name": "Papua Niugini",
+    "capital": [
+      "Port Moresby"
+    ],
+    "population": 8947027,
+    "area_km2": 462840,
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "flag_url": "https://flagcdn.com/pg.svg",
+    "flag_alt": "",
+    "borders": [
+      "IDN"
+    ]
+  },
+  "PRY": {
+    "name": "Paraguay",
+    "official_name": "Paraguay",
+    "capital": [
+      "Asunción"
+    ],
+    "population": 7132530,
+    "area_km2": 406752,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/py.svg",
+    "flag_alt": "",
+    "borders": [
+      "ARG",
+      "BOL",
+      "BRA"
+    ]
+  },
+  "PER": {
+    "name": "Peru",
+    "official_name": "Perú",
+    "capital": [
+      "Lima"
+    ],
+    "population": 32971846,
+    "area_km2": 1285216,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/pe.svg",
+    "flag_alt": "",
+    "borders": [
+      "BOL",
+      "BRA",
+      "CHL",
+      "COL",
+      "ECU"
+    ]
+  },
+  "PHL": {
+    "name": "Philippines",
+    "official_name": "Pilipinas",
+    "capital": [
+      "Manila"
+    ],
+    "population": 109581085,
+    "area_km2": 342353,
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag_url": "https://flagcdn.com/ph.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "PCN": {
+    "name": "Pitcairn",
+    "official_name": "Pitcairn Islands",
+    "capital": [
+      "Adamstown"
+    ],
+    "population": 56,
+    "area_km2": 47,
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "flag_url": "https://flagcdn.com/pn.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "POL": {
+    "name": "Poland",
+    "official_name": "Polska",
+    "capital": [
+      "Warsaw"
+    ],
+    "population": 37950802,
+    "area_km2": 312679,
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag_url": "https://flagcdn.com/pl.svg",
+    "flag_alt": "",
+    "borders": [
+      "BLR",
+      "CZE",
+      "DEU",
+      "LTU",
+      "RUS",
+      "SVK",
+      "UKR"
+    ]
+  },
+  "PRT": {
+    "name": "Portugal",
+    "official_name": "Portugal",
+    "capital": [
+      "Lisbon"
+    ],
+    "population": 10305564,
+    "area_km2": 92090,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/pt.svg",
+    "flag_alt": "",
+    "borders": [
+      "ESP"
+    ]
+  },
+  "PRI": {
+    "name": "Puerto Rico",
+    "official_name": "Puerto Rico",
+    "capital": [
+      "San Juan"
+    ],
+    "population": 3194034,
+    "area_km2": 8870,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/pr.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "QAT": {
+    "name": "Qatar",
+    "official_name": "قطر",
+    "capital": [
+      "Doha"
+    ],
+    "population": 2881060,
+    "area_km2": 11586,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/qa.svg",
+    "flag_alt": "",
+    "borders": [
+      "SAU"
+    ]
+  },
+  "UNK": {
+    "name": "Republic of Kosovo",
+    "official_name": "Republika e Kosovës",
+    "capital": [
+      "Pristina"
+    ],
+    "population": 1775378,
+    "area_km2": 10908,
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "flag_url": "https://flagcdn.com/xk.svg",
+    "flag_alt": "",
+    "borders": [
+      "ALB",
+      "MKD",
+      "MNE",
+      "SRB"
+    ]
+  },
+  "REU": {
+    "name": "Réunion",
+    "official_name": "La Réunion",
+    "capital": [
+      "Saint-Denis"
+    ],
+    "population": 840974,
+    "area_km2": 0,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/re.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "ROU": {
+    "name": "Romania",
+    "official_name": "România",
+    "capital": [
+      "Bucharest"
+    ],
+    "population": 19286123,
+    "area_km2": 238391,
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "flag_url": "https://flagcdn.com/ro.svg",
+    "flag_alt": "",
+    "borders": [
+      "BGR",
+      "HUN",
+      "MDA",
+      "SRB",
+      "UKR"
+    ]
+  },
+  "RUS": {
+    "name": "Russian Federation",
+    "official_name": "Россия",
+    "capital": [
+      "Moscow"
+    ],
+    "population": 144104080,
+    "area_km2": 17124442,
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "flag_url": "https://flagcdn.com/ru.svg",
+    "flag_alt": "",
+    "borders": [
+      "AZE",
+      "BLR",
+      "CHN",
+      "EST",
+      "FIN",
+      "GEO",
+      "KAZ",
+      "PRK",
+      "LVA",
+      "LTU",
+      "MNG",
+      "NOR",
+      "POL",
+      "UKR"
+    ]
+  },
+  "RWA": {
+    "name": "Rwanda",
+    "official_name": "Rwanda",
+    "capital": [
+      "Kigali"
+    ],
+    "population": 12952209,
+    "area_km2": 26338,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/rw.svg",
+    "flag_alt": "",
+    "borders": [
+      "BDI",
+      "COD",
+      "TZA",
+      "UGA"
+    ]
+  },
+  "BLM": {
+    "name": "Saint Barthélemy",
+    "official_name": "Saint-Barthélemy",
+    "capital": [
+      "Gustavia"
+    ],
+    "population": 9417,
+    "area_km2": 21,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/bl.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "SHN": {
+    "name": "Saint Helena, Ascension and Tristan da Cunha",
+    "official_name": "Saint Helena",
+    "capital": [
+      "Jamestown"
+    ],
+    "population": 4255,
+    "area_km2": 0,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/sh.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "KNA": {
+    "name": "Saint Kitts and Nevis",
+    "official_name": "Saint Kitts and Nevis",
+    "capital": [
+      "Basseterre"
+    ],
+    "population": 53192,
+    "area_km2": 261,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/kn.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "LCA": {
+    "name": "Saint Lucia",
+    "official_name": "Saint Lucia",
+    "capital": [
+      "Castries"
+    ],
+    "population": 183629,
+    "area_km2": 616,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/lc.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "MAF": {
+    "name": "Saint Martin (French part)",
+    "official_name": "Saint-Martin",
+    "capital": [
+      "Marigot"
+    ],
+    "population": 38659,
+    "area_km2": 53,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/mf.svg",
+    "flag_alt": "",
+    "borders": [
+      "SXM",
+      "NLD"
+    ]
+  },
+  "SPM": {
+    "name": "Saint Pierre and Miquelon",
+    "official_name": "Saint-Pierre-et-Miquelon",
+    "capital": [
+      "Saint-Pierre"
+    ],
+    "population": 6069,
+    "area_km2": 242,
+    "region": "Americas",
+    "subregion": "Northern America",
+    "flag_url": "https://flagcdn.com/pm.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "VCT": {
+    "name": "Saint Vincent and the Grenadines",
+    "official_name": "Saint Vincent and the Grenadines",
+    "capital": [
+      "Kingstown"
+    ],
+    "population": 110947,
+    "area_km2": 389,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/vc.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "WSM": {
+    "name": "Samoa",
+    "official_name": "Samoa",
+    "capital": [
+      "Apia"
+    ],
+    "population": 198410,
+    "area_km2": 2842,
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "flag_url": "https://flagcdn.com/ws.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "SMR": {
+    "name": "San Marino",
+    "official_name": "San Marino",
+    "capital": [
+      "City of San Marino"
+    ],
+    "population": 33938,
+    "area_km2": 61,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/sm.svg",
+    "flag_alt": "",
+    "borders": [
+      "ITA"
+    ]
+  },
+  "STP": {
+    "name": "Sao Tome and Principe",
+    "official_name": "São Tomé e Príncipe",
+    "capital": [
+      "São Tomé"
+    ],
+    "population": 219161,
+    "area_km2": 964,
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag_url": "https://flagcdn.com/st.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "SAU": {
+    "name": "Saudi Arabia",
+    "official_name": "العربية السعودية",
+    "capital": [
+      "Riyadh"
+    ],
+    "population": 34813867,
+    "area_km2": 2149690,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/sa.svg",
+    "flag_alt": "",
+    "borders": [
+      "IRQ",
+      "JOR",
+      "KWT",
+      "OMN",
+      "QAT",
+      "ARE",
+      "YEM"
+    ]
+  },
+  "SGP": {
+    "name": "Singapore",
+    "official_name": "Singapore",
+    "capital": [
+      "Singapore"
+    ],
+    "population": 5685807,
+    "area_km2": 710,
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag_url": "https://flagcdn.com/sg.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "SEN": {
+    "name": "Senegal",
+    "official_name": "Sénégal",
+    "capital": [
+      "Dakar"
+    ],
+    "population": 16743930,
+    "area_km2": 196722,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/sn.svg",
+    "flag_alt": "",
+    "borders": [
+      "GMB",
+      "GIN",
+      "GNB",
+      "MLI",
+      "MRT"
+    ]
+  },
+  "SRB": {
+    "name": "Serbia",
+    "official_name": "Србија",
+    "capital": [
+      "Belgrade"
+    ],
+    "population": 6908224,
+    "area_km2": 88361,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/rs.svg",
+    "flag_alt": "",
+    "borders": [
+      "BIH",
+      "BGR",
+      "HRV",
+      "HUN",
+      "UNK",
+      "MKD",
+      "MNE",
+      "ROU"
+    ]
+  },
+  "SYC": {
+    "name": "Seychelles",
+    "official_name": "Seychelles",
+    "capital": [
+      "Victoria"
+    ],
+    "population": 98462,
+    "area_km2": 452,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/sc.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "SLE": {
+    "name": "Sierra Leone",
+    "official_name": "Sierra Leone",
+    "capital": [
+      "Freetown"
+    ],
+    "population": 7976985,
+    "area_km2": 71740,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/sl.svg",
+    "flag_alt": "",
+    "borders": [
+      "GIN",
+      "LBR"
+    ]
+  },
+  "SXM": {
+    "name": "Sint Maarten (Dutch part)",
+    "official_name": "Sint Maarten",
+    "capital": [
+      "Philipsburg"
+    ],
+    "population": 40812,
+    "area_km2": 34,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/sx.svg",
+    "flag_alt": "",
+    "borders": [
+      "MAF"
+    ]
+  },
+  "SVK": {
+    "name": "Slovakia",
+    "official_name": "Slovensko",
+    "capital": [
+      "Bratislava"
+    ],
+    "population": 5458827,
+    "area_km2": 49037,
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag_url": "https://flagcdn.com/sk.svg",
+    "flag_alt": "",
+    "borders": [
+      "AUT",
+      "CZE",
+      "HUN",
+      "POL",
+      "UKR"
+    ]
+  },
+  "SVN": {
+    "name": "Slovenia",
+    "official_name": "Slovenija",
+    "capital": [
+      "Ljubljana"
+    ],
+    "population": 2100126,
+    "area_km2": 20273,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/si.svg",
+    "flag_alt": "",
+    "borders": [
+      "AUT",
+      "HRV",
+      "ITA",
+      "HUN"
+    ]
+  },
+  "SLB": {
+    "name": "Solomon Islands",
+    "official_name": "Solomon Islands",
+    "capital": [
+      "Honiara"
+    ],
+    "population": 686878,
+    "area_km2": 28896,
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "flag_url": "https://flagcdn.com/sb.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "SOM": {
+    "name": "Somalia",
+    "official_name": "Soomaaliya",
+    "capital": [
+      "Mogadishu"
+    ],
+    "population": 15893219,
+    "area_km2": 637657,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/so.svg",
+    "flag_alt": "",
+    "borders": [
+      "DJI",
+      "ETH",
+      "KEN"
+    ]
+  },
+  "ZAF": {
+    "name": "South Africa",
+    "official_name": "South Africa",
+    "capital": [
+      "Pretoria"
+    ],
+    "population": 59308690,
+    "area_km2": 1221037,
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "flag_url": "https://flagcdn.com/za.svg",
+    "flag_alt": "",
+    "borders": [
+      "BWA",
+      "LSO",
+      "MOZ",
+      "NAM",
+      "SWZ",
+      "ZWE"
+    ]
+  },
+  "SGS": {
+    "name": "South Georgia and the South Sandwich Islands",
+    "official_name": "South Georgia",
+    "capital": [
+      "King Edward Point"
+    ],
+    "population": 30,
+    "area_km2": 0,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/gs.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "KOR": {
+    "name": "Korea (Republic of)",
+    "official_name": "대한민국",
+    "capital": [
+      "Seoul"
+    ],
+    "population": 51780579,
+    "area_km2": 100210,
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "flag_url": "https://flagcdn.com/kr.svg",
+    "flag_alt": "",
+    "borders": [
+      "PRK"
+    ]
+  },
+  "ESP": {
+    "name": "Spain",
+    "official_name": "España",
+    "capital": [
+      "Madrid"
+    ],
+    "population": 47351567,
+    "area_km2": 505992,
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "flag_url": "https://flagcdn.com/es.svg",
+    "flag_alt": "",
+    "borders": [
+      "AND",
+      "FRA",
+      "GIB",
+      "PRT",
+      "MAR"
+    ]
+  },
+  "LKA": {
+    "name": "Sri Lanka",
+    "official_name": "śrī laṃkāva",
+    "capital": [
+      "Sri Jayawardenepura Kotte"
+    ],
+    "population": 21919000,
+    "area_km2": 65610,
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "flag_url": "https://flagcdn.com/lk.svg",
+    "flag_alt": "",
+    "borders": [
+      "IND"
+    ]
+  },
+  "SDN": {
+    "name": "Sudan",
+    "official_name": "السودان",
+    "capital": [
+      "Khartoum"
+    ],
+    "population": 43849269,
+    "area_km2": 1886068,
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "flag_url": "https://flagcdn.com/sd.svg",
+    "flag_alt": "",
+    "borders": [
+      "CAF",
+      "TCD",
+      "EGY",
+      "ERI",
+      "ETH",
+      "LBY",
+      "SSD"
+    ]
+  },
+  "SSD": {
+    "name": "South Sudan",
+    "official_name": "South Sudan",
+    "capital": [
+      "Juba"
+    ],
+    "population": 11193729,
+    "area_km2": 619745,
+    "region": "Africa",
+    "subregion": "Middle Africa",
+    "flag_url": "https://flagcdn.com/ss.svg",
+    "flag_alt": "",
+    "borders": [
+      "CAF",
+      "COD",
+      "ETH",
+      "KEN",
+      "SDN",
+      "UGA"
+    ]
+  },
+  "SUR": {
+    "name": "Suriname",
+    "official_name": "Suriname",
+    "capital": [
+      "Paramaribo"
+    ],
+    "population": 586634,
+    "area_km2": 163820,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/sr.svg",
+    "flag_alt": "",
+    "borders": [
+      "BRA",
+      "FRA",
+      "GUF",
+      "GUY"
+    ]
+  },
+  "SJM": {
+    "name": "Svalbard and Jan Mayen",
+    "official_name": "Svalbard og Jan Mayen",
+    "capital": [
+      "Longyearbyen"
+    ],
+    "population": 2562,
+    "area_km2": 0,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/sj.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "SWZ": {
+    "name": "Swaziland",
+    "official_name": "Swaziland",
+    "capital": [
+      "Mbabane"
+    ],
+    "population": 1160164,
+    "area_km2": 17364,
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "flag_url": "https://flagcdn.com/sz.svg",
+    "flag_alt": "",
+    "borders": [
+      "MOZ",
+      "ZAF"
+    ]
+  },
+  "SWE": {
+    "name": "Sweden",
+    "official_name": "Sverige",
+    "capital": [
+      "Stockholm"
+    ],
+    "population": 10353442,
+    "area_km2": 450295,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/se.svg",
+    "flag_alt": "",
+    "borders": [
+      "FIN",
+      "NOR"
+    ]
+  },
+  "CHE": {
+    "name": "Switzerland",
+    "official_name": "Schweiz",
+    "capital": [
+      "Bern"
+    ],
+    "population": 8636896,
+    "area_km2": 41284,
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "flag_url": "https://flagcdn.com/ch.svg",
+    "flag_alt": "",
+    "borders": [
+      "AUT",
+      "FRA",
+      "ITA",
+      "LIE",
+      "DEU"
+    ]
+  },
+  "SYR": {
+    "name": "Syrian Arab Republic",
+    "official_name": "سوريا",
+    "capital": [
+      "Damascus"
+    ],
+    "population": 17500657,
+    "area_km2": 185180,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/sy.svg",
+    "flag_alt": "",
+    "borders": [
+      "IRQ",
+      "ISR",
+      "JOR",
+      "LBN",
+      "TUR"
+    ]
+  },
+  "TWN": {
+    "name": "Taiwan",
+    "official_name": "臺灣",
+    "capital": [
+      "Taipei"
+    ],
+    "population": 23503349,
+    "area_km2": 36193,
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "flag_url": "https://flagcdn.com/tw.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "TJK": {
+    "name": "Tajikistan",
+    "official_name": "Тоҷикистон",
+    "capital": [
+      "Dushanbe"
+    ],
+    "population": 9537642,
+    "area_km2": 143100,
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "flag_url": "https://flagcdn.com/tj.svg",
+    "flag_alt": "",
+    "borders": [
+      "AFG",
+      "CHN",
+      "KGZ",
+      "UZB"
+    ]
+  },
+  "TZA": {
+    "name": "Tanzania, United Republic of",
+    "official_name": "Tanzania",
+    "capital": [
+      "Dodoma"
+    ],
+    "population": 59734213,
+    "area_km2": 945087,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/tz.svg",
+    "flag_alt": "",
+    "borders": [
+      "BDI",
+      "COD",
+      "KEN",
+      "MWI",
+      "MOZ",
+      "RWA",
+      "UGA",
+      "ZMB"
+    ]
+  },
+  "THA": {
+    "name": "Thailand",
+    "official_name": "ประเทศไทย",
+    "capital": [
+      "Bangkok"
+    ],
+    "population": 69799978,
+    "area_km2": 513120,
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag_url": "https://flagcdn.com/th.svg",
+    "flag_alt": "",
+    "borders": [
+      "MMR",
+      "KHM",
+      "LAO",
+      "MYS"
+    ]
+  },
+  "TLS": {
+    "name": "Timor-Leste",
+    "official_name": "Timor-Leste",
+    "capital": [
+      "Dili"
+    ],
+    "population": 1318442,
+    "area_km2": 14874,
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag_url": "https://flagcdn.com/tl.svg",
+    "flag_alt": "",
+    "borders": [
+      "IDN"
+    ]
+  },
+  "TGO": {
+    "name": "Togo",
+    "official_name": "Togo",
+    "capital": [
+      "Lomé"
+    ],
+    "population": 8278737,
+    "area_km2": 56785,
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "flag_url": "https://flagcdn.com/tg.svg",
+    "flag_alt": "",
+    "borders": [
+      "BEN",
+      "BFA",
+      "GHA"
+    ]
+  },
+  "TKL": {
+    "name": "Tokelau",
+    "official_name": "Tokelau",
+    "capital": [
+      "Fakaofo"
+    ],
+    "population": 1411,
+    "area_km2": 12,
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "flag_url": "https://flagcdn.com/tk.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "TON": {
+    "name": "Tonga",
+    "official_name": "Tonga",
+    "capital": [
+      "Nuku'alofa"
+    ],
+    "population": 105697,
+    "area_km2": 747,
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "flag_url": "https://flagcdn.com/to.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "TTO": {
+    "name": "Trinidad and Tobago",
+    "official_name": "Trinidad and Tobago",
+    "capital": [
+      "Port of Spain"
+    ],
+    "population": 1399491,
+    "area_km2": 5130,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/tt.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "TUN": {
+    "name": "Tunisia",
+    "official_name": "تونس",
+    "capital": [
+      "Tunis"
+    ],
+    "population": 11818618,
+    "area_km2": 163610,
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "flag_url": "https://flagcdn.com/tn.svg",
+    "flag_alt": "",
+    "borders": [
+      "DZA",
+      "LBY"
+    ]
+  },
+  "TUR": {
+    "name": "Turkey",
+    "official_name": "Türkiye",
+    "capital": [
+      "Ankara"
+    ],
+    "population": 84339067,
+    "area_km2": 783562,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/tr.svg",
+    "flag_alt": "",
+    "borders": [
+      "ARM",
+      "AZE",
+      "BGR",
+      "GEO",
+      "GRC",
+      "IRN",
+      "IRQ",
+      "SYR"
+    ]
+  },
+  "TKM": {
+    "name": "Turkmenistan",
+    "official_name": "Türkmenistan",
+    "capital": [
+      "Ashgabat"
+    ],
+    "population": 6031187,
+    "area_km2": 488100,
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "flag_url": "https://flagcdn.com/tm.svg",
+    "flag_alt": "",
+    "borders": [
+      "AFG",
+      "IRN",
+      "KAZ",
+      "UZB"
+    ]
+  },
+  "TCA": {
+    "name": "Turks and Caicos Islands",
+    "official_name": "Turks and Caicos Islands",
+    "capital": [
+      "Cockburn Town"
+    ],
+    "population": 38718,
+    "area_km2": 948,
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "flag_url": "https://flagcdn.com/tc.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "TUV": {
+    "name": "Tuvalu",
+    "official_name": "Tuvalu",
+    "capital": [
+      "Funafuti"
+    ],
+    "population": 11792,
+    "area_km2": 26,
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "flag_url": "https://flagcdn.com/tv.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "UGA": {
+    "name": "Uganda",
+    "official_name": "Uganda",
+    "capital": [
+      "Kampala"
+    ],
+    "population": 45741000,
+    "area_km2": 241550,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/ug.svg",
+    "flag_alt": "",
+    "borders": [
+      "COD",
+      "KEN",
+      "RWA",
+      "SSD",
+      "TZA"
+    ]
+  },
+  "UKR": {
+    "name": "Ukraine",
+    "official_name": "Україна",
+    "capital": [
+      "Kyiv"
+    ],
+    "population": 44134693,
+    "area_km2": 603700,
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "flag_url": "https://flagcdn.com/ua.svg",
+    "flag_alt": "",
+    "borders": [
+      "BLR",
+      "HUN",
+      "MDA",
+      "POL",
+      "ROU",
+      "RUS",
+      "SVK"
+    ]
+  },
+  "ARE": {
+    "name": "United Arab Emirates",
+    "official_name": "دولة الإمارات العربية المتحدة",
+    "capital": [
+      "Abu Dhabi"
+    ],
+    "population": 9890400,
+    "area_km2": 83600,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/ae.svg",
+    "flag_alt": "",
+    "borders": [
+      "OMN",
+      "SAU"
+    ]
+  },
+  "GBR": {
+    "name": "United Kingdom of Great Britain and Northern Ireland",
+    "official_name": "United Kingdom",
+    "capital": [
+      "London"
+    ],
+    "population": 67215293,
+    "area_km2": 242900,
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "flag_url": "https://flagcdn.com/gb.svg",
+    "flag_alt": "",
+    "borders": [
+      "IRL"
+    ]
+  },
+  "USA": {
+    "name": "United States of America",
+    "official_name": "United States",
+    "capital": [
+      "Washington, D.C."
+    ],
+    "population": 329484123,
+    "area_km2": 9629091,
+    "region": "Americas",
+    "subregion": "Northern America",
+    "flag_url": "https://flagcdn.com/us.svg",
+    "flag_alt": "",
+    "borders": [
+      "CAN",
+      "MEX"
+    ]
+  },
+  "URY": {
+    "name": "Uruguay",
+    "official_name": "Uruguay",
+    "capital": [
+      "Montevideo"
+    ],
+    "population": 3473727,
+    "area_km2": 181034,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/uy.svg",
+    "flag_alt": "",
+    "borders": [
+      "ARG",
+      "BRA"
+    ]
+  },
+  "UZB": {
+    "name": "Uzbekistan",
+    "official_name": "O‘zbekiston",
+    "capital": [
+      "Tashkent"
+    ],
+    "population": 34232050,
+    "area_km2": 447400,
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "flag_url": "https://flagcdn.com/uz.svg",
+    "flag_alt": "",
+    "borders": [
+      "AFG",
+      "KAZ",
+      "KGZ",
+      "TJK",
+      "TKM"
+    ]
+  },
+  "VUT": {
+    "name": "Vanuatu",
+    "official_name": "Vanuatu",
+    "capital": [
+      "Port Vila"
+    ],
+    "population": 307150,
+    "area_km2": 12189,
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "flag_url": "https://flagcdn.com/vu.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "VEN": {
+    "name": "Venezuela (Bolivarian Republic of)",
+    "official_name": "Venezuela",
+    "capital": [
+      "Caracas"
+    ],
+    "population": 28435943,
+    "area_km2": 916445,
+    "region": "Americas",
+    "subregion": "South America",
+    "flag_url": "https://flagcdn.com/ve.svg",
+    "flag_alt": "",
+    "borders": [
+      "BRA",
+      "COL",
+      "GUY"
+    ]
+  },
+  "VNM": {
+    "name": "Vietnam",
+    "official_name": "Việt Nam",
+    "capital": [
+      "Hanoi"
+    ],
+    "population": 97338583,
+    "area_km2": 331212,
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "flag_url": "https://flagcdn.com/vn.svg",
+    "flag_alt": "",
+    "borders": [
+      "KHM",
+      "CHN",
+      "LAO"
+    ]
+  },
+  "WLF": {
+    "name": "Wallis and Futuna",
+    "official_name": "Wallis et Futuna",
+    "capital": [
+      "Mata-Utu"
+    ],
+    "population": 11750,
+    "area_km2": 142,
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "flag_url": "https://flagcdn.com/wf.svg",
+    "flag_alt": "",
+    "borders": []
+  },
+  "ESH": {
+    "name": "Western Sahara",
+    "official_name": "الصحراء الغربية",
+    "capital": [
+      "El Aaiún"
+    ],
+    "population": 510713,
+    "area_km2": 266000,
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "flag_url": "https://flagcdn.com/eh.svg",
+    "flag_alt": "",
+    "borders": [
+      "DZA",
+      "MRT",
+      "MAR"
+    ]
+  },
+  "YEM": {
+    "name": "Yemen",
+    "official_name": "اليَمَن",
+    "capital": [
+      "Sana'a"
+    ],
+    "population": 29825968,
+    "area_km2": 527968,
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "flag_url": "https://flagcdn.com/ye.svg",
+    "flag_alt": "",
+    "borders": [
+      "OMN",
+      "SAU"
+    ]
+  },
+  "ZMB": {
+    "name": "Zambia",
+    "official_name": "Zambia",
+    "capital": [
+      "Lusaka"
+    ],
+    "population": 18383956,
+    "area_km2": 752618,
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "flag_url": "https://flagcdn.com/zm.svg",
+    "flag_alt": "",
+    "borders": [
+      "AGO",
+      "BWA",
+      "COD",
+      "MWI",
+      "MOZ",
+      "NAM",
+      "TZA",
+      "ZWE"
+    ]
+  },
+  "ZWE": {
+    "name": "Zimbabwe",
+    "official_name": "Zimbabwe",
+    "capital": [
+      "Harare"
+    ],
+    "population": 14862927,
+    "area_km2": 390757,
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "flag_url": "https://flagcdn.com/zw.svg",
+    "flag_alt": "",
+    "borders": [
+      "BWA",
+      "MOZ",
+      "ZAF",
+      "ZMB"
+    ]
+  }
+}

@@ -1,0 +1,5362 @@
+{
+  "AFG": {
+    "military": {
+      "Askeri harcama": "278 milyon $ (2021)",
+      "Harcama / GSYH": "%1,8 (2021)",
+      "Silahlı kuvvet personeli": "165.000 (2020)",
+      "Kişi başına harcama": "6 $ (2021)"
+    },
+    "economy": {
+      "GSYH": "17,8 milyar $ (2024)",
+      "Kişi başı GSYH": "416 $ (2024)",
+      "Enflasyon (TÜFE)": "%-6,6 (2024)",
+      "İşsizlik": "%13,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "66,3 yıl (2024)",
+      "Kentleşme": "%25,9 (2025)",
+      "İnternet kullanımı": "%16,1 (2024)",
+      "Okuryazarlık": "%37,3 (2021)",
+      "CO₂ / kişi": "0,3 t (2024)"
+    },
+    "overrides": {
+      "population": 43844111,
+      "population_year": "2025"
+    }
+  },
+  "ALB": {
+    "military": {
+      "Askeri harcama": "535 milyon $ (2024)",
+      "Harcama / GSYH": "%2,0 (2024)",
+      "Silahlı kuvvet personeli": "8.000 (2020)",
+      "Kişi başına harcama": "227 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "30,5 milyar $ (2025)",
+      "Kişi başı GSYH": "12.998 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,1 (2025)",
+      "İşsizlik": "%10,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "79,8 yıl (2024)",
+      "Kentleşme": "%58,9 (2025)",
+      "İnternet kullanımı": "%85,9 (2024)",
+      "Okuryazarlık": "%97,7 (2023)",
+      "CO₂ / kişi": "1,8 t (2024)"
+    },
+    "overrides": {
+      "population": 2349580,
+      "population_year": "2025"
+    }
+  },
+  "DZA": {
+    "military": {
+      "Askeri harcama": "21,8 milyar $ (2024)",
+      "Harcama / GSYH": "%8,0 (2024)",
+      "Silahlı kuvvet personeli": "326.000 (2020)",
+      "Kişi başına harcama": "459 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "287,0 milyar $ (2025)",
+      "Kişi başı GSYH": "6.051 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,4 (2025)",
+      "İşsizlik": "%11,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,5 yıl (2024)",
+      "Kentleşme": "%75,8 (2025)",
+      "İnternet kullanımı": "%77,4 (2024)",
+      "Okuryazarlık": "%75,1 (2008)",
+      "CO₂ / kişi": "4,0 t (2024)"
+    },
+    "overrides": {
+      "population": 47435312,
+      "population_year": "2025"
+    }
+  },
+  "AGO": {
+    "military": {
+      "Askeri harcama": "922 milyon $ (2024)",
+      "Harcama / GSYH": "%1,0 (2024)",
+      "Silahlı kuvvet personeli": "117.000 (2020)",
+      "Kişi başına harcama": "23 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "122,2 milyar $ (2025)",
+      "Kişi başı GSYH": "3.129 $ (2025)",
+      "Enflasyon (TÜFE)": "%20,2 (2025)",
+      "İşsizlik": "%14,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "64,8 yıl (2024)",
+      "Kentleşme": "%71,5 (2025)",
+      "İnternet kullanımı": "%40,7 (2024)",
+      "Okuryazarlık": "%68,2 (2023)",
+      "CO₂ / kişi": "0,7 t (2024)"
+    },
+    "overrides": {
+      "population": 39040039,
+      "population_year": "2025"
+    }
+  },
+  "ARG": {
+    "military": {
+      "Askeri harcama": "4,2 milyar $ (2024)",
+      "Harcama / GSYH": "%0,6 (2024)",
+      "Silahlı kuvvet personeli": "103.000 (2020)",
+      "Kişi başına harcama": "91 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "683,1 milyar $ (2025)",
+      "Kişi başı GSYH": "14.898 $ (2025)",
+      "Enflasyon (TÜFE)": "%219,9 (2024)",
+      "İşsizlik": "%7,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "77,5 yıl (2024)",
+      "Kentleşme": "%92,4 (2025)",
+      "İnternet kullanımı": "%89,7 (2024)",
+      "Okuryazarlık": "%99,1 (2020)",
+      "CO₂ / kişi": "4,0 t (2024)"
+    },
+    "overrides": {
+      "population": 45851378,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "34 (aktif: 28)",
+      "Kataloglanmış nesne": "73",
+      "Son fırlatılan yük": "NUSAT-53 (JANE GOODALL) (2026)",
+      "Aktif yükler": "NUSAT-54 (BRANCA MARQUES), NUSAT-53 (JANE GOODALL), NUSAT-52, NUSAT-51 (YVONNE BRILL), NUSAT-47, NUSAT-45 (UZMASAT-1), NUSAT-50 (NANCY ROMAN), NUSAT-49 (KLARA DAN VON NEUMANN), NUSAT-48 (HENRIETTA LEAVITT), NUSAT-44 (MARIA MITCHELL) (+18)"
+    }
+  },
+  "ARM": {
+    "military": {
+      "Askeri harcama": "1,4 milyar $ (2024)",
+      "Harcama / GSYH": "%5,5 (2024)",
+      "Silahlı kuvvet personeli": "47.000 (2020)",
+      "Kişi başına harcama": "459 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "29,2 milyar $ (2025)",
+      "Kişi başı GSYH": "9.474 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,3 (2025)",
+      "İşsizlik": "%12,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "78,3 yıl (2024)",
+      "Kentleşme": "%65,9 (2025)",
+      "İnternet kullanımı": "%81,3 (2024)",
+      "Okuryazarlık": "%99,8 (2023)",
+      "CO₂ / kişi": "2,5 t (2024)"
+    },
+    "overrides": {
+      "population": 3086700,
+      "population_year": "2025"
+    }
+  },
+  "AUS": {
+    "military": {
+      "Askeri harcama": "33,8 milyar $ (2024)",
+      "Harcama / GSYH": "%1,9 (2024)",
+      "Silahlı kuvvet personeli": "60.000 (2020)",
+      "Kişi başına harcama": "1.224 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "1,80 trilyon $ (2025)",
+      "Kişi başı GSYH": "65.129 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,9 (2025)",
+      "İşsizlik": "%4,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "83,1 yıl (2024)",
+      "Kentleşme": "%87,7 (2025)",
+      "İnternet kullanımı": "%96,1 (2024)",
+      "CO₂ / kişi": "14,1 t (2024)"
+    },
+    "overrides": {
+      "population": 27614411,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "41 (aktif: 32)",
+      "Kataloglanmış nesne": "73",
+      "Son fırlatılan yük": "CENTAURI-9 (2026)",
+      "Aktif yükler": "CENTAURI-9, SKYKRAFT-4E, SKYKRAFT-4D, SKYCRAFT-4C, SKYCRAFT-4B, SKYCRAFT-4A, LYRA-4, LYRA-3, ELARASAT MMS-1, BUCCANEER MM (+22)"
+    }
+  },
+  "AUT": {
+    "military": {
+      "Askeri harcama": "5,3 milyar $ (2024)",
+      "Harcama / GSYH": "%1,0 (2024)",
+      "Silahlı kuvvet personeli": "23.000 (2020)",
+      "Kişi başına harcama": "571 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "579,5 milyar $ (2025)",
+      "Kişi başı GSYH": "62.930 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,5 (2025)",
+      "İşsizlik": "%5,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "82,0 yıl (2024)",
+      "Kentleşme": "%69,7 (2025)",
+      "İnternet kullanımı": "%91,9 (2025)",
+      "CO₂ / kişi": "6,3 t (2024)"
+    },
+    "overrides": {
+      "population": 9208163,
+      "population_year": "2025"
+    }
+  },
+  "AZE": {
+    "military": {
+      "Askeri harcama": "3,8 milyar $ (2024)",
+      "Harcama / GSYH": "%5,0 (2024)",
+      "Silahlı kuvvet personeli": "82.000 (2020)",
+      "Kişi başına harcama": "368 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "75,9 milyar $ (2025)",
+      "Kişi başı GSYH": "7.410 $ (2025)",
+      "Enflasyon (TÜFE)": "%5,6 (2025)",
+      "İşsizlik": "%5,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "74,6 yıl (2024)",
+      "Kentleşme": "%58,6 (2025)",
+      "İnternet kullanımı": "%90,8 (2025)",
+      "Okuryazarlık": "%99,8 (2023)",
+      "CO₂ / kişi": "3,8 t (2024)"
+    },
+    "overrides": {
+      "population": 10246996,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "4 (aktif: 4)",
+      "Kataloglanmış nesne": "4",
+      "Son fırlatılan yük": "ANISCSAT-1 (2025)",
+      "Aktif yükler": "ANISCSAT-1, AZERSPACE 2 (IS-38), SPOT 7, AZERSPACE 1"
+    }
+  },
+  "BHR": {
+    "military": {
+      "Askeri harcama": "1,4 milyar $ (2024)",
+      "Harcama / GSYH": "%2,9 (2024)",
+      "Silahlı kuvvet personeli": "19.000 (2020)",
+      "Kişi başına harcama": "864 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "49,0 milyar $ (2025)",
+      "Kişi başı GSYH": "30.596 $ (2025)",
+      "Enflasyon (TÜFE)": "%-0,1 (2025)",
+      "İşsizlik": "%1,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "81,4 yıl (2024)",
+      "Kentleşme": "%100,0 (2025)",
+      "İnternet kullanımı": "%100,0 (2024)",
+      "Okuryazarlık": "%97,8 (2024)",
+      "CO₂ / kişi": "23,9 t (2024)"
+    },
+    "overrides": {
+      "population": 1600366,
+      "population_year": "2025"
+    }
+  },
+  "BGD": {
+    "military": {
+      "Askeri harcama": "4,0 milyar $ (2024)",
+      "Harcama / GSYH": "%0,9 (2024)",
+      "Silahlı kuvvet personeli": "227.000 (2020)",
+      "Kişi başına harcama": "22 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "456,3 milyar $ (2025)",
+      "Kişi başı GSYH": "2.597 $ (2025)",
+      "Enflasyon (TÜFE)": "%8,8 (2025)",
+      "İşsizlik": "%3,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "74,9 yıl (2024)",
+      "Kentleşme": "%33,2 (2025)",
+      "İnternet kullanımı": "%53,4 (2024)",
+      "Okuryazarlık": "%79,0 (2022)",
+      "CO₂ / kişi": "0,7 t (2024)"
+    },
+    "overrides": {
+      "population": 175686899,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "1 (aktif: 1)",
+      "Kataloglanmış nesne": "2",
+      "Son fırlatılan yük": "BANGABANDHUSAT-1 (2018)",
+      "Aktif yükler": "BANGABANDHUSAT-1"
+    }
+  },
+  "BLR": {
+    "military": {
+      "Askeri harcama": "1,5 milyar $ (2024)",
+      "Harcama / GSYH": "%2,1 (2024)",
+      "Silahlı kuvvet personeli": "158.000 (2020)",
+      "Kişi başına harcama": "164 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "93,4 milyar $ (2025)",
+      "Kişi başı GSYH": "10.279 $ (2025)",
+      "Enflasyon (TÜFE)": "%6,6 (2025)",
+      "İşsizlik": "%3,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "74,4 yıl (2024)",
+      "Kentleşme": "%79,5 (2025)",
+      "İnternet kullanımı": "%94,3 (2024)",
+      "Okuryazarlık": "%99,9 (2019)",
+      "CO₂ / kişi": "5,9 t (2024)"
+    },
+    "overrides": {
+      "population": 9085991,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "4 (aktif: 4)",
+      "Kataloglanmış nesne": "5",
+      "Son fırlatılan yük": "NASBSAT-2 (2025)",
+      "Aktif yükler": "NASBSAT-2, NASBSAT-1, CUBEBEL 2 (EU11S), BELINTERSAT-1"
+    }
+  },
+  "BEL": {
+    "military": {
+      "Askeri harcama": "8,6 milyar $ (2024)",
+      "Harcama / GSYH": "%1,3 (2024)",
+      "Silahlı kuvvet personeli": "24.000 (2020)",
+      "Kişi başına harcama": "716 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "725,5 milyar $ (2025)",
+      "Kişi başı GSYH": "60.750 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,5 (2025)",
+      "İşsizlik": "%5,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "82,3 yıl (2024)",
+      "Kentleşme": "%87,7 (2025)",
+      "İnternet kullanımı": "%95,8 (2024)",
+      "CO₂ / kişi": "7,3 t (2024)"
+    },
+    "overrides": {
+      "population": 11941781,
+      "population_year": "2025"
+    }
+  },
+  "BLZ": {
+    "military": {
+      "Askeri harcama": "30 milyon $ (2024)",
+      "Harcama / GSYH": "%0,9 (2024)",
+      "Silahlı kuvvet personeli": "2.000 (2020)",
+      "Kişi başına harcama": "71 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "3,3 milyar $ (2025)",
+      "Kişi başı GSYH": "7.865 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,1 (2025)",
+      "İşsizlik": "%8,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "73,7 yıl (2024)",
+      "Kentleşme": "%41,6 (2025)",
+      "İnternet kullanımı": "%80,0 (2024)",
+      "Okuryazarlık": "%87,9 (2022)",
+      "CO₂ / kişi": "0,9 t (2024)"
+    },
+    "overrides": {
+      "population": 422924,
+      "population_year": "2025"
+    }
+  },
+  "BEN": {
+    "military": {
+      "Askeri harcama": "154 milyon $ (2024)",
+      "Harcama / GSYH": "%0,7 (2024)",
+      "Silahlı kuvvet personeli": "12.000 (2020)",
+      "Kişi başına harcama": "10 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "24,6 milyar $ (2025)",
+      "Kişi başı GSYH": "1.658 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,1 (2025)",
+      "İşsizlik": "%1,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "61,0 yıl (2024)",
+      "Kentleşme": "%53,4 (2025)",
+      "İnternet kullanımı": "%34,0 (2024)",
+      "Okuryazarlık": "%51,4 (2022)",
+      "CO₂ / kişi": "0,5 t (2024)"
+    },
+    "overrides": {
+      "population": 14814460,
+      "population_year": "2025"
+    }
+  },
+  "BOL": {
+    "military": {
+      "Askeri harcama": "655 milyon $ (2024)",
+      "Harcama / GSYH": "%1,4 (2024)",
+      "Silahlı kuvvet personeli": "71.000 (2020)",
+      "Kişi başına harcama": "52 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "64,8 milyar $ (2025)",
+      "Kişi başı GSYH": "5.147 $ (2025)",
+      "Enflasyon (TÜFE)": "%19,5 (2025)",
+      "İşsizlik": "%3,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "68,7 yıl (2024)",
+      "Kentleşme": "%71,6 (2025)",
+      "İnternet kullanımı": "%79,7 (2024)",
+      "Okuryazarlık": "%96,7 (2024)",
+      "CO₂ / kişi": "2,3 t (2024)"
+    },
+    "overrides": {
+      "population": 12581843,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "1 (aktif: 1)",
+      "Kataloglanmış nesne": "1",
+      "Son fırlatılan yük": "TKSAT-1 (TUPAC KATARI) (2013)",
+      "Aktif yükler": "TKSAT-1 (TUPAC KATARI)"
+    }
+  },
+  "BIH": {
+    "military": {
+      "Askeri harcama": "216 milyon $ (2024)",
+      "Harcama / GSYH": "%0,7 (2024)",
+      "Silahlı kuvvet personeli": "11.000 (2020)",
+      "Kişi başına harcama": "68 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "32,6 milyar $ (2025)",
+      "Kişi başı GSYH": "10.381 $ (2025)",
+      "Enflasyon (TÜFE)": "%6,1 (2023)",
+      "İşsizlik": "%11,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "78,0 yıl (2024)",
+      "Kentleşme": "%52,7 (2025)",
+      "İnternet kullanımı": "%86,1 (2024)",
+      "Okuryazarlık": "%97,0 (2013)",
+      "CO₂ / kişi": "6,4 t (2024)"
+    },
+    "overrides": {
+      "population": 3140095,
+      "population_year": "2025"
+    }
+  },
+  "BWA": {
+    "military": {
+      "Askeri harcama": "568 milyon $ (2024)",
+      "Harcama / GSYH": "%2,8 (2024)",
+      "Silahlı kuvvet personeli": "9.000 (2020)",
+      "Kişi başına harcama": "221 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "19,9 milyar $ (2025)",
+      "Kişi başı GSYH": "7.778 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,7 (2025)",
+      "İşsizlik": "%24,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "69,3 yıl (2024)",
+      "Kentleşme": "%68,0 (2025)",
+      "İnternet kullanımı": "%57,5 (2024)",
+      "Okuryazarlık": "%81,2 (2003)",
+      "CO₂ / kişi": "2,7 t (2024)"
+    },
+    "overrides": {
+      "population": 2562122,
+      "population_year": "2025"
+    }
+  },
+  "BRA": {
+    "military": {
+      "Askeri harcama": "20,9 milyar $ (2024)",
+      "Harcama / GSYH": "%1,0 (2024)",
+      "Silahlı kuvvet personeli": "762.000 (2020)",
+      "Kişi başına harcama": "98 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "2,28 trilyon $ (2025)",
+      "Kişi başı GSYH": "10.713 $ (2025)",
+      "Enflasyon (TÜFE)": "%5,0 (2025)",
+      "İşsizlik": "%6,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,0 yıl (2024)",
+      "Kentleşme": "%88,2 (2025)",
+      "İnternet kullanımı": "%84,5 (2024)",
+      "Okuryazarlık": "%94,7 (2024)",
+      "CO₂ / kişi": "2,3 t (2024)"
+    },
+    "overrides": {
+      "population": 212812405,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "23 (aktif: 14)",
+      "Kataloglanmış nesne": "32",
+      "Son fırlatılan yük": "ICEYE-X43 (2024)",
+      "Aktif yükler": "ICEYE-X43, ICEYE-X39, STAR ONE D2, AMAZONIA 1, FLORIPASAT-1, ITASAT, SGDC, STAR ONE D1, STAR ONE C4, NANOSATC-BR1 (+4)"
+    }
+  },
+  "BRN": {
+    "military": {
+      "Askeri harcama": "559 milyon $ (2024)",
+      "Harcama / GSYH": "%3,6 (2024)",
+      "Silahlı kuvvet personeli": "8.000 (2020)",
+      "Kişi başına harcama": "1.197 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "15,0 milyar $ (2025)",
+      "Kişi başı GSYH": "32.234 $ (2025)",
+      "Enflasyon (TÜFE)": "%-0,3 (2025)",
+      "İşsizlik": "%5,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "75,5 yıl (2024)",
+      "Kentleşme": "%75,0 (2025)",
+      "İnternet kullanımı": "%96,3 (2024)",
+      "Okuryazarlık": "%96,1 (2011)",
+      "CO₂ / kişi": "20,2 t (2024)"
+    },
+    "overrides": {
+      "population": 466330,
+      "population_year": "2025"
+    }
+  },
+  "BGR": {
+    "military": {
+      "Askeri harcama": "2,3 milyar $ (2024)",
+      "Harcama / GSYH": "%2,1 (2024)",
+      "Silahlı kuvvet personeli": "37.000 (2020)",
+      "Kişi başına harcama": "362 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "130,8 milyar $ (2025)",
+      "Kişi başı GSYH": "20.328 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,6 (2025)",
+      "İşsizlik": "%3,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "75,8 yıl (2024)",
+      "Kentleşme": "%74,2 (2025)",
+      "İnternet kullanımı": "%82,4 (2024)",
+      "Okuryazarlık": "%98,3 (2011)",
+      "CO₂ / kişi": "5,3 t (2024)"
+    },
+    "overrides": {
+      "population": 6433302,
+      "population_year": "2025"
+    }
+  },
+  "BFA": {
+    "military": {
+      "Askeri harcama": "1,0 milyar $ (2024)",
+      "Harcama / GSYH": "%4,7 (2024)",
+      "Silahlı kuvvet personeli": "11.000 (2020)",
+      "Kişi başına harcama": "42 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "27,6 milyar $ (2025)",
+      "Kişi başı GSYH": "1.147 $ (2025)",
+      "Enflasyon (TÜFE)": "%-0,6 (2025)",
+      "İşsizlik": "%3,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "61,3 yıl (2024)",
+      "Kentleşme": "%28,9 (2025)",
+      "İnternet kullanımı": "%28,3 (2024)",
+      "Okuryazarlık": "%41,6 (2023)",
+      "CO₂ / kişi": "0,3 t (2024)"
+    },
+    "overrides": {
+      "population": 24074580,
+      "population_year": "2025"
+    }
+  },
+  "BDI": {
+    "military": {
+      "Askeri harcama": "172 milyon $ (2024)",
+      "Harcama / GSYH": "%3,8 (2024)",
+      "Silahlı kuvvet personeli": "31.000 (2020)",
+      "Kişi başına harcama": "11 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "3,4 milyar $ (2025)",
+      "Kişi başı GSYH": "233 $ (2025)",
+      "Enflasyon (TÜFE)": "%34,1 (2025)",
+      "İşsizlik": "%0,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "63,8 yıl (2024)",
+      "Kentleşme": "%25,7 (2025)",
+      "İnternet kullanımı": "%8,6 (2024)",
+      "Okuryazarlık": "%71,3 (2020)",
+      "CO₂ / kişi": "0,1 t (2024)"
+    },
+    "overrides": {
+      "population": 14390003,
+      "population_year": "2025"
+    }
+  },
+  "CPV": {
+    "military": {
+      "Askeri harcama": "17 milyon $ (2024)",
+      "Harcama / GSYH": "%0,6 (2024)",
+      "Silahlı kuvvet personeli": "1.000 (2020)",
+      "Kişi başına harcama": "31 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "3,1 milyar $ (2025)",
+      "Kişi başı GSYH": "5.796 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,3 (2025)",
+      "İşsizlik": "%11,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,2 yıl (2024)",
+      "Kentleşme": "%77,6 (2025)",
+      "İnternet kullanımı": "%74,7 (2024)",
+      "Okuryazarlık": "%88,5 (2024)",
+      "CO₂ / kişi": "1,3 t (2024)"
+    },
+    "overrides": {
+      "population": 527326,
+      "population_year": "2025"
+    }
+  },
+  "KHM": {
+    "military": {
+      "Askeri harcama": "721 milyon $ (2024)",
+      "Harcama / GSYH": "%1,5 (2024)",
+      "Silahlı kuvvet personeli": "191.000 (2020)",
+      "Kişi başına harcama": "40 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "51,3 milyar $ (2025)",
+      "Kişi başı GSYH": "2.872 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,4 (2025)",
+      "İşsizlik": "%0,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "70,8 yıl (2024)",
+      "Kentleşme": "%41,1 (2025)",
+      "İnternet kullanımı": "%68,5 (2024)",
+      "Okuryazarlık": "%71,9 (2021)",
+      "CO₂ / kişi": "1,1 t (2024)"
+    },
+    "overrides": {
+      "population": 17847982,
+      "population_year": "2025"
+    }
+  },
+  "CMR": {
+    "military": {
+      "Askeri harcama": "535 milyon $ (2024)",
+      "Harcama / GSYH": "%1,0 (2024)",
+      "Silahlı kuvvet personeli": "34.000 (2020)",
+      "Kişi başına harcama": "17 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "58,9 milyar $ (2025)",
+      "Kişi başı GSYH": "1.972 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,4 (2025)",
+      "İşsizlik": "%3,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "64,0 yıl (2024)",
+      "Kentleşme": "%55,7 (2025)",
+      "İnternet kullanımı": "%46,3 (2024)",
+      "Okuryazarlık": "%72,6 (2018)",
+      "CO₂ / kişi": "0,4 t (2024)"
+    },
+    "overrides": {
+      "population": 29879337,
+      "population_year": "2025"
+    }
+  },
+  "CAN": {
+    "military": {
+      "Askeri harcama": "29,3 milyar $ (2024)",
+      "Harcama / GSYH": "%1,3 (2024)",
+      "Silahlı kuvvet personeli": "72.000 (2020)",
+      "Kişi başına harcama": "704 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "2,32 trilyon $ (2025)",
+      "Kişi başı GSYH": "55.697 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,1 (2025)",
+      "İşsizlik": "%6,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "82,1 yıl (2024)",
+      "Kentleşme": "%82,9 (2025)",
+      "İnternet kullanımı": "%94,4 (2024)",
+      "CO₂ / kişi": "14,0 t (2024)"
+    },
+    "overrides": {
+      "population": 41651653,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "75 (aktif: 54)",
+      "Kataloglanmış nesne": "119",
+      "Son fırlatılan yük": "MARMOTSAT (2026)",
+      "Aktif yükler": "MARMOTSAT, FRONTIERSAT, AETHER-9, AETHER-8, AETHER-7, AETHER-6, AETHER-5, AETHER-4, AETHER-3, AETHER-12 (+44)"
+    }
+  },
+  "CAF": {
+    "military": {
+      "Askeri harcama": "71 milyon $ (2024)",
+      "Harcama / GSYH": "%2,5 (2024)",
+      "Silahlı kuvvet personeli": "10.000 (2020)",
+      "Kişi başına harcama": "12 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "3,1 milyar $ (2025)",
+      "Kişi başı GSYH": "556 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,0 (2025)",
+      "İşsizlik": "%6,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "57,7 yıl (2024)",
+      "Kentleşme": "%44,6 (2025)",
+      "İnternet kullanımı": "%13,8 (2024)",
+      "Okuryazarlık": "%42,4 (2019)",
+      "CO₂ / kişi": "0,1 t (2024)"
+    },
+    "overrides": {
+      "population": 5513282,
+      "population_year": "2025"
+    }
+  },
+  "TCD": {
+    "military": {
+      "Askeri harcama": "558 milyon $ (2024)",
+      "Harcama / GSYH": "%3,0 (2024)",
+      "Silahlı kuvvet personeli": "45.000 (2020)",
+      "Kişi başına harcama": "26 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "21,5 milyar $ (2025)",
+      "Kişi başı GSYH": "1.022 $ (2025)",
+      "Enflasyon (TÜFE)": "%-3,9 (2025)",
+      "İşsizlik": "%1,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "55,2 yıl (2024)",
+      "Kentleşme": "%27,6 (2025)",
+      "İnternet kullanımı": "%12,6 (2024)",
+      "Okuryazarlık": "%30,6 (2019)",
+      "CO₂ / kişi": "0,1 t (2024)"
+    },
+    "overrides": {
+      "population": 21003705,
+      "population_year": "2025"
+    }
+  },
+  "CHL": {
+    "military": {
+      "Askeri harcama": "5,1 milyar $ (2024)",
+      "Harcama / GSYH": "%1,6 (2024)",
+      "Silahlı kuvvet personeli": "114.000 (2020)",
+      "Kişi başına harcama": "257 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "357,4 milyar $ (2025)",
+      "Kişi başı GSYH": "17.994 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,2 (2025)",
+      "İşsizlik": "%9,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "81,4 yıl (2024)",
+      "Kentleşme": "%89,2 (2025)",
+      "İnternet kullanımı": "%95,6 (2024)",
+      "Okuryazarlık": "%96,4 (2017)",
+      "CO₂ / kişi": "3,9 t (2024)"
+    },
+    "overrides": {
+      "population": 19859921,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "4 (aktif: 3)",
+      "Kataloglanmış nesne": "8",
+      "Son fırlatılan yük": "LEMU NGE (2024)",
+      "Aktif yükler": "LEMU NGE, RUNNER-1 (TYVAK-1005), SSOT"
+    }
+  },
+  "CHN": {
+    "military": {
+      "Askeri harcama": "313,7 milyar $ (2024)",
+      "Harcama / GSYH": "%1,7 (2024)",
+      "Silahlı kuvvet personeli": "2.535.000 (2020)",
+      "Kişi başına harcama": "222 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "19,50 trilyon $ (2025)",
+      "Kişi başı GSYH": "13.861 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,1 (2025)",
+      "İşsizlik": "%4,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "78,0 yıl (2024)",
+      "Kentleşme": "%66,3 (2025)",
+      "İnternet kullanımı": "%91,6 (2025)",
+      "Okuryazarlık": "%96,7 (2020)",
+      "CO₂ / kişi": "9,3 t (2024)"
+    },
+    "overrides": {
+      "population": 1406585000,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "1582 (aktif: 1503)",
+      "Kataloglanmış nesne": "9.282",
+      "Son fırlatılan yük": "JAMX01 (JING'AN DREAM STAR) (2026)",
+      "Aktif yükler": "OBJECT G, OBJECT F, OBJECT E, OBJECT D, OBJECT C, OBJECT B, JAMX01 (JING'AN DREAM STAR), HONGHU-03, GUOWANG 24 OBJECT J, GUOWANG 24 OBJECT H (+1493)",
+      "Yörünge fırlatma": "Var",
+      "İnsanlı uçuş": "Var"
+    }
+  },
+  "COL": {
+    "military": {
+      "Askeri harcama": "15,1 milyar $ (2024)",
+      "Harcama / GSYH": "%3,4 (2024)",
+      "Silahlı kuvvet personeli": "428.000 (2020)",
+      "Kişi başına harcama": "282 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "457,4 milyar $ (2025)",
+      "Kişi başı GSYH": "8.561 $ (2025)",
+      "Enflasyon (TÜFE)": "%5,1 (2025)",
+      "İşsizlik": "%8,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "77,9 yıl (2024)",
+      "Kentleşme": "%78,8 (2025)",
+      "İnternet kullanımı": "%79,3 (2024)",
+      "Okuryazarlık": "%95,3 (2024)",
+      "CO₂ / kişi": "1,8 t (2024)"
+    },
+    "overrides": {
+      "population": 53425635,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "1 (aktif: 0)",
+      "Kataloglanmış nesne": "3",
+      "Son fırlatılan yük": "LIBERTAD-1 (2007)"
+    }
+  },
+  "COD": {
+    "military": {
+      "Askeri harcama": "899 milyon $ (2024)",
+      "Harcama / GSYH": "%1,2 (2024)",
+      "Silahlı kuvvet personeli": "134.000 (2020)",
+      "Kişi başına harcama": "7 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "91,0 milyar $ (2025)",
+      "Kişi başı GSYH": "806 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,9 (2016)",
+      "İşsizlik": "%4,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "62,1 yıl (2024)",
+      "Kentleşme": "%45,1 (2025)",
+      "İnternet kullanımı": "%19,7 (2024)",
+      "Okuryazarlık": "%68,5 (2023)",
+      "CO₂ / kişi": "0,1 t (2024)"
+    },
+    "overrides": {
+      "population": 112832473,
+      "population_year": "2025"
+    }
+  },
+  "COG": {
+    "military": {
+      "Askeri harcama": "182 milyon $ (2024)",
+      "Harcama / GSYH": "%1,2 (2024)",
+      "Silahlı kuvvet personeli": "12.000 (2020)",
+      "Kişi başına harcama": "28 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "16,3 milyar $ (2025)",
+      "Kişi başı GSYH": "2.514 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,4 (2025)",
+      "İşsizlik": "%19,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "66,0 yıl (2024)",
+      "Kentleşme": "%64,1 (2025)",
+      "İnternet kullanımı": "%47,3 (2024)",
+      "Okuryazarlık": "%76,1 (2005)",
+      "CO₂ / kişi": "1,3 t (2024)"
+    },
+    "overrides": {
+      "population": 6484437,
+      "population_year": "2025"
+    }
+  },
+  "CRI": {
+    "military": {
+      "Askeri harcama": "0 $ (2024)",
+      "Silahlı kuvvet personeli": "10.000 (2020)",
+      "Kişi başına harcama": "0 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "102,9 milyar $ (2025)",
+      "Kişi başı GSYH": "19.970 $ (2025)",
+      "Enflasyon (TÜFE)": "%-0,1 (2025)",
+      "İşsizlik": "%6,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "81,0 yıl (2024)",
+      "Kentleşme": "%79,7 (2025)",
+      "İnternet kullanımı": "%87,2 (2024)",
+      "Okuryazarlık": "%97,4 (2011)",
+      "CO₂ / kişi": "1,6 t (2024)"
+    },
+    "overrides": {
+      "population": 5152950,
+      "population_year": "2025"
+    }
+  },
+  "CIV": {
+    "military": {
+      "Askeri harcama": "658 milyon $ (2024)",
+      "Harcama / GSYH": "%0,8 (2024)",
+      "Silahlı kuvvet personeli": "27.000 (2020)",
+      "Kişi başına harcama": "20 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "99,8 milyar $ (2025)",
+      "Kişi başı GSYH": "3.050 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,1 (2025)",
+      "İşsizlik": "%2,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "62,1 yıl (2024)",
+      "Kentleşme": "%54,5 (2025)",
+      "İnternet kullanımı": "%41,4 (2024)",
+      "Okuryazarlık": "%50,0 (2021)",
+      "CO₂ / kişi": "0,6 t (2024)"
+    },
+    "overrides": {
+      "population": 32711547,
+      "population_year": "2025"
+    }
+  },
+  "HRV": {
+    "military": {
+      "Askeri harcama": "1,6 milyar $ (2024)",
+      "Harcama / GSYH": "%1,8 (2024)",
+      "Silahlı kuvvet personeli": "20.000 (2020)",
+      "Kişi başına harcama": "420 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "105,1 milyar $ (2025)",
+      "Kişi başı GSYH": "27.103 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,7 (2025)",
+      "İşsizlik": "%5,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "78,9 yıl (2024)",
+      "Kentleşme": "%57,8 (2025)",
+      "İnternet kullanımı": "%83,6 (2024)",
+      "Okuryazarlık": "%98,2 (2001)",
+      "CO₂ / kişi": "4,8 t (2024)"
+    },
+    "overrides": {
+      "population": 3876200,
+      "population_year": "2025"
+    }
+  },
+  "CUB": {
+    "military": {
+      "Askeri harcama": "129 milyon $ (2018)",
+      "Harcama / GSYH": "%2,9 (2018)",
+      "Silahlı kuvvet personeli": "76.000 (2020)",
+      "Kişi başına harcama": "11 $ (2018)"
+    },
+    "economy": {
+      "GSYH": "107,4 milyar $ (2020)",
+      "Kişi başı GSYH": "9.605 $ (2020)",
+      "İşsizlik": "%1,7 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "78,3 yıl (2024)",
+      "Kentleşme": "%77,2 (2025)",
+      "İnternet kullanımı": "%70,5 (2024)",
+      "Okuryazarlık": "%97,7 (2019)",
+      "CO₂ / kişi": "1,9 t (2024)"
+    },
+    "overrides": {
+      "population": 10937203,
+      "population_year": "2025"
+    }
+  },
+  "CYP": {
+    "military": {
+      "Askeri harcama": "598 milyon $ (2024)",
+      "Harcama / GSYH": "%1,6 (2024)",
+      "Silahlı kuvvet personeli": "13.000 (2020)",
+      "Kişi başına harcama": "436 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "41,2 milyar $ (2025)",
+      "Kişi başı GSYH": "41.783 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,1 (2025)",
+      "İşsizlik": "%4,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "81,8 yıl (2024)",
+      "Kentleşme": "%66,7 (2025)",
+      "İnternet kullanımı": "%89,6 (2024)",
+      "Okuryazarlık": "%98,7 (2011)",
+      "CO₂ / kişi": "5,4 t (2024)"
+    },
+    "overrides": {
+      "population": 1370754,
+      "population_year": "2025"
+    }
+  },
+  "CZE": {
+    "military": {
+      "Askeri harcama": "6,5 milyar $ (2024)",
+      "Harcama / GSYH": "%1,9 (2024)",
+      "Silahlı kuvvet personeli": "27.000 (2020)",
+      "Kişi başına harcama": "599 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "391,0 milyar $ (2025)",
+      "Kişi başı GSYH": "35.917 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,5 (2025)",
+      "İşsizlik": "%2,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "80,0 yıl (2024)",
+      "Kentleşme": "%72,9 (2025)",
+      "İnternet kullanımı": "%87,7 (2024)",
+      "CO₂ / kişi": "7,1 t (2024)"
+    },
+    "overrides": {
+      "population": 10886878,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "7 (aktif: 3)",
+      "Kataloglanmış nesne": "16",
+      "Son fırlatılan yük": "KOSTKA (2026)",
+      "Aktif yükler": "KOSTKA, TROLL, LASARSAT"
+    }
+  },
+  "DNK": {
+    "military": {
+      "Askeri harcama": "10,0 milyar $ (2024)",
+      "Harcama / GSYH": "%2,4 (2024)",
+      "Silahlı kuvvet personeli": "15.000 (2020)",
+      "Kişi başına harcama": "1.657 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "462,5 milyar $ (2025)",
+      "Kişi başı GSYH": "76.970 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,9 (2025)",
+      "İşsizlik": "%5,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "82,3 yıl (2024)",
+      "Kentleşme": "%88,8 (2025)",
+      "İnternet kullanımı": "%99,8 (2024)",
+      "CO₂ / kişi": "4,3 t (2024)"
+    },
+    "overrides": {
+      "population": 6009169,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "9 (aktif: 5)",
+      "Kataloglanmış nesne": "18",
+      "Son fırlatılan yük": "DISCO-2 (2026)",
+      "Aktif yükler": "DISCO-2, BIFROST-DNK, EDISON-1, DTUSAT-2, GOMX-1"
+    }
+  },
+  "DJI": {
+    "military": {
+      "Askeri harcama": "36 milyon $ (2008)",
+      "Harcama / GSYH": "%2,6 (2008)",
+      "Silahlı kuvvet personeli": "13.000 (2020)",
+      "Kişi başına harcama": "30 $ (2008)"
+    },
+    "economy": {
+      "GSYH": "4,6 milyar $ (2025)",
+      "Kişi başı GSYH": "3.905 $ (2025)",
+      "Enflasyon (TÜFE)": "%-0,3 (2025)",
+      "İşsizlik": "%26,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "66,2 yıl (2024)",
+      "Kentleşme": "%73,0 (2025)",
+      "İnternet kullanımı": "%65,3 (2024)",
+      "CO₂ / kişi": "0,8 t (2024)"
+    },
+    "overrides": {
+      "population": 1184076,
+      "population_year": "2025"
+    }
+  },
+  "DOM": {
+    "military": {
+      "Askeri harcama": "981 milyon $ (2024)",
+      "Harcama / GSYH": "%0,8 (2024)",
+      "Silahlı kuvvet personeli": "71.000 (2020)",
+      "Kişi başına harcama": "85 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "127,4 milyar $ (2025)",
+      "Kişi başı GSYH": "11.059 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,9 (2025)",
+      "İşsizlik": "%5,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "73,9 yıl (2024)",
+      "Kentleşme": "%72,5 (2025)",
+      "İnternet kullanımı": "%91,0 (2024)",
+      "Okuryazarlık": "%94,0 (2024)",
+      "CO₂ / kişi": "3,0 t (2024)"
+    },
+    "overrides": {
+      "population": 11520487,
+      "population_year": "2025"
+    }
+  },
+  "ECU": {
+    "military": {
+      "Askeri harcama": "2,7 milyar $ (2024)",
+      "Harcama / GSYH": "%2,2 (2024)",
+      "Silahlı kuvvet personeli": "42.000 (2020)",
+      "Kişi başına harcama": "147 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "130,3 milyar $ (2025)",
+      "Kişi başı GSYH": "7.125 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,7 (2025)",
+      "İşsizlik": "%3,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "77,6 yıl (2024)",
+      "Kentleşme": "%63,4 (2025)",
+      "İnternet kullanımı": "%77,2 (2024)",
+      "Okuryazarlık": "%93,5 (2024)",
+      "CO₂ / kişi": "2,6 t (2024)"
+    },
+    "overrides": {
+      "population": 18289896,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "2 (aktif: 2)",
+      "Kataloglanmış nesne": "2",
+      "Son fırlatılan yük": "NEE-02 KRYSAOR (2013)",
+      "Aktif yükler": "NEE-02 KRYSAOR, NEE-01 PEGASO"
+    }
+  },
+  "EGY": {
+    "military": {
+      "Askeri harcama": "2,4 milyar $ (2024)",
+      "Harcama / GSYH": "%0,7 (2024)",
+      "Silahlı kuvvet personeli": "836.000 (2020)",
+      "Kişi başına harcama": "20 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "365,3 milyar $ (2025)",
+      "Kişi başı GSYH": "3.085 $ (2025)",
+      "Enflasyon (TÜFE)": "%14,1 (2025)",
+      "İşsizlik": "%6,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "71,8 yıl (2024)",
+      "Kentleşme": "%42,9 (2025)",
+      "İnternet kullanımı": "%74,6 (2024)",
+      "Okuryazarlık": "%79,5 (2022)",
+      "CO₂ / kişi": "2,5 t (2024)"
+    },
+    "overrides": {
+      "population": 118365995,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "13 (aktif: 9)",
+      "Kataloglanmış nesne": "15",
+      "Son fırlatılan yük": "NEXSAT-1 (2024)",
+      "Aktif yükler": "NEXSAT-1, XINGCHI-1 02A, MISRSAT-2, HORUS 2, HORUS 1, NILESAT 301, TIBA-1, EGYPTSAT-A (MISRSAT-A), NILESAT 201"
+    }
+  },
+  "SLV": {
+    "military": {
+      "Askeri harcama": "425 milyon $ (2024)",
+      "Harcama / GSYH": "%1,2 (2024)",
+      "Silahlı kuvvet personeli": "42.000 (2020)",
+      "Kişi başına harcama": "66 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "36,7 milyar $ (2025)",
+      "Kişi başı GSYH": "5.766 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,3 (2025)",
+      "İşsizlik": "%3,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "72,3 yıl (2024)",
+      "Kentleşme": "%75,5 (2025)",
+      "İnternet kullanımı": "%66,5 (2024)",
+      "Okuryazarlık": "%89,8 (2024)",
+      "CO₂ / kişi": "1,5 t (2024)"
+    },
+    "overrides": {
+      "population": 6365503,
+      "population_year": "2025"
+    }
+  },
+  "GNQ": {
+    "military": {
+      "Askeri harcama": "113 milyon $ (2024)",
+      "Harcama / GSYH": "%1,0 (2024)",
+      "Silahlı kuvvet personeli": "1.000 (2020)",
+      "Kişi başına harcama": "58 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "12,8 milyar $ (2025)",
+      "Kişi başı GSYH": "6.615 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,9 (2024)",
+      "İşsizlik": "%8,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "63,9 yıl (2024)",
+      "Kentleşme": "%71,6 (2025)",
+      "İnternet kullanımı": "%63,3 (2024)",
+      "Okuryazarlık": "%88,3 (2000)",
+      "CO₂ / kişi": "2,6 t (2024)"
+    },
+    "overrides": {
+      "population": 1938431,
+      "population_year": "2025"
+    }
+  },
+  "ERI": {
+    "military": {
+      "Askeri harcama": "182 milyon $ (2003)",
+      "Harcama / GSYH": "%20,9 (2003)",
+      "Silahlı kuvvet personeli": "202.000 (2020)",
+      "Kişi başına harcama": "50 $ (2003)"
+    },
+    "economy": {
+      "GSYH": "2,1 milyar $ (2011)",
+      "Kişi başı GSYH": "688 $ (2011)",
+      "İşsizlik": "%6,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "68,9 yıl (2024)",
+      "Kentleşme": "%34,5 (2025)",
+      "İnternet kullanımı": "%14,3 (2020)",
+      "Okuryazarlık": "%64,7 (2008)",
+      "CO₂ / kişi": "0,2 t (2024)"
+    },
+    "overrides": {
+      "population": 3607003,
+      "population_year": "2025"
+    }
+  },
+  "EST": {
+    "military": {
+      "Askeri harcama": "1,4 milyar $ (2024)",
+      "Harcama / GSYH": "%3,4 (2024)",
+      "Silahlı kuvvet personeli": "7.000 (2020)",
+      "Kişi başına harcama": "1.055 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "47,0 milyar $ (2025)",
+      "Kişi başı GSYH": "34.417 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,8 (2025)",
+      "İşsizlik": "%8,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "79,3 yıl (2024)",
+      "Kentleşme": "%70,7 (2025)",
+      "İnternet kullanımı": "%92,2 (2024)",
+      "Okuryazarlık": "%99,9 (2011)",
+      "CO₂ / kişi": "7,8 t (2024)"
+    },
+    "overrides": {
+      "population": 1366475,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "1 (aktif: 0)",
+      "Kataloglanmış nesne": "2",
+      "Son fırlatılan yük": "ESTCUBE 1 (2013)"
+    }
+  },
+  "SWZ": {
+    "military": {
+      "Askeri harcama": "80 milyon $ (2024)",
+      "Harcama / GSYH": "%1,4 (2024)",
+      "Silahlı kuvvet personeli": "3.000 (1999)",
+      "Kişi başına harcama": "63 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "5,2 milyar $ (2025)",
+      "Kişi başı GSYH": "4.108 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,6 (2019)",
+      "İşsizlik": "%34,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "64,3 yıl (2024)",
+      "Kentleşme": "%26,7 (2025)",
+      "İnternet kullanımı": "%63,4 (2024)",
+      "Okuryazarlık": "%90,8 (2022)",
+      "CO₂ / kişi": "0,9 t (2024)"
+    },
+    "overrides": {
+      "population": 1256174,
+      "population_year": "2025"
+    }
+  },
+  "ETH": {
+    "military": {
+      "Askeri harcama": "922 milyon $ (2024)",
+      "Harcama / GSYH": "%0,7 (2024)",
+      "Silahlı kuvvet personeli": "138.000 (2020)",
+      "Kişi başına harcama": "6 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "126,4 milyar $ (2025)",
+      "Kişi başı GSYH": "932 $ (2025)",
+      "Enflasyon (TÜFE)": "%13,2 (2025)",
+      "İşsizlik": "%3,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "67,6 yıl (2024)",
+      "Kentleşme": "%24,1 (2025)",
+      "İnternet kullanımı": "%21,9 (2024)",
+      "Okuryazarlık": "%60,5 (2022)",
+      "CO₂ / kişi": "0,1 t (2024)"
+    },
+    "overrides": {
+      "population": 135472051,
+      "population_year": "2025"
+    }
+  },
+  "FJI": {
+    "military": {
+      "Askeri harcama": "78 milyon $ (2024)",
+      "Harcama / GSYH": "%1,3 (2024)",
+      "Silahlı kuvvet personeli": "4.000 (2020)",
+      "Kişi başına harcama": "83 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "6,2 milyar $ (2025)",
+      "Kişi başı GSYH": "6.642 $ (2025)",
+      "Enflasyon (TÜFE)": "%-1,4 (2025)",
+      "İşsizlik": "%5,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "67,5 yıl (2024)",
+      "Kentleşme": "%59,5 (2025)",
+      "İnternet kullanımı": "%74,7 (2024)",
+      "CO₂ / kişi": "1,6 t (2024)"
+    },
+    "overrides": {
+      "population": 933154,
+      "population_year": "2025"
+    }
+  },
+  "FIN": {
+    "military": {
+      "Askeri harcama": "7,0 milyar $ (2024)",
+      "Harcama / GSYH": "%2,3 (2024)",
+      "Silahlı kuvvet personeli": "22.000 (2020)",
+      "Kişi başına harcama": "1.237 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "317,0 milyar $ (2025)",
+      "Kişi başı GSYH": "56.148 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,3 (2025)",
+      "İşsizlik": "%9,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "82,3 yıl (2024)",
+      "Kentleşme": "%74,5 (2025)",
+      "İnternet kullanımı": "%93,7 (2024)",
+      "CO₂ / kişi": "5,5 t (2024)"
+    },
+    "overrides": {
+      "population": 5646436,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "28 (aktif: 27)",
+      "Kataloglanmış nesne": "45",
+      "Son fırlatılan yük": "ICEYE-X77 (2026)",
+      "Aktif yükler": "ICEYE-X80, ICEYE-X77, ICEYE-X72, ICEYE-X71, ICEYE-X63, ICEYE-X61, ICEYE-X58, FORESAIL-1 PRIME, ICEYE-X56, ICEYE-X55 (+17)"
+    }
+  },
+  "FRA": {
+    "military": {
+      "Askeri harcama": "64,7 milyar $ (2024)",
+      "Harcama / GSYH": "%2,1 (2024)",
+      "Silahlı kuvvet personeli": "304.000 (2020)",
+      "Kişi başına harcama": "941 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "3,37 trilyon $ (2025)",
+      "Kişi başı GSYH": "48.985 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,9 (2025)",
+      "İşsizlik": "%7,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "83,0 yıl (2024)",
+      "Kentleşme": "%78,8 (2025)",
+      "İnternet kullanımı": "%88,7 (2024)",
+      "CO₂ / kişi": "4,0 t (2024)"
+    },
+    "overrides": {
+      "population": 68720337,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "129 (aktif: 76)",
+      "Kataloglanmış nesne": "1.485",
+      "Son fırlatılan yük": "BRO-31 (2026)",
+      "Aktif yükler": "BRO-31, BRO-22, BRO-21, SPACEVAN-002, OUT OF THE BOX (OOTB), FLYLAB2, FLYLAB1, BRO-19, BRO-20, BRO-17 (+66)",
+      "Yörünge fırlatma": "Ariane (ESA ortaklığı)"
+    }
+  },
+  "GAB": {
+    "military": {
+      "Askeri harcama": "319 milyon $ (2024)",
+      "Harcama / GSYH": "%1,5 (2024)",
+      "Silahlı kuvvet personeli": "7.000 (2020)",
+      "Kişi başına harcama": "123 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "21,4 milyar $ (2025)",
+      "Kişi başı GSYH": "8.263 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,8 (2025)",
+      "İşsizlik": "%20,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "68,5 yıl (2024)",
+      "Kentleşme": "%92,1 (2025)",
+      "İnternet kullanımı": "%68,7 (2024)",
+      "Okuryazarlık": "%88,9 (2021)",
+      "CO₂ / kişi": "2,0 t (2024)"
+    },
+    "overrides": {
+      "population": 2593130,
+      "population_year": "2025"
+    }
+  },
+  "GMB": {
+    "military": {
+      "Askeri harcama": "14 milyon $ (2024)",
+      "Harcama / GSYH": "%0,6 (2024)",
+      "Silahlı kuvvet personeli": "4.000 (2020)",
+      "Kişi başına harcama": "5 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "2,6 milyar $ (2025)",
+      "Kişi başı GSYH": "919 $ (2025)",
+      "Enflasyon (TÜFE)": "%11,6 (2024)",
+      "İşsizlik": "%6,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "66,1 yıl (2024)",
+      "Kentleşme": "%65,0 (2025)",
+      "İnternet kullanımı": "%49,5 (2024)",
+      "Okuryazarlık": "%51,6 (2021)",
+      "CO₂ / kişi": "0,2 t (2024)"
+    },
+    "overrides": {
+      "population": 2822093,
+      "population_year": "2025"
+    }
+  },
+  "GEO": {
+    "military": {
+      "Askeri harcama": "616 milyon $ (2024)",
+      "Harcama / GSYH": "%1,9 (2024)",
+      "Silahlı kuvvet personeli": "26.000 (2020)",
+      "Kişi başına harcama": "156 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "38,1 milyar $ (2025)",
+      "Kişi başı GSYH": "9.691 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,9 (2025)",
+      "İşsizlik": "%12,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "74,7 yıl (2024)",
+      "Kentleşme": "%61,2 (2025)",
+      "İnternet kullanımı": "%83,8 (2024)",
+      "Okuryazarlık": "%99,7 (2024)",
+      "CO₂ / kişi": "3,5 t (2024)"
+    },
+    "overrides": {
+      "population": 3935766,
+      "population_year": "2025"
+    }
+  },
+  "DEU": {
+    "military": {
+      "Askeri harcama": "88,5 milyar $ (2024)",
+      "Harcama / GSYH": "%1,9 (2024)",
+      "Silahlı kuvvet personeli": "183.000 (2020)",
+      "Kişi başına harcama": "1.059 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "5,05 trilyon $ (2025)",
+      "Kişi başı GSYH": "60.496 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,2 (2025)",
+      "İşsizlik": "%3,7 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "80,8 yıl (2024)",
+      "Kentleşme": "%82,1 (2025)",
+      "İnternet kullanımı": "%93,5 (2024)",
+      "CO₂ / kişi": "6,9 t (2024)"
+    },
+    "overrides": {
+      "population": 83491249,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "101 (aktif: 74)",
+      "Kataloglanmış nesne": "154",
+      "Son fırlatılan yük": "TOM-1 (2026)",
+      "Aktif yükler": "TOM-3, TOM-2, TOM-1, REPLICATOR 2, LEMUR-2-NURAY, LEMUR-2-ELEONORE, CUBY-5, CUBY-4, CUBY-3, CUBY-2 (+64)"
+    }
+  },
+  "GHA": {
+    "military": {
+      "Askeri harcama": "269 milyon $ (2024)",
+      "Harcama / GSYH": "%0,4 (2024)",
+      "Silahlı kuvvet personeli": "16.000 (2020)",
+      "Kişi başına harcama": "7 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "114,2 milyar $ (2025)",
+      "Kişi başı GSYH": "3.257 $ (2025)",
+      "Enflasyon (TÜFE)": "%14,2 (2025)",
+      "İşsizlik": "%3,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "65,7 yıl (2024)",
+      "Kentleşme": "%58,9 (2025)",
+      "İnternet kullanımı": "%72,2 (2024)",
+      "Okuryazarlık": "%76,5 (2021)",
+      "CO₂ / kişi": "0,7 t (2024)"
+    },
+    "overrides": {
+      "population": 35064272,
+      "population_year": "2025"
+    }
+  },
+  "GRC": {
+    "military": {
+      "Askeri harcama": "8,0 milyar $ (2024)",
+      "Harcama / GSYH": "%3,1 (2024)",
+      "Silahlı kuvvet personeli": "147.000 (2020)",
+      "Kişi başına harcama": "770 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "280,6 milyar $ (2025)",
+      "Kişi başı GSYH": "26.948 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,5 (2025)",
+      "İşsizlik": "%8,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "81,8 yıl (2024)",
+      "Kentleşme": "%79,2 (2025)",
+      "İnternet kullanımı": "%86,3 (2024)",
+      "Okuryazarlık": "%93,9 (2009)",
+      "CO₂ / kişi": "5,0 t (2024)"
+    },
+    "overrides": {
+      "population": 10413962,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "19 (aktif: 18)",
+      "Kataloglanmış nesne": "21",
+      "Son fırlatılan yük": "HYPERION GR-1 (2026)",
+      "Aktif yükler": "HYPERION GR-1, SELENE, HELIOS, FOREST-19 (PATADASTRA), FOREST-18 (MANGOSHRIKHAND), FOREST-17 (TELPERION), FOREST-16 (SOWITASGOHT), PEAKSAT, OPTISAT, ERMIS-3 (+8)"
+    }
+  },
+  "GTM": {
+    "military": {
+      "Askeri harcama": "415 milyon $ (2024)",
+      "Harcama / GSYH": "%0,4 (2024)",
+      "Silahlı kuvvet personeli": "43.000 (2020)",
+      "Kişi başına harcama": "22 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "123,3 milyar $ (2025)",
+      "Kişi başı GSYH": "6.598 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,5 (2025)",
+      "İşsizlik": "%2,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "72,7 yıl (2024)",
+      "Kentleşme": "%56,3 (2025)",
+      "İnternet kullanımı": "%60,2 (2024)",
+      "Okuryazarlık": "%82,1 (2024)",
+      "CO₂ / kişi": "1,1 t (2024)"
+    },
+    "overrides": {
+      "population": 18687881,
+      "population_year": "2025"
+    }
+  },
+  "GIN": {
+    "military": {
+      "Askeri harcama": "562 milyon $ (2024)",
+      "Harcama / GSYH": "%2,1 (2024)",
+      "Silahlı kuvvet personeli": "13.000 (2020)",
+      "Kişi başına harcama": "37 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "28,3 milyar $ (2025)",
+      "Kişi başı GSYH": "1.877 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,5 (2025)",
+      "İşsizlik": "%5,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "60,9 yıl (2024)",
+      "Kentleşme": "%38,5 (2025)",
+      "İnternet kullanımı": "%33,3 (2024)",
+      "Okuryazarlık": "%39,6 (2018)",
+      "CO₂ / kişi": "0,4 t (2024)"
+    },
+    "overrides": {
+      "population": 15099727,
+      "population_year": "2025"
+    }
+  },
+  "GNB": {
+    "military": {
+      "Askeri harcama": "25 milyon $ (2023)",
+      "Harcama / GSYH": "%1,2 (2023)",
+      "Silahlı kuvvet personeli": "4.000 (2020)",
+      "Kişi başına harcama": "11 $ (2023)"
+    },
+    "economy": {
+      "GSYH": "2,5 milyar $ (2025)",
+      "Kişi başı GSYH": "1.123 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,9 (2025)",
+      "İşsizlik": "%2,7 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "64,3 yıl (2024)",
+      "Kentleşme": "%46,7 (2025)",
+      "İnternet kullanımı": "%29,8 (2024)",
+      "Okuryazarlık": "%63,9 (2022)",
+      "CO₂ / kişi": "0,2 t (2024)"
+    },
+    "overrides": {
+      "population": 2249515,
+      "population_year": "2025"
+    }
+  },
+  "GUY": {
+    "military": {
+      "Askeri harcama": "202 milyon $ (2024)",
+      "Harcama / GSYH": "%0,9 (2024)",
+      "Silahlı kuvvet personeli": "3.000 (2020)",
+      "Kişi başına harcama": "241 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "27,1 milyar $ (2025)",
+      "Kişi başı GSYH": "32.413 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,3 (2025)",
+      "İşsizlik": "%12,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "70,3 yıl (2024)",
+      "Kentleşme": "%26,5 (2025)",
+      "İnternet kullanımı": "%83,0 (2024)",
+      "Okuryazarlık": "%85,6 (2020)",
+      "CO₂ / kişi": "4,6 t (2024)"
+    },
+    "overrides": {
+      "population": 835986,
+      "population_year": "2025"
+    }
+  },
+  "HTI": {
+    "military": {
+      "Askeri harcama": "20 milyon $ (2024)",
+      "Harcama / GSYH": "%0,1 (2024)",
+      "Silahlı kuvvet personeli": "1.000 (2020)",
+      "Kişi başına harcama": "1 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "32,1 milyar $ (2025)",
+      "Kişi başı GSYH": "2.694 $ (2025)",
+      "Enflasyon (TÜFE)": "%28,6 (2025)",
+      "İşsizlik": "%14,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "65,1 yıl (2024)",
+      "Kentleşme": "%55,6 (2025)",
+      "İnternet kullanımı": "%47,9 (2024)",
+      "Okuryazarlık": "%68,0 (2017)",
+      "CO₂ / kişi": "0,3 t (2024)"
+    },
+    "overrides": {
+      "population": 11906095,
+      "population_year": "2025"
+    }
+  },
+  "HND": {
+    "military": {
+      "Askeri harcama": "581 milyon $ (2024)",
+      "Harcama / GSYH": "%1,6 (2024)",
+      "Silahlı kuvvet personeli": "23.000 (2020)",
+      "Kişi başına harcama": "52 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "39,6 milyar $ (2025)",
+      "Kişi başı GSYH": "3.598 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,6 (2025)",
+      "İşsizlik": "%4,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "73,0 yıl (2024)",
+      "Kentleşme": "%59,3 (2025)",
+      "İnternet kullanımı": "%58,6 (2024)",
+      "Okuryazarlık": "%88,2 (2024)",
+      "CO₂ / kişi": "1,1 t (2024)"
+    },
+    "overrides": {
+      "population": 11005850,
+      "population_year": "2025"
+    }
+  },
+  "HUN": {
+    "military": {
+      "Askeri harcama": "4,7 milyar $ (2024)",
+      "Harcama / GSYH": "%2,2 (2024)",
+      "Silahlı kuvvet personeli": "46.000 (2020)",
+      "Kişi başına harcama": "497 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "246,5 milyar $ (2025)",
+      "Kişi başı GSYH": "25.907 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,4 (2025)",
+      "İşsizlik": "%4,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,7 yıl (2024)",
+      "Kentleşme": "%70,7 (2025)",
+      "İnternet kullanımı": "%93,8 (2024)",
+      "Okuryazarlık": "%98,9 (1980)",
+      "CO₂ / kişi": "4,5 t (2024)"
+    },
+    "overrides": {
+      "population": 9514251,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "4 (aktif: 4)",
+      "Kataloglanmış nesne": "11",
+      "Son fırlatılan yük": "HUNITY (2025)",
+      "Aktif yükler": "WISDOM A, MAUVE, HUNITY, WREN-1"
+    }
+  },
+  "ISL": {
+    "military": {
+      "Askeri harcama": "0 $ (2024)",
+      "Silahlı kuvvet personeli": "0 (2020)",
+      "Kişi başına harcama": "0 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "38,6 milyar $ (2025)",
+      "Kişi başı GSYH": "98.323 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,1 (2025)",
+      "İşsizlik": "%3,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "82,8 yıl (2024)",
+      "Kentleşme": "%94,2 (2025)",
+      "İnternet kullanımı": "%98,2 (2024)",
+      "CO₂ / kişi": "8,5 t (2024)"
+    },
+    "overrides": {
+      "population": 392404,
+      "population_year": "2025"
+    }
+  },
+  "IND": {
+    "military": {
+      "Askeri harcama": "86,1 milyar $ (2024)",
+      "Harcama / GSYH": "%2,3 (2024)",
+      "Silahlı kuvvet personeli": "3.068.000 (2020)",
+      "Kişi başına harcama": "58 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "3,96 trilyon $ (2025)",
+      "Kişi başı GSYH": "2.702 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,4 (2025)",
+      "İşsizlik": "%4,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "72,2 yıl (2024)",
+      "Kentleşme": "%35,7 (2025)",
+      "İnternet kullanımı": "%70,0 (2025)",
+      "Okuryazarlık": "%78,2 (2024)",
+      "CO₂ / kişi": "2,2 t (2024)"
+    },
+    "overrides": {
+      "population": 1463865525,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "121 (aktif: 79)",
+      "Kataloglanmış nesne": "771",
+      "Son fırlatılan yük": "AAGAMAN OBJECT A (2026)",
+      "Aktif yükler": "AAGAMAN OBJECT C, AAGAMAN OBJECT B, AAGAMAN OBJECT A, DRISHTI, CMS-03 (GSAT-7R), LEAP-1, FFLY03, FFLY02, FFLY01, NISAR (+69)",
+      "Yörünge fırlatma": "Var"
+    }
+  },
+  "IDN": {
+    "military": {
+      "Askeri harcama": "11,0 milyar $ (2024)",
+      "Harcama / GSYH": "%0,8 (2024)",
+      "Silahlı kuvvet personeli": "676.000 (2020)",
+      "Kişi başına harcama": "38 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "1,45 trilyon $ (2025)",
+      "Kişi başı GSYH": "5.059 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,9 (2025)",
+      "İşsizlik": "%3,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "71,3 yıl (2024)",
+      "Kentleşme": "%59,4 (2025)",
+      "İnternet kullanımı": "%72,8 (2024)",
+      "Okuryazarlık": "%96,0 (2020)",
+      "CO₂ / kişi": "2,9 t (2024)"
+    },
+    "overrides": {
+      "population": 285721236,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "20 (aktif: 10)",
+      "Kataloglanmış nesne": "23",
+      "Son fırlatılan yük": "NUSANTARA LIMA (NUSANTARA 5) (2025)",
+      "Aktif yükler": "NUSANTARA LIMA (NUSANTARA 5), MERAH PUTIH 2, NUSANTARA TIGA (SATRIA), NUSANTARA SATU, TELKOM 4 (MERAH PUTIH), TELKOM 3S, LAPAN-A3, BRISAT, LAPAN-A2 (IO-86), LAPAN-TUBSAT"
+    }
+  },
+  "IRN": {
+    "military": {
+      "Askeri harcama": "7,9 milyar $ (2024)",
+      "Harcama / GSYH": "%2,0 (2024)",
+      "Silahlı kuvvet personeli": "650.000 (2020)",
+      "Kişi başına harcama": "85 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "362,7 milyar $ (2025)",
+      "Kişi başı GSYH": "3.924 $ (2025)",
+      "Enflasyon (TÜFE)": "%42,2 (2025)",
+      "İşsizlik": "%8,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "77,9 yıl (2024)",
+      "Kentleşme": "%77,4 (2025)",
+      "İnternet kullanımı": "%85,3 (2024)",
+      "Okuryazarlık": "%88,9 (2023)",
+      "CO₂ / kişi": "9,1 t (2024)"
+    },
+    "overrides": {
+      "population": 92417681,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "11 (aktif: 11)",
+      "Kataloglanmış nesne": "36",
+      "Son fırlatılan yük": "JAM-E JAM 1 (2026)",
+      "Aktif yükler": "JAM-E JAM 1, KOWSAR 1.5, KOSAR, CHAMRAN-1, PARS 1, OBJECT C, OBJECT B, OBJECT A, SORAYA, KHAYYAM (+1)",
+      "Yörünge fırlatma": "Var"
+    }
+  },
+  "IRQ": {
+    "military": {
+      "Askeri harcama": "6,2 milyar $ (2024)",
+      "Harcama / GSYH": "%2,4 (2024)",
+      "Silahlı kuvvet personeli": "459.000 (2020)",
+      "Kişi başına harcama": "131 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "254,4 milyar $ (2025)",
+      "Kişi başı GSYH": "5.409 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,3 (2025)",
+      "İşsizlik": "%15,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "72,4 yıl (2024)",
+      "Kentleşme": "%69,9 (2025)",
+      "İnternet kullanımı": "%81,5 (2024)",
+      "Okuryazarlık": "%84,1 (2021)",
+      "CO₂ / kişi": "5,2 t (2024)"
+    },
+    "overrides": {
+      "population": 47020774,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "1 (aktif: 1)",
+      "Kataloglanmış nesne": "1",
+      "Son fırlatılan yük": "TIGRISAT (2014)",
+      "Aktif yükler": "TIGRISAT"
+    }
+  },
+  "IRL": {
+    "military": {
+      "Askeri harcama": "1,3 milyar $ (2024)",
+      "Harcama / GSYH": "%0,2 (2024)",
+      "Silahlı kuvvet personeli": "9.000 (2020)",
+      "Kişi başına harcama": "242 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "721,7 milyar $ (2025)",
+      "Kişi başı GSYH": "131.592 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,2 (2025)",
+      "İşsizlik": "%4,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "83,0 yıl (2024)",
+      "Kentleşme": "%64,6 (2025)",
+      "İnternet kullanımı": "%97,2 (2024)",
+      "CO₂ / kişi": "6,0 t (2024)"
+    },
+    "overrides": {
+      "population": 5484367,
+      "population_year": "2025"
+    }
+  },
+  "ISR": {
+    "military": {
+      "Askeri harcama": "46,5 milyar $ (2024)",
+      "Harcama / GSYH": "%8,8 (2024)",
+      "Silahlı kuvvet personeli": "178.000 (2020)",
+      "Kişi başına harcama": "4.594 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "610,8 milyar $ (2025)",
+      "Kişi başı GSYH": "60.336 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,0 (2025)",
+      "İşsizlik": "%3,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "83,2 yıl (2024)",
+      "Kentleşme": "%91,6 (2025)",
+      "İnternet kullanımı": "%88,2 (2024)",
+      "Okuryazarlık": "%91,8 (1983)",
+      "CO₂ / kişi": "5,8 t (2024)"
+    },
+    "overrides": {
+      "population": 10122800,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "24 (aktif: 20)",
+      "Kataloglanmış nesne": "68",
+      "Son fırlatılan yük": "OFEQ 19 (2025)",
+      "Aktif yükler": "OFEQ 19, DROR 1, TEVEL2-9, TEVEL2-8, TEVEL2-7, TEVEL2-6, TEVEL2-5, TEVEL2-4, TEVEL2-3, TEVEL2-2 (+10)",
+      "Yörünge fırlatma": "Var"
+    }
+  },
+  "ITA": {
+    "military": {
+      "Askeri harcama": "38,0 milyar $ (2024)",
+      "Harcama / GSYH": "%1,6 (2024)",
+      "Silahlı kuvvet personeli": "338.000 (2020)",
+      "Kişi başına harcama": "644 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "2,55 trilyon $ (2025)",
+      "Kişi başı GSYH": "43.308 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,5 (2025)",
+      "İşsizlik": "%6,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "84,0 yıl (2024)",
+      "Kentleşme": "%69,7 (2025)",
+      "İnternet kullanımı": "%89,2 (2024)",
+      "Okuryazarlık": "%99,3 (2019)",
+      "CO₂ / kişi": "5,1 t (2024)"
+    },
+    "overrides": {
+      "population": 58915656,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "94 (aktif: 81)",
+      "Kataloglanmış nesne": "144",
+      "Son fırlatılan yük": "ION SCV-023 (2026)",
+      "Aktif yükler": "ION SCV-023, IRIDE-MS2-HEO-7, IRIDE-MS2-HEO-15, IRIDE-MS2-HEO-14, IRIDE-MS2-HEO-13, IRIDE-MS2-HEO-12, IRIDE-MS2-HEO-11, IRIDE-MS2-HEO-10, IRIDE-MS1-EAGLET 2-9, IRIDE-MS1-EAGLET 2-16 (+71)"
+    }
+  },
+  "JAM": {
+    "military": {
+      "Askeri harcama": "263 milyon $ (2024)",
+      "Harcama / GSYH": "%1,3 (2024)",
+      "Silahlı kuvvet personeli": "6.000 (2020)",
+      "Kişi başına harcama": "92 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "22,7 milyar $ (2025)",
+      "Kişi başı GSYH": "8.002 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,0 (2025)",
+      "İşsizlik": "%3,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "71,6 yıl (2024)",
+      "Kentleşme": "%59,4 (2025)",
+      "İnternet kullanımı": "%90,1 (2024)",
+      "Okuryazarlık": "%79,9 (1999)",
+      "CO₂ / kişi": "2,8 t (2024)"
+    },
+    "overrides": {
+      "population": 2837077,
+      "population_year": "2025"
+    }
+  },
+  "JPN": {
+    "military": {
+      "Askeri harcama": "55,3 milyar $ (2024)",
+      "Harcama / GSYH": "%1,4 (2024)",
+      "Silahlı kuvvet personeli": "261.000 (2020)",
+      "Kişi başına harcama": "448 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "4,44 trilyon $ (2025)",
+      "Kişi başı GSYH": "35.951 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,2 (2025)",
+      "İşsizlik": "%2,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "84,0 yıl (2024)",
+      "Kentleşme": "%92,3 (2025)",
+      "İnternet kullanımı": "%85,5 (2024)",
+      "CO₂ / kişi": "7,8 t (2024)"
+    },
+    "overrides": {
+      "population": 123366734,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "245 (aktif: 150)",
+      "Kataloglanmış nesne": "929",
+      "Son fırlatılan yük": "QPS-SAR-18 (SUSANOO-II) (2026)",
+      "Aktif yükler": "QPS-SAR-18 (SUSANOO-II), QZS-7 (MICHIBIKI-7), QPS-SAR-13 (MIKURA-I), GRUS-3G, GRUS-3F, GRUS-3E, GRUS-3D, GRUS-3C, GRUS-3B, GRUS-3A (+140)",
+      "Yörünge fırlatma": "Var"
+    }
+  },
+  "JOR": {
+    "military": {
+      "Askeri harcama": "2,6 milyar $ (2024)",
+      "Harcama / GSYH": "%4,8 (2024)",
+      "Silahlı kuvvet personeli": "116.000 (2020)",
+      "Kişi başına harcama": "222 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "61,6 milyar $ (2025)",
+      "Kişi başı GSYH": "5.347 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,8 (2025)",
+      "İşsizlik": "%16,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "78,0 yıl (2024)",
+      "Kentleşme": "%93,2 (2025)",
+      "İnternet kullanımı": "%95,6 (2024)",
+      "Okuryazarlık": "%94,4 (2024)",
+      "CO₂ / kişi": "2,1 t (2024)"
+    },
+    "overrides": {
+      "population": 11520684,
+      "population_year": "2025"
+    }
+  },
+  "KAZ": {
+    "military": {
+      "Askeri harcama": "1,2 milyar $ (2024)",
+      "Harcama / GSYH": "%0,4 (2024)",
+      "Silahlı kuvvet personeli": "71.000 (2020)",
+      "Kişi başına harcama": "58 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "306,2 milyar $ (2025)",
+      "Kişi başı GSYH": "14.692 $ (2025)",
+      "Enflasyon (TÜFE)": "%11,4 (2025)",
+      "İşsizlik": "%4,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "74,5 yıl (2024)",
+      "Kentleşme": "%62,4 (2025)",
+      "İnternet kullanımı": "%93,4 (2024)",
+      "Okuryazarlık": "%99,7 (2009)",
+      "CO₂ / kişi": "12,6 t (2024)"
+    },
+    "overrides": {
+      "population": 20843754,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "6 (aktif: 5)",
+      "Kataloglanmış nesne": "9",
+      "Son fırlatılan yük": "KAZSTSAT (2018)",
+      "Aktif yükler": "KAZSTSAT, KAZEOSAT 2, KAZEOSAT 1, KAZSAT-3, KAZSAT-2"
+    }
+  },
+  "KEN": {
+    "military": {
+      "Askeri harcama": "1,2 milyar $ (2024)",
+      "Harcama / GSYH": "%1,0 (2024)",
+      "Silahlı kuvvet personeli": "24.000 (2020)",
+      "Kişi başına harcama": "21 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "135,9 milyar $ (2025)",
+      "Kişi başı GSYH": "2.362 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,1 (2025)",
+      "İşsizlik": "%5,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "63,8 yıl (2024)",
+      "Kentleşme": "%32,2 (2025)",
+      "İnternet kullanımı": "%35,0 (2024)",
+      "Okuryazarlık": "%82,2 (2000)",
+      "CO₂ / kişi": "0,4 t (2024)"
+    },
+    "overrides": {
+      "population": 57532493,
+      "population_year": "2025"
+    }
+  },
+  "PRK": {
+    "military": {
+      "Askeri harcama": "1,6 milyar $ (2018)",
+      "Silahlı kuvvet personeli": "1.469.000 (2020)",
+      "Kişi başına harcama": "60 $ (2018)"
+    },
+    "economy": {
+      "İşsizlik": "%3,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "73,7 yıl (2024)",
+      "Kentleşme": "%64,2 (2025)",
+      "İnternet kullanımı": "%0,0 (2004)",
+      "Okuryazarlık": "%100,0 (2008)",
+      "CO₂ / kişi": "2,5 t (2024)"
+    },
+    "overrides": {
+      "population": 26571036,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "1 (aktif: 1)",
+      "Kataloglanmış nesne": "8",
+      "Son fırlatılan yük": "MALLIGYONG-1 (2023)",
+      "Aktif yükler": "MALLIGYONG-1",
+      "Yörünge fırlatma": "Var"
+    }
+  },
+  "KOR": {
+    "military": {
+      "Askeri harcama": "47,6 milyar $ (2024)",
+      "Harcama / GSYH": "%2,6 (2024)",
+      "Silahlı kuvvet personeli": "569.000 (2020)",
+      "Kişi başına harcama": "920 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "1,87 trilyon $ (2025)",
+      "Kişi başı GSYH": "36.226 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,1 (2025)",
+      "İşsizlik": "%2,7 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "83,6 yıl (2024)",
+      "Kentleşme": "%81,2 (2025)",
+      "İnternet kullanımı": "%97,9 (2024)",
+      "Okuryazarlık": "%98,0 (2008)",
+      "CO₂ / kişi": "11,4 t (2024)"
+    },
+    "overrides": {
+      "population": 51684564,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "69 (aktif: 62)",
+      "Kataloglanmış nesne": "84",
+      "Son fırlatılan yük": "CAS500-4 (2026)",
+      "Aktif yükler": "CAS500-4, CAS500-2, JACK-002, NEONSAT-1A, KOMPSAT-7, GYEONGGISAT-1, SPIRONE, SNUGLITE-III, OBJECT G, OBJECT D (+52)",
+      "Yörünge fırlatma": "Var"
+    }
+  },
+  "KWT": {
+    "military": {
+      "Askeri harcama": "7,8 milyar $ (2024)",
+      "Harcama / GSYH": "%4,8 (2024)",
+      "Silahlı kuvvet personeli": "25.000 (2020)",
+      "Kişi başına harcama": "1.601 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "157,2 milyar $ (2025)",
+      "Kişi başı GSYH": "32.312 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,4 (2025)",
+      "İşsizlik": "%2,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "84,6 yıl (2024)",
+      "Kentleşme": "%100,0 (2025)",
+      "İnternet kullanımı": "%100,0 (2025)",
+      "Okuryazarlık": "%96,5 (2020)",
+      "CO₂ / kişi": "23,7 t (2024)"
+    },
+    "overrides": {
+      "population": 4865298,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "2 (aktif: 2)",
+      "Kataloglanmış nesne": "3",
+      "Son fırlatılan yük": "QMR-KWT-2 (RS95S) (2025)",
+      "Aktif yükler": "QMR-KWT-2 (RS95S), KUWAITSAT-1"
+    }
+  },
+  "KGZ": {
+    "military": {
+      "Askeri harcama": "473 milyon $ (2024)",
+      "Harcama / GSYH": "%3,0 (2024)",
+      "Silahlı kuvvet personeli": "21.000 (2020)",
+      "Kişi başına harcama": "64 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "22,6 milyar $ (2025)",
+      "Kişi başı GSYH": "3.080 $ (2025)",
+      "Enflasyon (TÜFE)": "%8,2 (2025)",
+      "İşsizlik": "%3,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "72,4 yıl (2024)",
+      "Kentleşme": "%34,7 (2025)",
+      "İnternet kullanımı": "%92,0 (2024)",
+      "Okuryazarlık": "%99,2 (2009)",
+      "CO₂ / kişi": "1,5 t (2024)"
+    },
+    "overrides": {
+      "population": 7343064,
+      "population_year": "2025"
+    }
+  },
+  "LAO": {
+    "military": {
+      "Askeri harcama": "23 milyon $ (2013)",
+      "Harcama / GSYH": "%0,2 (2013)",
+      "Silahlı kuvvet personeli": "129.000 (2020)",
+      "Kişi başına harcama": "2 $ (2013)"
+    },
+    "economy": {
+      "GSYH": "18,3 milyar $ (2025)",
+      "Kişi başı GSYH": "2.324 $ (2025)",
+      "Enflasyon (TÜFE)": "%7,7 (2025)",
+      "İşsizlik": "%1,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "69,2 yıl (2024)",
+      "Kentleşme": "%40,3 (2025)",
+      "İnternet kullanımı": "%65,6 (2024)",
+      "Okuryazarlık": "%75,6 (2023)",
+      "CO₂ / kişi": "3,4 t (2024)"
+    },
+    "overrides": {
+      "population": 7873046,
+      "population_year": "2025"
+    }
+  },
+  "LVA": {
+    "military": {
+      "Askeri harcama": "1,4 milyar $ (2024)",
+      "Harcama / GSYH": "%3,3 (2024)",
+      "Silahlı kuvvet personeli": "9.000 (2020)",
+      "Kişi başına harcama": "771 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "48,6 milyar $ (2025)",
+      "Kişi başı GSYH": "26.311 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,7 (2025)",
+      "İşsizlik": "%6,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,4 yıl (2024)",
+      "Kentleşme": "%68,6 (2025)",
+      "İnternet kullanımı": "%92,7 (2024)",
+      "Okuryazarlık": "%99,9 (2011)",
+      "CO₂ / kişi": "3,6 t (2024)"
+    },
+    "overrides": {
+      "population": 1847785,
+      "population_year": "2025"
+    }
+  },
+  "LBN": {
+    "military": {
+      "Askeri harcama": "635 milyon $ (2024)",
+      "Harcama / GSYH": "%2,6 (2024)",
+      "Silahlı kuvvet personeli": "80.000 (2020)",
+      "Kişi başına harcama": "108 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "26,0 milyar $ (2024)",
+      "Kişi başı GSYH": "4.473 $ (2024)",
+      "Enflasyon (TÜFE)": "%14,6 (2025)",
+      "İşsizlik": "%11,0 (2023)"
+    },
+    "society": {
+      "Yaşam beklentisi": "77,9 yıl (2024)",
+      "Kentleşme": "%91,0 (2025)",
+      "İnternet kullanımı": "%80,6 (2024)",
+      "Okuryazarlık": "%92,0 (2019)",
+      "CO₂ / kişi": "1,9 t (2024)"
+    },
+    "overrides": {
+      "population": 5849421,
+      "population_year": "2025"
+    }
+  },
+  "LSO": {
+    "military": {
+      "Askeri harcama": "36 milyon $ (2024)",
+      "Harcama / GSYH": "%1,6 (2024)",
+      "Silahlı kuvvet personeli": "2.000 (2020)",
+      "Kişi başına harcama": "15 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "2,6 milyar $ (2025)",
+      "Kişi başı GSYH": "1.088 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,3 (2025)",
+      "İşsizlik": "%16,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "57,8 yıl (2024)",
+      "Kentleşme": "%44,7 (2025)",
+      "İnternet kullanımı": "%51,8 (2024)",
+      "Okuryazarlık": "%90,4 (2024)",
+      "CO₂ / kişi": "0,4 t (2024)"
+    },
+    "overrides": {
+      "population": 2363325,
+      "population_year": "2025"
+    }
+  },
+  "LBR": {
+    "military": {
+      "Askeri harcama": "34 milyon $ (2024)",
+      "Harcama / GSYH": "%0,7 (2024)",
+      "Silahlı kuvvet personeli": "2.000 (2020)",
+      "Kişi başına harcama": "5 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "5,2 milyar $ (2025)",
+      "Kişi başı GSYH": "915 $ (2025)",
+      "Enflasyon (TÜFE)": "%8,3 (2025)",
+      "İşsizlik": "%2,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "62,3 yıl (2024)",
+      "Kentleşme": "%56,1 (2025)",
+      "İnternet kullanımı": "%32,2 (2024)",
+      "Okuryazarlık": "%59,4 (2010)",
+      "CO₂ / kişi": "0,2 t (2024)"
+    },
+    "overrides": {
+      "population": 5731206,
+      "population_year": "2025"
+    }
+  },
+  "LBY": {
+    "military": {
+      "Askeri harcama": "1,6 milyar $ (2023)",
+      "Harcama / GSYH": "%5,3 (2023)",
+      "Silahlı kuvvet personeli": "0 (2020)",
+      "Kişi başına harcama": "210 $ (2023)"
+    },
+    "economy": {
+      "GSYH": "48,1 milyar $ (2025)",
+      "Kişi başı GSYH": "6.448 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,8 (2025)",
+      "İşsizlik": "%18,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "71,1 yıl (2024)",
+      "Kentleşme": "%87,9 (2025)",
+      "İnternet kullanımı": "%82,0 (2024)",
+      "Okuryazarlık": "%60,2 (1984)",
+      "CO₂ / kişi": "8,7 t (2024)"
+    },
+    "overrides": {
+      "population": 7458555,
+      "population_year": "2025"
+    }
+  },
+  "LTU": {
+    "military": {
+      "Askeri harcama": "2,6 milyar $ (2024)",
+      "Harcama / GSYH": "%3,1 (2024)",
+      "Silahlı kuvvet personeli": "37.000 (2020)",
+      "Kişi başına harcama": "909 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "95,2 milyar $ (2025)",
+      "Kişi başı GSYH": "32.958 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,8 (2025)",
+      "İşsizlik": "%6,7 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "77,2 yıl (2024)",
+      "Kentleşme": "%69,1 (2025)",
+      "İnternet kullanımı": "%89,2 (2024)",
+      "Okuryazarlık": "%99,8 (2011)",
+      "CO₂ / kişi": "4,5 t (2024)"
+    },
+    "overrides": {
+      "population": 2888774,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "2 (aktif: 2)",
+      "Kataloglanmış nesne": "13",
+      "Son fırlatılan yük": "AII-BRAVO (2021)",
+      "Aktif yükler": "AII-BRAVO, R2"
+    }
+  },
+  "LUX": {
+    "military": {
+      "Askeri harcama": "872 milyon $ (2024)",
+      "Harcama / GSYH": "%1,0 (2024)",
+      "Silahlı kuvvet personeli": "1.000 (2020)",
+      "Kişi başına harcama": "1.268 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "101,2 milyar $ (2025)",
+      "Kişi başı GSYH": "147.252 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,3 (2025)",
+      "İşsizlik": "%6,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "83,2 yıl (2024)",
+      "Kentleşme": "%94,9 (2025)",
+      "İnternet kullanımı": "%99,1 (2025)",
+      "CO₂ / kişi": "10,6 t (2024)"
+    },
+    "overrides": {
+      "population": 686970,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "12 (aktif: 11)",
+      "Kataloglanmış nesne": "25",
+      "Son fırlatılan yük": "LEMUR-2-JULIA-JOEL (2026)",
+      "Aktif yükler": "LEMUR-2-POLO-11, LEMUR-2-PEGGY-2004, LEMUR-2-JULIA-JOEL, LEMUR-2-IRINA, LEMUR-2-CLARA, NAOS, MACSAT (FINCH 1), KSM1-D, KSM1-C, KSM1-B (+1)"
+    }
+  },
+  "MDG": {
+    "military": {
+      "Askeri harcama": "122 milyon $ (2024)",
+      "Harcama / GSYH": "%0,7 (2024)",
+      "Silahlı kuvvet personeli": "22.000 (2020)",
+      "Kişi başına harcama": "3 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "19,6 milyar $ (2025)",
+      "Kişi başı GSYH": "599 $ (2025)",
+      "Enflasyon (TÜFE)": "%8,1 (2025)",
+      "İşsizlik": "%3,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "63,8 yıl (2024)",
+      "Kentleşme": "%32,9 (2025)",
+      "İnternet kullanımı": "%18,7 (2024)",
+      "Okuryazarlık": "%74,7 (2021)",
+      "CO₂ / kişi": "0,1 t (2024)"
+    },
+    "overrides": {
+      "population": 32740678,
+      "population_year": "2025"
+    }
+  },
+  "MWI": {
+    "military": {
+      "Askeri harcama": "118 milyon $ (2024)",
+      "Harcama / GSYH": "%1,0 (2024)",
+      "Silahlı kuvvet personeli": "15.000 (2020)",
+      "Kişi başına harcama": "5 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "14,9 milyar $ (2025)",
+      "Kişi başı GSYH": "671 $ (2025)",
+      "Enflasyon (TÜFE)": "%28,4 (2025)",
+      "İşsizlik": "%5,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "67,6 yıl (2024)",
+      "Kentleşme": "%17,6 (2025)",
+      "İnternet kullanımı": "%19,0 (2024)",
+      "Okuryazarlık": "%70,2 (2020)",
+      "CO₂ / kişi": "0,2 t (2024)"
+    },
+    "overrides": {
+      "population": 22216120,
+      "population_year": "2025"
+    }
+  },
+  "MYS": {
+    "military": {
+      "Askeri harcama": "4,3 milyar $ (2024)",
+      "Harcama / GSYH": "%1,0 (2024)",
+      "Silahlı kuvvet personeli": "136.000 (2020)",
+      "Kişi başına harcama": "119 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "472,2 milyar $ (2025)",
+      "Kişi başı GSYH": "13.124 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,4 (2025)",
+      "İşsizlik": "%3,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,8 yıl (2024)",
+      "Kentleşme": "%77,4 (2025)",
+      "İnternet kullanımı": "%98,0 (2024)",
+      "Okuryazarlık": "%95,8 (2022)",
+      "CO₂ / kişi": "8,3 t (2024)"
+    },
+    "overrides": {
+      "population": 35977838,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "12 (aktif: 7)",
+      "Kataloglanmış nesne": "14",
+      "Son fırlatılan yük": "INNOSAT 16 (RS92S7) (2025)",
+      "Aktif yükler": "INNOSAT 3 (RS92S0), INNOSAT 16 (RS92S7), A-SEANSAT-PG1, MEASAT 3D, MEASAT-3B, MEASAT-3A, UITMSAT-2"
+    }
+  },
+  "MLI": {
+    "military": {
+      "Askeri harcama": "929 milyon $ (2024)",
+      "Harcama / GSYH": "%4,2 (2024)",
+      "Silahlı kuvvet personeli": "41.000 (2020)",
+      "Kişi başına harcama": "36 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "30,1 milyar $ (2025)",
+      "Kişi başı GSYH": "1.193 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,3 (2025)",
+      "İşsizlik": "%2,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "60,7 yıl (2024)",
+      "Kentleşme": "%32,2 (2025)",
+      "İnternet kullanımı": "%36,8 (2024)",
+      "Okuryazarlık": "%35,6 (2024)",
+      "CO₂ / kişi": "0,3 t (2024)"
+    },
+    "overrides": {
+      "population": 25198821,
+      "population_year": "2025"
+    }
+  },
+  "MLT": {
+    "military": {
+      "Askeri harcama": "109 milyon $ (2024)",
+      "Harcama / GSYH": "%0,5 (2024)",
+      "Silahlı kuvvet personeli": "2.000 (2020)",
+      "Kişi başına harcama": "188 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "27,8 milyar $ (2025)",
+      "Kişi başı GSYH": "47.906 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,4 (2025)",
+      "İşsizlik": "%2,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "83,0 yıl (2024)",
+      "Kentleşme": "%95,7 (2025)",
+      "İnternet kullanımı": "%93,9 (2024)",
+      "Okuryazarlık": "%93,3 (2011)",
+      "CO₂ / kişi": "3,2 t (2024)"
+    },
+    "overrides": {
+      "population": 579704,
+      "population_year": "2025"
+    }
+  },
+  "MRT": {
+    "military": {
+      "Askeri harcama": "260 milyon $ (2024)",
+      "Harcama / GSYH": "%2,2 (2024)",
+      "Silahlı kuvvet personeli": "21.000 (2020)",
+      "Kişi başına harcama": "48 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "11,7 milyar $ (2025)",
+      "Kişi başı GSYH": "2.197 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,5 (2025)",
+      "İşsizlik": "%10,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "68,7 yıl (2024)",
+      "Kentleşme": "%61,5 (2025)",
+      "İnternet kullanımı": "%45,8 (2024)",
+      "Okuryazarlık": "%59,5 (2020)",
+      "CO₂ / kişi": "1,0 t (2024)"
+    },
+    "overrides": {
+      "population": 5315065,
+      "population_year": "2025"
+    }
+  },
+  "MUS": {
+    "military": {
+      "Askeri harcama": "23 milyon $ (2024)",
+      "Harcama / GSYH": "%0,1 (2024)",
+      "Silahlı kuvvet personeli": "3.000 (2020)",
+      "Kişi başına harcama": "18 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "16,2 milyar $ (2025)",
+      "Kişi başı GSYH": "12.991 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,7 (2025)",
+      "İşsizlik": "%5,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "73,8 yıl (2024)",
+      "Kentleşme": "%39,0 (2025)",
+      "İnternet kullanımı": "%73,3 (2024)",
+      "Okuryazarlık": "%94,3 (2023)",
+      "CO₂ / kişi": "3,5 t (2024)"
+    },
+    "overrides": {
+      "population": 1243741,
+      "population_year": "2025"
+    }
+  },
+  "MEX": {
+    "military": {
+      "Askeri harcama": "16,7 milyar $ (2024)",
+      "Harcama / GSYH": "%0,9 (2024)",
+      "Silahlı kuvvet personeli": "341.000 (2020)",
+      "Kişi başına harcama": "126 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "1,83 trilyon $ (2025)",
+      "Kişi başı GSYH": "13.889 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,8 (2025)",
+      "İşsizlik": "%2,7 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "75,3 yıl (2024)",
+      "Kentleşme": "%80,0 (2025)",
+      "İnternet kullanımı": "%83,1 (2024)",
+      "Okuryazarlık": "%95,6 (2024)",
+      "CO₂ / kişi": "3,6 t (2024)"
+    },
+    "overrides": {
+      "population": 131946900,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "10 (aktif: 5)",
+      "Kataloglanmış nesne": "13",
+      "Son fırlatılan yük": "MORELOS 3 (2015)",
+      "Aktif yükler": "MORELOS 3, SKY MEXICO-1, MEXSAT 3, QUETZSAT 1, GXIBA-1"
+    }
+  },
+  "MDA": {
+    "military": {
+      "Askeri harcama": "111 milyon $ (2024)",
+      "Harcama / GSYH": "%0,6 (2024)",
+      "Silahlı kuvvet personeli": "6.000 (2020)",
+      "Kişi başına harcama": "46 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "20,4 milyar $ (2025)",
+      "Kişi başı GSYH": "8.621 $ (2025)",
+      "Enflasyon (TÜFE)": "%7,8 (2025)",
+      "İşsizlik": "%1,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "71,3 yıl (2024)",
+      "Kentleşme": "%43,7 (2025)",
+      "İnternet kullanımı": "%77,4 (2024)",
+      "Okuryazarlık": "%99,4 (2014)",
+      "CO₂ / kişi": "3,4 t (2024)"
+    },
+    "overrides": {
+      "population": 2360527,
+      "population_year": "2025"
+    }
+  },
+  "MNG": {
+    "military": {
+      "Askeri harcama": "181 milyon $ (2024)",
+      "Harcama / GSYH": "%0,7 (2024)",
+      "Silahlı kuvvet personeli": "18.000 (2020)",
+      "Kişi başına harcama": "50 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "25,4 milyar $ (2025)",
+      "Kişi başı GSYH": "7.108 $ (2025)",
+      "Enflasyon (TÜFE)": "%8,6 (2025)",
+      "İşsizlik": "%5,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "72,4 yıl (2024)",
+      "Kentleşme": "%71,1 (2025)",
+      "İnternet kullanımı": "%85,1 (2024)",
+      "Okuryazarlık": "%98,6 (2024)",
+      "CO₂ / kişi": "7,8 t (2024)"
+    },
+    "overrides": {
+      "population": 3568978,
+      "population_year": "2025"
+    }
+  },
+  "MNE": {
+    "military": {
+      "Askeri harcama": "150 milyon $ (2024)",
+      "Harcama / GSYH": "%1,8 (2024)",
+      "Silahlı kuvvet personeli": "12.000 (2020)",
+      "Kişi başına harcama": "240 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "9,2 milyar $ (2025)",
+      "Kişi başı GSYH": "14.816 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,9 (2025)",
+      "İşsizlik": "%13,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "77,9 yıl (2024)",
+      "Kentleşme": "%65,6 (2025)",
+      "İnternet kullanımı": "%88,9 (2024)",
+      "Okuryazarlık": "%98,5 (2018)"
+    },
+    "overrides": {
+      "population": 623129,
+      "population_year": "2025"
+    }
+  },
+  "MAR": {
+    "military": {
+      "Askeri harcama": "5,5 milyar $ (2024)",
+      "Harcama / GSYH": "%3,5 (2024)",
+      "Silahlı kuvvet personeli": "246.000 (2020)",
+      "Kişi başına harcama": "143 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "182,4 milyar $ (2025)",
+      "Kişi başı GSYH": "4.672 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,7 (2025)",
+      "İşsizlik": "%9,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "75,5 yıl (2024)",
+      "Kentleşme": "%63,1 (2025)",
+      "İnternet kullanımı": "%91,2 (2024)",
+      "Okuryazarlık": "%64,3 (2014)",
+      "CO₂ / kişi": "1,8 t (2024)"
+    },
+    "overrides": {
+      "population": 38430770,
+      "population_year": "2025"
+    }
+  },
+  "MOZ": {
+    "military": {
+      "Askeri harcama": "450 milyon $ (2024)",
+      "Harcama / GSYH": "%2,0 (2024)",
+      "Silahlı kuvvet personeli": "11.000 (2020)",
+      "Kişi başına harcama": "12 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "22,3 milyar $ (2025)",
+      "Kişi başı GSYH": "626 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,4 (2025)",
+      "İşsizlik": "%6,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "63,8 yıl (2024)",
+      "Kentleşme": "%37,2 (2025)",
+      "İnternet kullanımı": "%20,5 (2024)",
+      "Okuryazarlık": "%61,7 (2022)",
+      "CO₂ / kişi": "0,3 t (2024)"
+    },
+    "overrides": {
+      "population": 35631653,
+      "population_year": "2025"
+    }
+  },
+  "MMR": {
+    "military": {
+      "Askeri harcama": "5,0 milyar $ (2024)",
+      "Harcama / GSYH": "%6,8 (2024)",
+      "Silahlı kuvvet personeli": "463.000 (2020)",
+      "Kişi başına harcama": "91 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "81,7 milyar $ (2025)",
+      "Kişi başı GSYH": "1.488 $ (2025)",
+      "Enflasyon (TÜFE)": "%8,8 (2019)",
+      "İşsizlik": "%3,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "67,1 yıl (2024)",
+      "Kentleşme": "%30,6 (2025)",
+      "İnternet kullanımı": "%45,4 (2020)",
+      "Okuryazarlık": "%93,5 (2020)",
+      "CO₂ / kişi": "0,6 t (2024)"
+    },
+    "overrides": {
+      "population": 54850648,
+      "population_year": "2025"
+    }
+  },
+  "NAM": {
+    "military": {
+      "Askeri harcama": "362 milyon $ (2024)",
+      "Harcama / GSYH": "%2,7 (2024)",
+      "Silahlı kuvvet personeli": "16.000 (2020)",
+      "Kişi başına harcama": "117 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "15,1 milyar $ (2025)",
+      "Kişi başı GSYH": "4.875 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,5 (2025)",
+      "İşsizlik": "%19,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "67,5 yıl (2024)",
+      "Kentleşme": "%50,9 (2025)",
+      "İnternet kullanımı": "%64,9 (2024)",
+      "Okuryazarlık": "%87,6 (2023)",
+      "CO₂ / kişi": "1,2 t (2024)"
+    },
+    "overrides": {
+      "population": 3092816,
+      "population_year": "2025"
+    }
+  },
+  "NPL": {
+    "military": {
+      "Askeri harcama": "427 milyon $ (2024)",
+      "Harcama / GSYH": "%1,0 (2024)",
+      "Silahlı kuvvet personeli": "112.000 (2020)",
+      "Kişi başına harcama": "14 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "45,5 milyar $ (2025)",
+      "Kişi başı GSYH": "1.535 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,7 (2025)",
+      "İşsizlik": "%10,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "70,6 yıl (2024)",
+      "Kentleşme": "%67,0 (2025)",
+      "İnternet kullanımı": "%46,3 (2024)",
+      "Okuryazarlık": "%68,7 (2019)",
+      "CO₂ / kişi": "0,5 t (2024)"
+    },
+    "overrides": {
+      "population": 29618118,
+      "population_year": "2025"
+    }
+  },
+  "NLD": {
+    "military": {
+      "Askeri harcama": "23,2 milyar $ (2024)",
+      "Harcama / GSYH": "%1,9 (2024)",
+      "Silahlı kuvvet personeli": "41.000 (2020)",
+      "Kişi başına harcama": "1.281 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "1,33 trilyon $ (2025)",
+      "Kişi başı GSYH": "73.683 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,3 (2025)",
+      "İşsizlik": "%3,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "82,0 yıl (2024)",
+      "Kentleşme": "%95,9 (2025)",
+      "İnternet kullanımı": "%97,0 (2024)",
+      "CO₂ / kişi": "6,6 t (2024)"
+    },
+    "overrides": {
+      "population": 18087633,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "10 (aktif: 6)",
+      "Kataloglanmış nesne": "19",
+      "Son fırlatılan yük": "ICEYE-X79 (2026)",
+      "Aktif yükler": "ICEYE-X79, SPOQC, ICEYE-X64, ICEYE-X54, CSC-2, CSC-1"
+    }
+  },
+  "NZL": {
+    "military": {
+      "Askeri harcama": "3,0 milyar $ (2024)",
+      "Harcama / GSYH": "%1,2 (2024)",
+      "Silahlı kuvvet personeli": "10.000 (2020)",
+      "Kişi başına harcama": "563 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "264,1 milyar $ (2025)",
+      "Kişi başı GSYH": "49.591 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,8 (2025)",
+      "İşsizlik": "%5,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "82,0 yıl (2024)",
+      "Kentleşme": "%84,0 (2025)",
+      "İnternet kullanımı": "%93,5 (2024)",
+      "CO₂ / kişi": "6,0 t (2024)"
+    },
+    "overrides": {
+      "population": 5324700,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "1 (aktif: 1)",
+      "Kataloglanmış nesne": "25",
+      "Son fırlatılan yük": "TPA-1 (2025)",
+      "Aktif yükler": "TPA-1"
+    }
+  },
+  "NIC": {
+    "military": {
+      "Askeri harcama": "105 milyon $ (2024)",
+      "Harcama / GSYH": "%0,5 (2024)",
+      "Silahlı kuvvet personeli": "12.000 (2020)",
+      "Kişi başına harcama": "15 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "22,2 milyar $ (2025)",
+      "Kişi başı GSYH": "3.173 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,1 (2025)",
+      "İşsizlik": "%5,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "75,1 yıl (2024)",
+      "Kentleşme": "%59,4 (2025)",
+      "İnternet kullanımı": "%61,4 (2024)",
+      "Okuryazarlık": "%87,3 (2014)",
+      "CO₂ / kişi": "0,8 t (2024)"
+    },
+    "overrides": {
+      "population": 7007502,
+      "population_year": "2025"
+    }
+  },
+  "NER": {
+    "military": {
+      "Askeri harcama": "436 milyon $ (2024)",
+      "Harcama / GSYH": "%2,2 (2024)",
+      "Silahlı kuvvet personeli": "10.000 (2020)",
+      "Kişi başına harcama": "15 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "21,6 milyar $ (2025)",
+      "Kişi başı GSYH": "775 $ (2025)",
+      "Enflasyon (TÜFE)": "%-4,5 (2025)",
+      "İşsizlik": "%0,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "61,4 yıl (2024)",
+      "Kentleşme": "%18,4 (2025)",
+      "İnternet kullanımı": "%15,6 (2024)",
+      "Okuryazarlık": "%35,6 (2022)",
+      "CO₂ / kişi": "0,1 t (2024)"
+    },
+    "overrides": {
+      "population": 27917831,
+      "population_year": "2025"
+    }
+  },
+  "NGA": {
+    "military": {
+      "Askeri harcama": "1,1 milyar $ (2024)",
+      "Harcama / GSYH": "%0,6 (2024)",
+      "Silahlı kuvvet personeli": "223.000 (2020)",
+      "Kişi başına harcama": "4 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "290,8 milyar $ (2025)",
+      "Kişi başı GSYH": "1.224 $ (2025)",
+      "Enflasyon (TÜFE)": "%23,0 (2025)",
+      "İşsizlik": "%3,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "54,6 yıl (2024)",
+      "Kentleşme": "%63,8 (2025)",
+      "İnternet kullanımı": "%41,2 (2024)",
+      "Okuryazarlık": "%70,4 (2024)",
+      "CO₂ / kişi": "0,6 t (2024)"
+    },
+    "overrides": {
+      "population": 237527782,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "5 (aktif: 3)",
+      "Kataloglanmış nesne": "6",
+      "Son fırlatılan yük": "NIGCOMSAT 1R (2011)",
+      "Aktif yükler": "NIGCOMSAT 1R, NIGERIASAT-X, NIGERIASAT-2"
+    }
+  },
+  "MKD": {
+    "military": {
+      "Askeri harcama": "354 milyon $ (2024)",
+      "Harcama / GSYH": "%2,1 (2024)",
+      "Silahlı kuvvet personeli": "16.000 (2020)",
+      "Kişi başına harcama": "194 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "19,1 milyar $ (2025)",
+      "Kişi başı GSYH": "10.489 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,1 (2025)",
+      "İşsizlik": "%12,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,6 yıl (2024)",
+      "Kentleşme": "%62,9 (2025)",
+      "İnternet kullanımı": "%93,1 (2025)",
+      "Okuryazarlık": "%96,1 (2002)",
+      "CO₂ / kişi": "4,0 t (2024)"
+    },
+    "overrides": {
+      "population": 1820909,
+      "population_year": "2025"
+    }
+  },
+  "NOR": {
+    "military": {
+      "Askeri harcama": "10,4 milyar $ (2024)",
+      "Harcama / GSYH": "%2,1 (2024)",
+      "Silahlı kuvvet personeli": "25.000 (2020)",
+      "Kişi başına harcama": "1.859 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "530,8 milyar $ (2025)",
+      "Kişi başı GSYH": "94.594 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,1 (2025)",
+      "İşsizlik": "%4,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "83,2 yıl (2024)",
+      "Kentleşme": "%83,6 (2025)",
+      "İnternet kullanımı": "%99,0 (2024)",
+      "CO₂ / kişi": "7,2 t (2024)"
+    },
+    "overrides": {
+      "population": 5610870,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "27 (aktif: 20)",
+      "Kataloglanmış nesne": "29",
+      "Son fırlatılan yük": "AISSAT 4 (2026)",
+      "Aktif yükler": "MIMIR 1, AISSAT 4, ARVAKER-3, ARVAKER-2, ARVAKER-1, NORSAT 4, HYPSO-2, ARCTIC WEATHER SATELLITE, ASBM-2, ASBM-1 (+10)"
+    }
+  },
+  "OMN": {
+    "military": {
+      "Askeri harcama": "6,0 milyar $ (2024)",
+      "Harcama / GSYH": "%5,6 (2024)",
+      "Silahlı kuvvet personeli": "47.000 (2020)",
+      "Kişi başına harcama": "1.089 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "109,6 milyar $ (2025)",
+      "Kişi başı GSYH": "19.947 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,0 (2025)",
+      "İşsizlik": "%3,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "80,2 yıl (2024)",
+      "Kentleşme": "%79,5 (2025)",
+      "İnternet kullanımı": "%95,3 (2024)",
+      "Okuryazarlık": "%97,3 (2022)",
+      "CO₂ / kişi": "18,7 t (2024)"
+    },
+    "overrides": {
+      "population": 5494691,
+      "population_year": "2025"
+    }
+  },
+  "PAK": {
+    "military": {
+      "Askeri harcama": "10,2 milyar $ (2024)",
+      "Harcama / GSYH": "%2,7 (2024)",
+      "Silahlı kuvvet personeli": "943.000 (2020)",
+      "Kişi başına harcama": "39 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "407,3 milyar $ (2025)",
+      "Kişi başı GSYH": "1.595 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,5 (2025)",
+      "İşsizlik": "%5,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "67,8 yıl (2024)",
+      "Kentleşme": "%39,5 (2025)",
+      "İnternet kullanımı": "%57,3 (2024)",
+      "Okuryazarlık": "%58,9 (2021)",
+      "CO₂ / kişi": "0,8 t (2024)"
+    },
+    "overrides": {
+      "population": 255219554,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "12 (aktif: 8)",
+      "Kataloglanmış nesne": "13",
+      "Son fırlatılan yük": "PRSC-E03 (2026)",
+      "Aktif yükler": "PRSC-E03, OBJECT B, PRSC-S1, PRSC-EO1, PAKSAT-MM1, ICUBE-QAMAR (ICUBE-Q), PRSS-1, PAKTES 1A"
+    }
+  },
+  "PAN": {
+    "military": {
+      "Askeri harcama": "0 $ (2024)",
+      "Harcama / GSYH": "%1,0 (1999)",
+      "Silahlı kuvvet personeli": "28.000 (2020)",
+      "Kişi başına harcama": "0 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "90,5 milyar $ (2025)",
+      "Kişi başı GSYH": "19.789 $ (2025)",
+      "Enflasyon (TÜFE)": "%-0,2 (2025)",
+      "İşsizlik": "%8,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "79,8 yıl (2024)",
+      "Kentleşme": "%66,2 (2025)",
+      "İnternet kullanımı": "%72,8 (2024)",
+      "Okuryazarlık": "%96,2 (2024)",
+      "CO₂ / kişi": "2,7 t (2024)"
+    },
+    "overrides": {
+      "population": 4571189,
+      "population_year": "2025"
+    }
+  },
+  "PNG": {
+    "military": {
+      "Askeri harcama": "91 milyon $ (2024)",
+      "Harcama / GSYH": "%0,3 (2024)",
+      "Silahlı kuvvet personeli": "4.000 (2020)",
+      "Kişi başına harcama": "8 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "32,5 milyar $ (2025)",
+      "Kişi başı GSYH": "3.019 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,4 (2025)",
+      "İşsizlik": "%2,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "66,3 yıl (2024)",
+      "Kentleşme": "%15,8 (2025)",
+      "İnternet kullanımı": "%18,8 (2024)",
+      "Okuryazarlık": "%87,0 (2022)",
+      "CO₂ / kişi": "0,5 t (2024)"
+    },
+    "overrides": {
+      "population": 10762817,
+      "population_year": "2025"
+    }
+  },
+  "PRY": {
+    "military": {
+      "Askeri harcama": "414 milyon $ (2024)",
+      "Harcama / GSYH": "%0,9 (2024)",
+      "Silahlı kuvvet personeli": "29.000 (2020)",
+      "Kişi başına harcama": "59 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "49,3 milyar $ (2025)",
+      "Kişi başı GSYH": "7.026 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,0 (2025)",
+      "İşsizlik": "%4,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "74,0 yıl (2024)",
+      "Kentleşme": "%70,4 (2025)",
+      "İnternet kullanımı": "%81,6 (2024)",
+      "Okuryazarlık": "%94,9 (2024)",
+      "CO₂ / kişi": "1,2 t (2024)"
+    },
+    "overrides": {
+      "population": 7013078,
+      "population_year": "2025"
+    }
+  },
+  "PER": {
+    "military": {
+      "Askeri harcama": "2,6 milyar $ (2024)",
+      "Harcama / GSYH": "%0,9 (2024)",
+      "Silahlı kuvvet personeli": "158.000 (2020)",
+      "Kişi başına harcama": "74 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "334,9 milyar $ (2025)",
+      "Kişi başı GSYH": "9.684 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,5 (2025)",
+      "İşsizlik": "%5,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "77,9 yıl (2024)",
+      "Kentleşme": "%85,6 (2025)",
+      "İnternet kullanımı": "%82,0 (2024)",
+      "Okuryazarlık": "%93,7 (2024)",
+      "CO₂ / kişi": "2,0 t (2024)"
+    },
+    "overrides": {
+      "population": 34576665,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "2 (aktif: 1)",
+      "Kataloglanmış nesne": "4",
+      "Son fırlatılan yük": "PERUSAT 1 (2016)",
+      "Aktif yükler": "PERUSAT 1"
+    }
+  },
+  "PHL": {
+    "military": {
+      "Askeri harcama": "6,1 milyar $ (2024)",
+      "Harcama / GSYH": "%1,3 (2024)",
+      "Silahlı kuvvet personeli": "157.000 (2020)",
+      "Kişi başına harcama": "52 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "487,1 milyar $ (2025)",
+      "Kişi başı GSYH": "4.170 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,7 (2025)",
+      "İşsizlik": "%2,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "69,9 yıl (2024)",
+      "Kentleşme": "%55,8 (2025)",
+      "İnternet kullanımı": "%67,3 (2024)",
+      "Okuryazarlık": "%98,5 (2020)",
+      "CO₂ / kişi": "1,5 t (2024)"
+    },
+    "overrides": {
+      "population": 116786962,
+      "population_year": "2025"
+    }
+  },
+  "POL": {
+    "military": {
+      "Askeri harcama": "38,0 milyar $ (2024)",
+      "Harcama / GSYH": "%4,2 (2024)",
+      "Silahlı kuvvet personeli": "189.000 (2020)",
+      "Kişi başına harcama": "1.042 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "1,04 trilyon $ (2025)",
+      "Kişi başı GSYH": "28.419 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,8 (2025)",
+      "İşsizlik": "%3,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "78,4 yıl (2024)",
+      "Kentleşme": "%60,1 (2025)",
+      "İnternet kullanımı": "%88,6 (2024)",
+      "Okuryazarlık": "%98,7 (1978)",
+      "CO₂ / kişi": "7,6 t (2024)"
+    },
+    "overrides": {
+      "population": 36435861,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "14 (aktif: 13)",
+      "Kataloglanmış nesne": "28",
+      "Son fırlatılan yük": "MIKROGLOB-1 (PIRX-1) (2026)",
+      "Aktif yükler": "MIKROGLOB-1 (PIRX-1), ICEYE-X78, EYCORE-1, ICEYE-X76, ICEYE-X75, PIAST-S2, PIAST-S1, PIAST-M, ICEYE-X62, BLUEBON (+3)"
+    }
+  },
+  "PRT": {
+    "military": {
+      "Askeri harcama": "4,6 milyar $ (2024)",
+      "Harcama / GSYH": "%1,5 (2024)",
+      "Silahlı kuvvet personeli": "52.000 (2020)",
+      "Kişi başına harcama": "429 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "346,6 milyar $ (2025)",
+      "Kişi başı GSYH": "32.081 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,3 (2025)",
+      "İşsizlik": "%6,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "82,4 yıl (2024)",
+      "Kentleşme": "%61,5 (2025)",
+      "İnternet kullanımı": "%88,5 (2024)",
+      "Okuryazarlık": "%94,5 (2011)",
+      "CO₂ / kişi": "3,3 t (2024)"
+    },
+    "overrides": {
+      "population": 10804871,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "10 (aktif: 9)",
+      "Kataloglanmış nesne": "11",
+      "Son fırlatılan yük": "FLORBELA (2026)",
+      "Aktif yükler": "FLORBELA, ICEYE-X82, SARAMAGO, PESSOA, ICEYE-X73, CAMOES, BESSA, POSAT-2, ISTSAT-1"
+    }
+  },
+  "QAT": {
+    "military": {
+      "Askeri harcama": "15,4 milyar $ (2022)",
+      "Harcama / GSYH": "%6,5 (2022)",
+      "Silahlı kuvvet personeli": "22.000 (2020)",
+      "Kişi başına harcama": "5.185 $ (2022)"
+    },
+    "economy": {
+      "GSYH": "215,6 milyar $ (2025)",
+      "Kişi başı GSYH": "72.524 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,3 (2024)",
+      "İşsizlik": "%0,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "82,5 yıl (2024)",
+      "Kentleşme": "%99,4 (2025)",
+      "İnternet kullanımı": "%98,1 (2024)",
+      "Okuryazarlık": "%97,8 (2014)",
+      "CO₂ / kişi": "47,3 t (2024)"
+    },
+    "overrides": {
+      "population": 2972215,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "0 (aktif: 0)",
+      "Kataloglanmış nesne": "1"
+    }
+  },
+  "ROU": {
+    "military": {
+      "Askeri harcama": "8,7 milyar $ (2024)",
+      "Harcama / GSYH": "%2,3 (2024)",
+      "Silahlı kuvvet personeli": "128.000 (2020)",
+      "Kişi başına harcama": "458 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "428,7 milyar $ (2025)",
+      "Kişi başı GSYH": "22.537 $ (2025)",
+      "Enflasyon (TÜFE)": "%7,2 (2025)",
+      "İşsizlik": "%6,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,5 yıl (2024)",
+      "Kentleşme": "%52,2 (2025)",
+      "İnternet kullanımı": "%91,3 (2024)",
+      "Okuryazarlık": "%99,2 (2021)",
+      "CO₂ / kişi": "3,7 t (2024)"
+    },
+    "overrides": {
+      "population": 19020271,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "1 (aktif: 1)",
+      "Kataloglanmış nesne": "2",
+      "Son fırlatılan yük": "EMISAR (2026)",
+      "Aktif yükler": "EMISAR"
+    }
+  },
+  "RUS": {
+    "military": {
+      "Askeri harcama": "149,0 milyar $ (2024)",
+      "Harcama / GSYH": "%7,1 (2024)",
+      "Silahlı kuvvet personeli": "1.454.000 (2020)",
+      "Kişi başına harcama": "1.038 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "2,56 trilyon $ (2025)",
+      "Kişi başı GSYH": "17.546 $ (2025)",
+      "Enflasyon (TÜFE)": "%8,7 (2025)",
+      "İşsizlik": "%2,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "73,4 yıl (2024)",
+      "Kentleşme": "%75,3 (2025)",
+      "İnternet kullanımı": "%94,4 (2024)",
+      "Okuryazarlık": "%99,9 (2021)",
+      "CO₂ / kişi": "14,0 t (2024)"
+    },
+    "overrides": {
+      "population": 143513328,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "1714 (aktif: 386)",
+      "Kataloglanmış nesne": "25.220",
+      "Son fırlatılan yük": "COSMOS 2619 [GLONASS-K1] (2026)",
+      "Aktif yükler": "COSMOS 2619 [GLONASS-K1], RASSVET-3 32, RASSVET-3 31, RASSVET-3 30, RASSVET-3 29, RASSVET-3 28, RASSVET-3 27, RASSVET-3 26, RASSVET-3 25, RASSVET-3 24 (+376)",
+      "Yörünge fırlatma": "Var",
+      "İnsanlı uçuş": "Var"
+    }
+  },
+  "RWA": {
+    "military": {
+      "Askeri harcama": "176 milyon $ (2024)",
+      "Harcama / GSYH": "%1,2 (2024)",
+      "Silahlı kuvvet personeli": "35.000 (2020)",
+      "Kişi başına harcama": "12 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "16,4 milyar $ (2025)",
+      "Kişi başı GSYH": "1.123 $ (2025)",
+      "Enflasyon (TÜFE)": "%5,9 (2025)",
+      "İşsizlik": "%11,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "68,0 yıl (2024)",
+      "Kentleşme": "%30,9 (2025)",
+      "İnternet kullanımı": "%31,7 (2024)",
+      "Okuryazarlık": "%78,8 (2022)",
+      "CO₂ / kişi": "0,2 t (2024)"
+    },
+    "overrides": {
+      "population": 14569341,
+      "population_year": "2025"
+    }
+  },
+  "SAU": {
+    "military": {
+      "Askeri harcama": "80,3 milyar $ (2024)",
+      "Harcama / GSYH": "%7,3 (2024)",
+      "Silahlı kuvvet personeli": "282.000 (2020)",
+      "Kişi başına harcama": "2.172 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "1,28 trilyon $ (2025)",
+      "Kişi başı GSYH": "34.536 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,1 (2025)",
+      "İşsizlik": "%3,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "79,0 yıl (2024)",
+      "Kentleşme": "%84,6 (2025)",
+      "İnternet kullanımı": "%100,0 (2024)",
+      "Okuryazarlık": "%97,9 (2024)",
+      "CO₂ / kişi": "18,5 t (2024)"
+    },
+    "overrides": {
+      "population": 36973555,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "18 (aktif: 16)",
+      "Kataloglanmış nesne": "19",
+      "Son fırlatılan yük": "SWC-1 (2026)",
+      "Aktif yükler": "SWC-1, SARI-2, SARI-1, SAUDISAT 5B, SAUDISAT 5A, SAUDISAT 4, SAUDISAT 3, SAUDICOMSAT 7, SAUDICOMSAT 6, SAUDICOMSAT 5 (+6)"
+    }
+  },
+  "SEN": {
+    "military": {
+      "Askeri harcama": "515 milyon $ (2024)",
+      "Harcama / GSYH": "%1,6 (2024)",
+      "Silahlı kuvvet personeli": "19.000 (2020)",
+      "Kişi başına harcama": "27 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "37,0 milyar $ (2025)",
+      "Kişi başı GSYH": "1.954 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,5 (2025)",
+      "İşsizlik": "%2,7 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "68,9 yıl (2024)",
+      "Kentleşme": "%55,8 (2025)",
+      "İnternet kullanımı": "%60,1 (2024)",
+      "Okuryazarlık": "%50,4 (2023)",
+      "CO₂ / kişi": "0,8 t (2024)"
+    },
+    "overrides": {
+      "population": 18931966,
+      "population_year": "2025"
+    }
+  },
+  "SRB": {
+    "military": {
+      "Askeri harcama": "2,3 milyar $ (2024)",
+      "Harcama / GSYH": "%2,6 (2024)",
+      "Silahlı kuvvet personeli": "32.000 (2020)",
+      "Kişi başına harcama": "354 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "100,0 milyar $ (2025)",
+      "Kişi başı GSYH": "15.262 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,9 (2025)",
+      "İşsizlik": "%7,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,0 yıl (2024)",
+      "Kentleşme": "%62,6 (2025)",
+      "İnternet kullanımı": "%87,7 (2024)",
+      "Okuryazarlık": "%99,3 (2022)"
+    },
+    "overrides": {
+      "population": 6549143,
+      "population_year": "2025"
+    }
+  },
+  "SYC": {
+    "military": {
+      "Askeri harcama": "27 milyon $ (2024)",
+      "Harcama / GSYH": "%1,2 (2024)",
+      "Silahlı kuvvet personeli": "0 (2020)",
+      "Kişi başına harcama": "218 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "2,4 milyar $ (2025)",
+      "Kişi başı GSYH": "19.449 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,3 yıl (2024)",
+      "Kentleşme": "%45,5 (2025)",
+      "İnternet kullanımı": "%87,8 (2024)",
+      "Okuryazarlık": "%93,9 (2010)",
+      "CO₂ / kişi": "7,2 t (2024)"
+    },
+    "overrides": {
+      "population": 122730,
+      "population_year": "2025"
+    }
+  },
+  "SLE": {
+    "military": {
+      "Askeri harcama": "36 milyon $ (2024)",
+      "Harcama / GSYH": "%0,5 (2024)",
+      "Silahlı kuvvet personeli": "9.000 (2020)",
+      "Kişi başına harcama": "4 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "7,5 milyar $ (2025)",
+      "Kişi başı GSYH": "846 $ (2025)",
+      "Enflasyon (TÜFE)": "%7,5 (2025)",
+      "İşsizlik": "%3,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "62,0 yıl (2024)",
+      "Kentleşme": "%45,9 (2025)",
+      "İnternet kullanımı": "%25,1 (2024)",
+      "Okuryazarlık": "%43,6 (2019)",
+      "CO₂ / kişi": "0,2 t (2024)"
+    },
+    "overrides": {
+      "population": 8819794,
+      "population_year": "2025"
+    }
+  },
+  "SGP": {
+    "military": {
+      "Askeri harcama": "15,1 milyar $ (2024)",
+      "Harcama / GSYH": "%2,8 (2024)",
+      "Silahlı kuvvet personeli": "59.000 (2020)",
+      "Kişi başına harcama": "2.464 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "603,9 milyar $ (2025)",
+      "Kişi başı GSYH": "98.813 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,9 (2025)",
+      "İşsizlik": "%2,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "83,3 yıl (2024)",
+      "Kentleşme": "%100,0 (2025)",
+      "İnternet kullanımı": "%94,4 (2024)",
+      "Okuryazarlık": "%97,7 (2021)",
+      "CO₂ / kişi": "9,8 t (2024)"
+    },
+    "overrides": {
+      "population": 6111175,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "20 (aktif: 17)",
+      "Kataloglanmış nesne": "27",
+      "Son fırlatılan yük": "NULINK-2 (2026)",
+      "Aktif yükler": "NULINK-2, NULINK-1, SPEQTRE, NUSHSAT1, SCOT-1 (SCOT), VELOX-AM, SCOOBII, NULION, GALASSIA-2, DS-SAR (+7)"
+    }
+  },
+  "SVK": {
+    "military": {
+      "Askeri harcama": "2,8 milyar $ (2024)",
+      "Harcama / GSYH": "%2,0 (2024)",
+      "Silahlı kuvvet personeli": "18.000 (2020)",
+      "Kişi başına harcama": "526 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "154,5 milyar $ (2025)",
+      "Kişi başı GSYH": "28.543 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,0 (2025)",
+      "İşsizlik": "%5,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "78,4 yıl (2024)",
+      "Kentleşme": "%53,2 (2025)",
+      "İnternet kullanımı": "%89,8 (2024)",
+      "CO₂ / kişi": "5,5 t (2024)"
+    },
+    "overrides": {
+      "population": 5413813,
+      "population_year": "2025"
+    }
+  },
+  "SVN": {
+    "military": {
+      "Askeri harcama": "952 milyon $ (2024)",
+      "Harcama / GSYH": "%1,3 (2024)",
+      "Silahlı kuvvet personeli": "7.000 (2020)",
+      "Kişi başına harcama": "446 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "79,6 milyar $ (2025)",
+      "Kişi başı GSYH": "37.376 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,4 (2025)",
+      "İşsizlik": "%3,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "82,3 yıl (2024)",
+      "Kentleşme": "%56,0 (2025)",
+      "İnternet kullanımı": "%90,8 (2024)",
+      "Okuryazarlık": "%99,5 (1991)",
+      "CO₂ / kişi": "6,3 t (2024)"
+    },
+    "overrides": {
+      "population": 2130986,
+      "population_year": "2025"
+    }
+  },
+  "SOM": {
+    "military": {
+      "Askeri harcama": "202 milyon $ (2024)",
+      "Harcama / GSYH": "%1,6 (2024)",
+      "Silahlı kuvvet personeli": "14.000 (2020)",
+      "Kişi başına harcama": "10 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "13,0 milyar $ (2025)",
+      "Kişi başı GSYH": "661 $ (2025)",
+      "İşsizlik": "%18,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "59,0 yıl (2024)",
+      "Kentleşme": "%55,1 (2025)",
+      "İnternet kullanımı": "%27,9 (2024)",
+      "Okuryazarlık": "%54,1 (2022)",
+      "CO₂ / kişi": "0,0 t (2024)"
+    },
+    "overrides": {
+      "population": 19654739,
+      "population_year": "2025"
+    }
+  },
+  "ZAF": {
+    "military": {
+      "Askeri harcama": "2,8 milyar $ (2024)",
+      "Harcama / GSYH": "%0,7 (2024)",
+      "Silahlı kuvvet personeli": "89.000 (2020)",
+      "Kişi başına harcama": "43 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "427,2 milyar $ (2025)",
+      "Kişi başı GSYH": "6.597 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,2 (2025)",
+      "İşsizlik": "%32,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "66,3 yıl (2024)",
+      "Kentleşme": "%63,8 (2025)",
+      "İnternet kullanımı": "%78,4 (2024)",
+      "Okuryazarlık": "%91,2 (2024)",
+      "CO₂ / kişi": "6,9 t (2024)"
+    },
+    "overrides": {
+      "population": 64747319,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "3 (aktif: 2)",
+      "Kataloglanmış nesne": "11",
+      "Son fırlatılan yük": "EOSSAT-1 (2023)",
+      "Aktif yükler": "EOSSAT-1, ZACUBE-1 (TSHEPISOSAT)"
+    }
+  },
+  "SSD": {
+    "military": {
+      "Askeri harcama": "2,0 milyar $ (2024)",
+      "Harcama / GSYH": "%2,0 (2024)",
+      "Silahlı kuvvet personeli": "53.000 (2020)",
+      "Kişi başına harcama": "166 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "12,0 milyar $ (2015)",
+      "Kişi başı GSYH": "1.080 $ (2015)",
+      "Enflasyon (TÜFE)": "%91,4 (2024)",
+      "İşsizlik": "%12,4 (2023)"
+    },
+    "society": {
+      "Yaşam beklentisi": "57,7 yıl (2024)",
+      "Kentleşme": "%21,7 (2025)",
+      "İnternet kullanımı": "%6,7 (2019)",
+      "Okuryazarlık": "%26,8 (2008)"
+    },
+    "overrides": {
+      "population": 12188788,
+      "population_year": "2025"
+    }
+  },
+  "ESP": {
+    "military": {
+      "Askeri harcama": "24,6 milyar $ (2024)",
+      "Harcama / GSYH": "%1,4 (2024)",
+      "Silahlı kuvvet personeli": "199.000 (2020)",
+      "Kişi başına harcama": "498 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "1,91 trilyon $ (2025)",
+      "Kişi başı GSYH": "38.627 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,7 (2025)",
+      "İşsizlik": "%10,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "83,9 yıl (2024)",
+      "Kentleşme": "%80,5 (2025)",
+      "İnternet kullanımı": "%95,8 (2024)",
+      "Okuryazarlık": "%99,7 (2021)",
+      "CO₂ / kişi": "4,5 t (2024)"
+    },
+    "overrides": {
+      "population": 49355143,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "63 (aktif: 52)",
+      "Kataloglanmış nesne": "103",
+      "Son fırlatılan yük": "FOSSASAT-2E26 (2026)",
+      "Aktif yükler": "POSIDONIA, FOSSASAT-2E26, HYDRA-3, HADES-SA (SPINNYONE), GARAI-B (UNAMUNO), FOSSASAT-2E25, MR-2, MR-1, HYDRA-2, FOSSASAT-2E24 (+42)"
+    }
+  },
+  "LKA": {
+    "military": {
+      "Askeri harcama": "1,3 milyar $ (2024)",
+      "Harcama / GSYH": "%1,4 (2024)",
+      "Silahlı kuvvet personeli": "317.000 (2020)",
+      "Kişi başına harcama": "61 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "108,8 milyar $ (2025)",
+      "Kişi başı GSYH": "5.002 $ (2025)",
+      "Enflasyon (TÜFE)": "%-4,8 (2025)",
+      "İşsizlik": "%4,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "77,7 yıl (2024)",
+      "Kentleşme": "%20,5 (2025)",
+      "İnternet kullanımı": "%54,6 (2024)",
+      "Okuryazarlık": "%92,7 (2024)",
+      "CO₂ / kişi": "1,1 t (2024)"
+    },
+    "overrides": {
+      "population": 21756000,
+      "population_year": "2025"
+    }
+  },
+  "SDN": {
+    "military": {
+      "Askeri harcama": "375 milyon $ (2021)",
+      "Harcama / GSYH": "%0,9 (2021)",
+      "Silahlı kuvvet personeli": "144.000 (2020)",
+      "Kişi başına harcama": "7 $ (2021)"
+    },
+    "economy": {
+      "GSYH": "60,2 milyar $ (2025)",
+      "Kişi başı GSYH": "1.164 $ (2025)",
+      "Enflasyon (TÜFE)": "%138,8 (2022)",
+      "İşsizlik": "%7,5 (2022)"
+    },
+    "society": {
+      "Yaşam beklentisi": "66,5 yıl (2024)",
+      "Kentleşme": "%34,9 (2025)",
+      "İnternet kullanımı": "%18,6 (2017)",
+      "Okuryazarlık": "%53,5 (2008)",
+      "CO₂ / kişi": "0,4 t (2024)"
+    },
+    "overrides": {
+      "population": 51662147,
+      "population_year": "2025"
+    }
+  },
+  "SWE": {
+    "military": {
+      "Askeri harcama": "12,0 milyar $ (2024)",
+      "Harcama / GSYH": "%2,0 (2024)",
+      "Silahlı kuvvet personeli": "15.000 (2020)",
+      "Kişi başına harcama": "1.136 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "669,0 milyar $ (2025)",
+      "Kişi başı GSYH": "63.133 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,7 (2025)",
+      "İşsizlik": "%8,7 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "84,1 yıl (2024)",
+      "Kentleşme": "%89,1 (2025)",
+      "İnternet kullanımı": "%95,8 (2025)",
+      "CO₂ / kişi": "3,6 t (2024)"
+    },
+    "overrides": {
+      "population": 10596620,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "12 (aktif: 2)",
+      "Kataloglanmış nesne": "14",
+      "Son fırlatılan yük": "OVZON-3 (2024)",
+      "Aktif yükler": "OVZON-3, MATS"
+    }
+  },
+  "CHE": {
+    "military": {
+      "Askeri harcama": "6,7 milyar $ (2024)",
+      "Harcama / GSYH": "%0,7 (2024)",
+      "Silahlı kuvvet personeli": "20.000 (2020)",
+      "Kişi başına harcama": "739 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "1,04 trilyon $ (2025)",
+      "Kişi başı GSYH": "114.769 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,2 (2025)",
+      "İşsizlik": "%4,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "84,4 yıl (2024)",
+      "Kentleşme": "%85,7 (2025)",
+      "İnternet kullanımı": "%97,3 (2025)",
+      "CO₂ / kişi": "3,7 t (2024)"
+    },
+    "overrides": {
+      "population": 9092436,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "8 (aktif: 8)",
+      "Kataloglanmış nesne": "23",
+      "Son fırlatılan yük": "AIGLONSAT-1 (2026)",
+      "Aktif yükler": "AIGLONSAT-1, ASTROCAST-0404, ASTROCAST-0403, ASTROCAST-0402, ASTROCAST-0401, ASTROCAST 0.1, TISAT 1, SWISSCUBE"
+    }
+  },
+  "SYR": {
+    "military": {
+      "Askeri harcama": "2,5 milyar $ (2011)",
+      "Harcama / GSYH": "%4,1 (2010)",
+      "Silahlı kuvvet personeli": "269.000 (2020)",
+      "Kişi başına harcama": "97 $ (2011)"
+    },
+    "economy": {
+      "GSYH": "23,7 milyar $ (2022)",
+      "Kişi başı GSYH": "1.056 $ (2022)",
+      "Enflasyon (TÜFE)": "%13,4 (2019)",
+      "İşsizlik": "%13,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "72,6 yıl (2024)",
+      "Kentleşme": "%72,1 (2025)",
+      "İnternet kullanımı": "%33,8 (2018)",
+      "Okuryazarlık": "%94,4 (2021)",
+      "CO₂ / kişi": "1,3 t (2024)"
+    },
+    "overrides": {
+      "population": 25620427,
+      "population_year": "2025"
+    }
+  },
+  "TJK": {
+    "military": {
+      "Askeri harcama": "246 milyon $ (2024)",
+      "Harcama / GSYH": "%1,8 (2024)",
+      "Silahlı kuvvet personeli": "17.000 (2020)",
+      "Kişi başına harcama": "22 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "17,7 milyar $ (2025)",
+      "Kişi başı GSYH": "1.637 $ (2025)",
+      "Enflasyon (TÜFE)": "%6,0 (2016)",
+      "İşsizlik": "%6,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "71,9 yıl (2024)",
+      "Kentleşme": "%26,2 (2025)",
+      "İnternet kullanımı": "%55,8 (2024)",
+      "Okuryazarlık": "%99,7 (2009)",
+      "CO₂ / kişi": "0,9 t (2024)"
+    },
+    "overrides": {
+      "population": 10786734,
+      "population_year": "2025"
+    }
+  },
+  "TZA": {
+    "military": {
+      "Askeri harcama": "921 milyon $ (2024)",
+      "Harcama / GSYH": "%1,2 (2024)",
+      "Silahlı kuvvet personeli": "28.000 (2020)",
+      "Kişi başına harcama": "13 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "90,1 milyar $ (2025)",
+      "Kişi başı GSYH": "1.318 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,3 (2025)",
+      "İşsizlik": "%1,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "67,2 yıl (2024)",
+      "Kentleşme": "%36,9 (2025)",
+      "İnternet kullanımı": "%31,2 (2024)",
+      "Okuryazarlık": "%78,2 (2022)",
+      "CO₂ / kişi": "0,3 t (2024)"
+    },
+    "overrides": {
+      "population": 70545865,
+      "population_year": "2025"
+    }
+  },
+  "THA": {
+    "military": {
+      "Askeri harcama": "5,5 milyar $ (2024)",
+      "Harcama / GSYH": "%1,1 (2024)",
+      "Silahlı kuvvet personeli": "455.000 (2020)",
+      "Kişi başına harcama": "77 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "577,0 milyar $ (2025)",
+      "Kişi başı GSYH": "8.056 $ (2025)",
+      "Enflasyon (TÜFE)": "%-0,1 (2025)",
+      "İşsizlik": "%0,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,6 yıl (2024)",
+      "Kentleşme": "%62,8 (2025)",
+      "İnternet kullanımı": "%90,9 (2024)",
+      "Okuryazarlık": "%91,1 (2022)",
+      "CO₂ / kişi": "4,0 t (2024)"
+    },
+    "overrides": {
+      "population": 71619863,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "12 (aktif: 7)",
+      "Kataloglanmış nesne": "16",
+      "Son fırlatılan yük": "THEOS-2 (T2V) (2023)",
+      "Aktif yükler": "THEOS-2 (T2V), NAPA-1, THAICOM 8, THAICOM 6, THEOS, THAICOM 4, KNACKSAT-2"
+    }
+  },
+  "TLS": {
+    "military": {
+      "Askeri harcama": "46 milyon $ (2024)",
+      "Harcama / GSYH": "%2,7 (2024)",
+      "Silahlı kuvvet personeli": "2.000 (2020)",
+      "Kişi başına harcama": "32 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "1,9 milyar $ (2025)",
+      "Kişi başı GSYH": "1.340 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,4 (2025)",
+      "İşsizlik": "%1,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "67,9 yıl (2024)",
+      "Kentleşme": "%28,8 (2025)",
+      "İnternet kullanımı": "%35,0 (2021)",
+      "Okuryazarlık": "%69,4 (2022)",
+      "CO₂ / kişi": "0,5 t (2024)"
+    },
+    "overrides": {
+      "population": 1418517,
+      "population_year": "2025"
+    }
+  },
+  "TGO": {
+    "military": {
+      "Askeri harcama": "195 milyon $ (2024)",
+      "Harcama / GSYH": "%2,0 (2024)",
+      "Silahlı kuvvet personeli": "10.000 (2020)",
+      "Kişi başına harcama": "22 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "11,9 milyar $ (2025)",
+      "Kişi başı GSYH": "1.383 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,4 (2025)",
+      "İşsizlik": "%2,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "62,9 yıl (2024)",
+      "Kentleşme": "%44,4 (2025)",
+      "İnternet kullanımı": "%39,5 (2024)",
+      "Okuryazarlık": "%72,6 (2022)",
+      "CO₂ / kişi": "0,3 t (2024)"
+    },
+    "overrides": {
+      "population": 8591626,
+      "population_year": "2025"
+    }
+  },
+  "TTO": {
+    "military": {
+      "Askeri harcama": "235 milyon $ (2024)",
+      "Harcama / GSYH": "%0,9 (2024)",
+      "Silahlı kuvvet personeli": "5.000 (2020)",
+      "Kişi başına harcama": "171 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "25,9 milyar $ (2025)",
+      "Kişi başı GSYH": "18.967 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,0 (2025)",
+      "İşsizlik": "%3,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "73,6 yıl (2024)",
+      "Kentleşme": "%54,0 (2025)",
+      "İnternet kullanımı": "%82,2 (2024)",
+      "Okuryazarlık": "%96,9 (1990)",
+      "CO₂ / kişi": "19,6 t (2024)"
+    },
+    "overrides": {
+      "population": 1367764,
+      "population_year": "2025"
+    }
+  },
+  "TUN": {
+    "military": {
+      "Askeri harcama": "1,3 milyar $ (2024)",
+      "Harcama / GSYH": "%2,5 (2024)",
+      "Silahlı kuvvet personeli": "48.000 (2020)",
+      "Kişi başına harcama": "106 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "57,5 milyar $ (2025)",
+      "Kişi başı GSYH": "4.656 $ (2025)",
+      "Enflasyon (TÜFE)": "%5,2 (2025)",
+      "İşsizlik": "%15,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,7 yıl (2024)",
+      "Kentleşme": "%70,7 (2025)",
+      "İnternet kullanımı": "%76,5 (2024)",
+      "Okuryazarlık": "%86,2 (2023)",
+      "CO₂ / kişi": "2,6 t (2024)"
+    },
+    "overrides": {
+      "population": 12348573,
+      "population_year": "2025"
+    }
+  },
+  "TUR": {
+    "military": {
+      "Askeri harcama": "25,0 milyar $ (2024)",
+      "Harcama / GSYH": "%1,9 (2024)",
+      "Silahlı kuvvet personeli": "512.000 (2020)",
+      "Kişi başına harcama": "290 $ (2024)",
+      "NATO üyeliği": "1952'den beri",
+      "Yerli platformlar": "Bayraktar TB2 / Akıncı, KAAN, Altay, TCG Anadolu"
+    },
+    "economy": {
+      "GSYH": "1,60 trilyon $ (2025)",
+      "Kişi başı GSYH": "18.599 $ (2025)",
+      "Enflasyon (TÜFE)": "%34,9 (2025)",
+      "İşsizlik": "%8,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "77,4 yıl (2024)",
+      "Kentleşme": "%89,5 (2025)",
+      "İnternet kullanımı": "%89,8 (2025)",
+      "Okuryazarlık": "%97,3 (2021)",
+      "CO₂ / kişi": "5,4 t (2024)"
+    },
+    "overrides": {
+      "population": 85878556,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "44 (aktif: 39)",
+      "Kataloglanmış nesne": "55",
+      "Son fırlatılan yük": "RAFS (2026)",
+      "Aktif yükler": "RAFS, LUNA-2, FGN-100-D3, CONNECTA IOT-16, CONNECTA IOT-15, CONNECTA IOT-14, CONNECTA IOT-13, LUNA-1, FRG-10D1, FGN-TUG-S01 (+29)",
+      "Program": "Milli Uzay Programı (2021)",
+      "Uydular": "Türksat serisi, Göktürk-1/2, RASAT, İMECE (2023)",
+      "İlk astronot": "Alper Gezeravcı, Axiom Ax-3 (Ocak 2024)"
+    }
+  },
+  "TKM": {
+    "military": {
+      "Askeri harcama": "112 milyon $ (1999)",
+      "Harcama / GSYH": "%2,9 (1999)",
+      "Silahlı kuvvet personeli": "57.000 (2020)",
+      "Kişi başına harcama": "14 $ (1999)"
+    },
+    "economy": {
+      "GSYH": "49,8 milyar $ (2025)",
+      "Kişi başı GSYH": "6.540 $ (2025)",
+      "İşsizlik": "%4,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "70,2 yıl (2024)",
+      "Kentleşme": "%47,1 (2025)",
+      "İnternet kullanımı": "%18,0 (2016)",
+      "Okuryazarlık": "%99,9 (2022)",
+      "CO₂ / kişi": "10,9 t (2024)"
+    },
+    "overrides": {
+      "population": 7618847,
+      "population_year": "2025"
+    }
+  },
+  "UGA": {
+    "military": {
+      "Askeri harcama": "1,1 milyar $ (2024)",
+      "Harcama / GSYH": "%1,9 (2024)",
+      "Silahlı kuvvet personeli": "46.000 (2020)",
+      "Kişi başına harcama": "21 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "62,0 milyar $ (2025)",
+      "Kişi başı GSYH": "1.206 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,6 (2025)",
+      "İşsizlik": "%2,7 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "68,5 yıl (2024)",
+      "Kentleşme": "%31,9 (2025)",
+      "İnternet kullanımı": "%8,9 (2024)",
+      "Okuryazarlık": "%77,0 (2024)",
+      "CO₂ / kişi": "0,2 t (2024)"
+    },
+    "overrides": {
+      "population": 51384894,
+      "population_year": "2025"
+    }
+  },
+  "UKR": {
+    "military": {
+      "Askeri harcama": "64,7 milyar $ (2024)",
+      "Harcama / GSYH": "%34,5 (2024)",
+      "Silahlı kuvvet personeli": "298.000 (2020)",
+      "Kişi başına harcama": "1.659 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "214,2 milyar $ (2025)",
+      "Kişi başı GSYH": "5.865 $ (2025)",
+      "Enflasyon (TÜFE)": "%12,7 (2025)",
+      "İşsizlik": "%9,8 (2021)"
+    },
+    "society": {
+      "Yaşam beklentisi": "74,7 yıl (2024)",
+      "Kentleşme": "%69,6 (2025)",
+      "İnternet kullanımı": "%82,5 (2024)",
+      "Okuryazarlık": "%99,4 (2001)",
+      "CO₂ / kişi": "3,1 t (2024)"
+    },
+    "overrides": {
+      "population": 38980376,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "6 (aktif: 1)",
+      "Kataloglanmış nesne": "10",
+      "Son fırlatılan yük": "POLYITAN-1 (2014)",
+      "Aktif yükler": "POLYITAN-1"
+    }
+  },
+  "ARE": {
+    "military": {
+      "Askeri harcama": "22,8 milyar $ (2014)",
+      "Harcama / GSYH": "%5,6 (2014)",
+      "Silahlı kuvvet personeli": "63.000 (2020)",
+      "Kişi başına harcama": "1.976 $ (2014)"
+    },
+    "economy": {
+      "GSYH": "552,3 milyar $ (2024)",
+      "Kişi başı GSYH": "50.273 $ (2024)",
+      "Enflasyon (TÜFE)": "%1,3 (2025)",
+      "İşsizlik": "%2,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "83,1 yıl (2024)",
+      "Kentleşme": "%86,0 (2025)",
+      "İnternet kullanımı": "%100,0 (2024)",
+      "Okuryazarlık": "%98,8 (2024)",
+      "CO₂ / kişi": "18,3 t (2024)"
+    },
+    "overrides": {
+      "population": 11513149,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "24 (aktif: 23)",
+      "Kataloglanmış nesne": "33",
+      "Son fırlatılan yük": "LEONAV-1 (2026)",
+      "Aktif yükler": "LEONAV-1, SHARJAH-SAT-2, THE ARAB SATELLITE 813, ICEYE-X67, ICEYE-X66, ICEYE-X65, ETIHAD-SAT, MBZ-SAT, ICEYE-X44, ICEYE-X42 (+13)"
+    }
+  },
+  "GBR": {
+    "military": {
+      "Askeri harcama": "81,8 milyar $ (2024)",
+      "Harcama / GSYH": "%2,3 (2024)",
+      "Silahlı kuvvet personeli": "153.000 (2020)",
+      "Kişi başına harcama": "1.176 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "4,00 trilyon $ (2025)",
+      "Kişi başı GSYH": "57.601 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,9 (2025)",
+      "İşsizlik": "%4,7 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "81,4 yıl (2024)",
+      "Kentleşme": "%83,3 (2025)",
+      "İnternet kullanımı": "%95,5 (2024)",
+      "CO₂ / kişi": "4,2 t (2024)"
+    },
+    "overrides": {
+      "population": 69487000,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "724 (aktif: 698)",
+      "Kataloglanmış nesne": "759",
+      "Son fırlatılan yük": "JEN-1 (2026)",
+      "Aktif yükler": "JEN-1, VIREON-2, VIREON-1, IO-1, HOTSAT-2, CARBSAR, ACCENTURE-1, AC1-003, AC1-002, AC1-001 (+688)"
+    }
+  },
+  "USA": {
+    "military": {
+      "Askeri harcama": "997,3 milyar $ (2024)",
+      "Harcama / GSYH": "%3,4 (2024)",
+      "Silahlı kuvvet personeli": "1.395.000 (2020)",
+      "Kişi başına harcama": "2.917 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "30,77 trilyon $ (2025)",
+      "Kişi başı GSYH": "90.026 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,9 (2024)",
+      "İşsizlik": "%4,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "78,9 yıl (2024)",
+      "Kentleşme": "%80,2 (2025)",
+      "İnternet kullanımı": "%94,7 (2024)",
+      "CO₂ / kişi": "13,6 t (2024)"
+    },
+    "overrides": {
+      "population": 341784857,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "13690 (aktif: 12822)",
+      "Kataloglanmış nesne": "29.056",
+      "Son fırlatılan yük": "STARLINK-38290 (2026)",
+      "Aktif yükler": "STARLINK-38334, STARLINK-38333, STARLINK-38332, STARLINK-38331, STARLINK-38330, STARLINK-38326, STARLINK-38325, STARLINK-38324, STARLINK-38319, STARLINK-38318 (+12812)",
+      "Yörünge fırlatma": "Var",
+      "İnsanlı uçuş": "Var"
+    }
+  },
+  "URY": {
+    "military": {
+      "Askeri harcama": "1,7 milyar $ (2024)",
+      "Harcama / GSYH": "%2,3 (2024)",
+      "Silahlı kuvvet personeli": "22.000 (2020)",
+      "Kişi başına harcama": "513 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "85,3 milyar $ (2025)",
+      "Kişi başı GSYH": "25.215 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,7 (2025)",
+      "İşsizlik": "%7,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "78,3 yıl (2024)",
+      "Kentleşme": "%95,7 (2025)",
+      "İnternet kullanımı": "%92,0 (2024)",
+      "Okuryazarlık": "%98,9 (2024)",
+      "CO₂ / kişi": "2,6 t (2024)"
+    },
+    "overrides": {
+      "population": 3384688,
+      "population_year": "2025"
+    }
+  },
+  "UZB": {
+    "military": {
+      "Askeri harcama": "1,4 milyar $ (2018)",
+      "Harcama / GSYH": "%2,9 (2018)",
+      "Silahlı kuvvet personeli": "68.000 (2020)",
+      "Kişi başına harcama": "38 $ (2018)"
+    },
+    "economy": {
+      "GSYH": "147,0 milyar $ (2025)",
+      "Kişi başı GSYH": "3.968 $ (2025)",
+      "Enflasyon (TÜFE)": "%8,8 (2025)",
+      "İşsizlik": "%4,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "72,5 yıl (2024)",
+      "Kentleşme": "%51,0 (2025)",
+      "İnternet kullanımı": "%89,5 (2024)",
+      "Okuryazarlık": "%100,0 (2022)",
+      "CO₂ / kişi": "4,1 t (2024)"
+    },
+    "overrides": {
+      "population": 37053428,
+      "population_year": "2025"
+    }
+  },
+  "VEN": {
+    "military": {
+      "Askeri harcama": "0 $ (2024)",
+      "Harcama / GSYH": "%0,5 (2023)",
+      "Silahlı kuvvet personeli": "343.000 (2020)",
+      "Kişi başına harcama": "0 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "99,7 milyar $ (2025)",
+      "Kişi başı GSYH": "3.494 $ (2025)",
+      "Enflasyon (TÜFE)": "%254,9 (2016)",
+      "İşsizlik": "%5,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "72,7 yıl (2024)",
+      "Kentleşme": "%89,3 (2025)",
+      "İnternet kullanımı": "%76,7 (2024)",
+      "Okuryazarlık": "%97,2 (2017)",
+      "CO₂ / kişi": "3,4 t (2024)"
+    },
+    "overrides": {
+      "population": 28516896,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "3 (aktif: 2)",
+      "Kataloglanmış nesne": "3",
+      "Son fırlatılan yük": "VRSS-2 (2017)",
+      "Aktif yükler": "VRSS-2, VRSS-1"
+    }
+  },
+  "VNM": {
+    "military": {
+      "Askeri harcama": "5,5 milyar $ (2018)",
+      "Harcama / GSYH": "%1,8 (2018)",
+      "Silahlı kuvvet personeli": "522.000 (2020)",
+      "Kişi başına harcama": "54 $ (2018)"
+    },
+    "economy": {
+      "GSYH": "514,7 milyar $ (2025)",
+      "Kişi başı GSYH": "5.065 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,3 (2025)",
+      "İşsizlik": "%1,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "74,7 yıl (2024)",
+      "Kentleşme": "%38,8 (2025)",
+      "İnternet kullanımı": "%84,2 (2024)",
+      "Okuryazarlık": "%96,1 (2022)",
+      "CO₂ / kişi": "4,3 t (2024)"
+    },
+    "overrides": {
+      "population": 101598527,
+      "population_year": "2025"
+    },
+    "space": {
+      "Yörüngedeki yükler": "4 (aktif: 4)",
+      "Kataloglanmış nesne": "7",
+      "Son fırlatılan yük": "VEGAFLY-1 (2026)",
+      "Aktif yükler": "VEGAFLY-1, VNREDSAT 1, VINASAT-2, VINASAT-1"
+    }
+  },
+  "YEM": {
+    "military": {
+      "Askeri harcama": "1,7 milyar $ (2014)",
+      "Harcama / GSYH": "%4,0 (2014)",
+      "Silahlı kuvvet personeli": "40.000 (2020)",
+      "Kişi başına harcama": "41 $ (2014)"
+    },
+    "economy": {
+      "GSYH": "21,6 milyar $ (2018)",
+      "Kişi başı GSYH": "633 $ (2018)",
+      "Enflasyon (TÜFE)": "%8,1 (2014)",
+      "İşsizlik": "%17,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "69,4 yıl (2024)",
+      "Kentleşme": "%37,0 (2025)",
+      "İnternet kullanımı": "%17,5 (2019)",
+      "Okuryazarlık": "%37,1 (1994)",
+      "CO₂ / kişi": "0,3 t (2024)"
+    },
+    "overrides": {
+      "population": 41773878,
+      "population_year": "2025"
+    }
+  },
+  "ZMB": {
+    "military": {
+      "Askeri harcama": "350 milyon $ (2024)",
+      "Harcama / GSYH": "%1,3 (2024)",
+      "Silahlı kuvvet personeli": "16.000 (2020)",
+      "Kişi başına harcama": "15 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "28,9 milyar $ (2025)",
+      "Kişi başı GSYH": "1.317 $ (2025)",
+      "Enflasyon (TÜFE)": "%13,9 (2025)",
+      "İşsizlik": "%5,9 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "66,5 yıl (2024)",
+      "Kentleşme": "%45,9 (2025)",
+      "İnternet kullanımı": "%17,1 (2024)",
+      "Okuryazarlık": "%71,8 (2024)",
+      "CO₂ / kişi": "0,5 t (2024)"
+    },
+    "overrides": {
+      "population": 21913874,
+      "population_year": "2025"
+    }
+  },
+  "ZWE": {
+    "military": {
+      "Askeri harcama": "98 milyon $ (2024)",
+      "Harcama / GSYH": "%0,4 (2024)",
+      "Silahlı kuvvet personeli": "51.000 (2020)",
+      "Kişi başına harcama": "5 $ (2024)"
+    },
+    "economy": {
+      "GSYH": "51,2 milyar $ (2025)",
+      "Kişi başı GSYH": "3.021 $ (2025)",
+      "Enflasyon (TÜFE)": "%104,7 (2022)",
+      "İşsizlik": "%9,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "63,1 yıl (2024)",
+      "Kentleşme": "%40,5 (2025)",
+      "İnternet kullanımı": "%41,6 (2024)",
+      "Okuryazarlık": "%93,2 (2019)",
+      "CO₂ / kişi": "0,8 t (2024)"
+    },
+    "overrides": {
+      "population": 16950795,
+      "population_year": "2025"
+    }
+  },
+  "ATG": {
+    "military": {
+      "Silahlı kuvvet personeli": "0 (2020)"
+    },
+    "economy": {
+      "GSYH": "2,3 milyar $ (2025)",
+      "Kişi başı GSYH": "24.819 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "77,8 yıl (2024)",
+      "Kentleşme": "%24,3 (2025)",
+      "İnternet kullanımı": "%72,7 (2024)",
+      "Okuryazarlık": "%98,9 (2001)",
+      "CO₂ / kişi": "3,8 t (2024)"
+    },
+    "overrides": {
+      "population": 94209,
+      "population_year": "2025"
+    }
+  },
+  "BHS": {
+    "military": {
+      "Silahlı kuvvet personeli": "2.000 (2020)"
+    },
+    "economy": {
+      "GSYH": "15,8 milyar $ (2024)",
+      "Kişi başı GSYH": "39.455 $ (2024)",
+      "Enflasyon (TÜFE)": "%0,4 (2024)",
+      "İşsizlik": "%9,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "74,7 yıl (2024)",
+      "Kentleşme": "%81,3 (2025)",
+      "İnternet kullanımı": "%92,5 (2024)",
+      "CO₂ / kişi": "3,6 t (2024)"
+    },
+    "overrides": {
+      "population": 403033,
+      "population_year": "2025"
+    }
+  },
+  "BRB": {
+    "military": {
+      "Silahlı kuvvet personeli": "1.000 (2020)"
+    },
+    "economy": {
+      "GSYH": "8,0 milyar $ (2025)",
+      "Kişi başı GSYH": "28.364 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,8 (2025)",
+      "İşsizlik": "%6,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,3 yıl (2024)",
+      "Kentleşme": "%59,7 (2025)",
+      "İnternet kullanımı": "%70,4 (2024)",
+      "Okuryazarlık": "%99,3 (1970)",
+      "CO₂ / kişi": "2,5 t (2024)"
+    },
+    "overrides": {
+      "population": 282623,
+      "population_year": "2025"
+    }
+  },
+  "BTN": {
+    "military": {
+      "Silahlı kuvvet personeli": "6.000 (2000)"
+    },
+    "economy": {
+      "GSYH": "3,6 milyar $ (2025)",
+      "Kişi başı GSYH": "4.492 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,6 (2025)",
+      "İşsizlik": "%3,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "73,3 yıl (2024)",
+      "Kentleşme": "%43,4 (2025)",
+      "İnternet kullanımı": "%91,3 (2024)",
+      "Okuryazarlık": "%64,9 (2022)",
+      "CO₂ / kişi": "2,0 t (2024)"
+    },
+    "overrides": {
+      "population": 796682,
+      "population_year": "2025"
+    }
+  },
+  "MDV": {
+    "military": {
+      "Silahlı kuvvet personeli": "5.000 (2000)"
+    },
+    "economy": {
+      "GSYH": "7,7 milyar $ (2025)",
+      "Kişi başı GSYH": "14.614 $ (2025)",
+      "Enflasyon (TÜFE)": "%4,0 (2025)",
+      "İşsizlik": "%4,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "81,3 yıl (2024)",
+      "Kentleşme": "%42,5 (2025)",
+      "İnternet kullanımı": "%85,2 (2024)",
+      "Okuryazarlık": "%98,2 (2019)",
+      "CO₂ / kişi": "3,6 t (2024)"
+    },
+    "overrides": {
+      "population": 529676,
+      "population_year": "2025"
+    }
+  },
+  "STP": {
+    "military": {
+      "Silahlı kuvvet personeli": "1.000 (1999)"
+    },
+    "economy": {
+      "GSYH": "981 milyon $ (2025)",
+      "Kişi başı GSYH": "4.084 $ (2025)",
+      "Enflasyon (TÜFE)": "%11,0 (2025)",
+      "İşsizlik": "%9,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "69,9 yıl (2024)",
+      "Kentleşme": "%69,2 (2025)",
+      "İnternet kullanımı": "%59,1 (2024)",
+      "Okuryazarlık": "%87,4 (2019)",
+      "CO₂ / kişi": "0,6 t (2024)"
+    },
+    "overrides": {
+      "population": 240254,
+      "population_year": "2025"
+    }
+  },
+  "SUR": {
+    "military": {
+      "Silahlı kuvvet personeli": "2.000 (2020)"
+    },
+    "economy": {
+      "GSYH": "4,5 milyar $ (2025)",
+      "Kişi başı GSYH": "7.069 $ (2025)",
+      "Enflasyon (TÜFE)": "%9,2 (2025)",
+      "İşsizlik": "%7,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "73,8 yıl (2024)",
+      "Kentleşme": "%65,8 (2025)",
+      "İnternet kullanımı": "%87,4 (2023)",
+      "Okuryazarlık": "%92,9 (2012)",
+      "CO₂ / kişi": "4,1 t (2024)"
+    },
+    "overrides": {
+      "population": 639850,
+      "population_year": "2025"
+    }
+  },
+  "PSE": {
+    "military": {
+      "Silahlı kuvvet personeli": "0 (2020)"
+    },
+    "economy": {
+      "GSYH": "17,2 milyar $ (2025)",
+      "Kişi başı GSYH": "3.171 $ (2025)",
+      "Enflasyon (TÜFE)": "%9,8 (2025)",
+      "İşsizlik": "%24,4 (2022)"
+    },
+    "society": {
+      "Yaşam beklentisi": "69,2 yıl (2024)",
+      "Kentleşme": "%87,4 (2025)",
+      "İnternet kullanımı": "%86,6 (2023)",
+      "Okuryazarlık": "%97,9 (2024)"
+    },
+    "overrides": {
+      "population": 5413596,
+      "population_year": "2025"
+    }
+  },
+  "ASM": {
+    "economy": {
+      "GSYH": "871 milyon $ (2022)",
+      "Kişi başı GSYH": "18.017 $ (2022)"
+    },
+    "society": {
+      "Yaşam beklentisi": "73,0 yıl (2024)",
+      "Kentleşme": "%80,5 (2025)",
+      "İnternet kullanımı": "%0,0 (1990)",
+      "Okuryazarlık": "%97,3 (1980)",
+      "CO₂ / kişi": "0,0 t (2024)"
+    },
+    "overrides": {
+      "population": 46029,
+      "population_year": "2025"
+    }
+  },
+  "AND": {
+    "economy": {
+      "GSYH": "4,5 milyar $ (2025)",
+      "Kişi başı GSYH": "54.291 $ (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "84,2 yıl (2024)",
+      "Kentleşme": "%88,9 (2025)",
+      "İnternet kullanımı": "%94,4 (2024)"
+    },
+    "overrides": {
+      "population": 82904,
+      "population_year": "2025"
+    }
+  },
+  "ABW": {
+    "economy": {
+      "GSYH": "4,2 milyar $ (2024)",
+      "Kişi başı GSYH": "38.590 $ (2024)",
+      "Enflasyon (TÜFE)": "%4,3 (2019)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,5 yıl (2024)",
+      "Kentleşme": "%61,7 (2025)",
+      "İnternet kullanımı": "%97,2 (2017)",
+      "Okuryazarlık": "%96,8 (2010)",
+      "CO₂ / kişi": "5,1 t (2024)"
+    },
+    "overrides": {
+      "population": 108785,
+      "population_year": "2025"
+    }
+  },
+  "BMU": {
+    "economy": {
+      "GSYH": "9,2 milyar $ (2024)",
+      "Kişi başı GSYH": "142.250 $ (2024)"
+    },
+    "society": {
+      "Yaşam beklentisi": "82,5 yıl (2024)",
+      "Kentleşme": "%100,0 (2025)",
+      "İnternet kullanımı": "%98,4 (2017)",
+      "CO₂ / kişi": "4,1 t (2024)"
+    },
+    "overrides": {
+      "population": 64555,
+      "population_year": "2025"
+    }
+  },
+  "CYM": {
+    "economy": {
+      "GSYH": "7,8 milyar $ (2024)",
+      "Kişi başı GSYH": "104.292 $ (2024)",
+      "Enflasyon (TÜFE)": "%-0,6 (2016)"
+    },
+    "society": {
+      "Yaşam beklentisi": "80,5 yıl (2024)",
+      "Kentleşme": "%100,0 (2025)",
+      "İnternet kullanımı": "%81,1 (2017)",
+      "Okuryazarlık": "%98,9 (2017)",
+      "CO₂ / kişi": "5,0 t (2024)"
+    },
+    "overrides": {
+      "population": 75844,
+      "population_year": "2025"
+    }
+  },
+  "COM": {
+    "economy": {
+      "GSYH": "1,8 milyar $ (2025)",
+      "Kişi başı GSYH": "2.055 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,2 (2025)",
+      "İşsizlik": "%3,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "67,0 yıl (2024)",
+      "Kentleşme": "%33,9 (2025)",
+      "İnternet kullanımı": "%32,5 (2024)",
+      "Okuryazarlık": "%75,6 (2021)",
+      "CO₂ / kişi": "0,5 t (2024)"
+    },
+    "overrides": {
+      "population": 882847,
+      "population_year": "2025"
+    }
+  },
+  "CUW": {
+    "economy": {
+      "GSYH": "3,6 milyar $ (2024)",
+      "Kişi başı GSYH": "22.832 $ (2024)",
+      "Enflasyon (TÜFE)": "%2,6 (2019)"
+    },
+    "society": {
+      "Yaşam beklentisi": "77,0 yıl (2024)",
+      "Kentleşme": "%91,5 (2025)",
+      "İnternet kullanımı": "%68,1 (2017)"
+    },
+    "overrides": {
+      "population": 156263,
+      "population_year": "2025"
+    }
+  },
+  "DMA": {
+    "economy": {
+      "GSYH": "724 milyon $ (2025)",
+      "Kişi başı GSYH": "10.989 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "71,3 yıl (2024)",
+      "Kentleşme": "%74,0 (2025)",
+      "İnternet kullanımı": "%82,0 (2024)",
+      "CO₂ / kişi": "1,3 t (2024)"
+    },
+    "overrides": {
+      "population": 65871,
+      "population_year": "2025"
+    }
+  },
+  "FRO": {
+    "economy": {
+      "GSYH": "4,1 milyar $ (2024)",
+      "Kişi başı GSYH": "74.175 $ (2024)"
+    },
+    "society": {
+      "Yaşam beklentisi": "83,1 yıl (2024)",
+      "Kentleşme": "%39,6 (2025)",
+      "İnternet kullanımı": "%97,6 (2017)",
+      "CO₂ / kişi": "0,0 t (2024)"
+    },
+    "overrides": {
+      "population": 54900,
+      "population_year": "2025"
+    }
+  },
+  "PYF": {
+    "economy": {
+      "GSYH": "6,3 milyar $ (2024)",
+      "Kişi başı GSYH": "22.439 $ (2024)",
+      "İşsizlik": "%11,7 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "84,2 yıl (2024)",
+      "Kentleşme": "%61,8 (2025)",
+      "İnternet kullanımı": "%72,7 (2017)",
+      "CO₂ / kişi": "3,5 t (2024)"
+    },
+    "overrides": {
+      "population": 282465,
+      "population_year": "2025"
+    }
+  },
+  "GRL": {
+    "economy": {
+      "GSYH": "3,3 milyar $ (2023)",
+      "Kişi başı GSYH": "58.498 $ (2023)"
+    },
+    "society": {
+      "Yaşam beklentisi": "70,3 yıl (2024)",
+      "Kentleşme": "%88,6 (2025)",
+      "İnternet kullanımı": "%69,5 (2017)",
+      "CO₂ / kişi": "10,5 t (2024)"
+    },
+    "overrides": {
+      "population": 56831,
+      "population_year": "2025"
+    }
+  },
+  "GRD": {
+    "economy": {
+      "GSYH": "1,4 milyar $ (2025)",
+      "Kişi başı GSYH": "12.106 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "75,4 yıl (2024)",
+      "Kentleşme": "%36,7 (2025)",
+      "İnternet kullanımı": "%70,2 (2024)",
+      "Okuryazarlık": "%97,8 (1970)",
+      "CO₂ / kişi": "1,5 t (2024)"
+    },
+    "overrides": {
+      "population": 117303,
+      "population_year": "2025"
+    }
+  },
+  "GUM": {
+    "economy": {
+      "GSYH": "6,9 milyar $ (2022)",
+      "Kişi başı GSYH": "41.833 $ (2022)",
+      "İşsizlik": "%5,6 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "77,4 yıl (2024)",
+      "Kentleşme": "%94,2 (2025)",
+      "İnternet kullanımı": "%80,5 (2017)",
+      "Okuryazarlık": "%99,4 (1990)",
+      "CO₂ / kişi": "0,0 t (2024)"
+    },
+    "overrides": {
+      "population": 168999,
+      "population_year": "2025"
+    }
+  },
+  "HKG": {
+    "economy": {
+      "GSYH": "427,3 milyar $ (2025)",
+      "Kişi başı GSYH": "56.983 $ (2025)",
+      "Enflasyon (TÜFE)": "%1,4 (2025)",
+      "İşsizlik": "%2,8 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "85,4 yıl (2024)",
+      "Kentleşme": "%100,0 (2025)",
+      "İnternet kullanımı": "%95,8 (2024)",
+      "CO₂ / kişi": "4,6 t (2024)"
+    },
+    "overrides": {
+      "population": 7498900,
+      "population_year": "2025"
+    }
+  },
+  "IMN": {
+    "economy": {
+      "GSYH": "7,6 milyar $ (2023)",
+      "Kişi başı GSYH": "90.015 $ (2023)"
+    },
+    "society": {
+      "Yaşam beklentisi": "81,1 yıl (2024)",
+      "Kentleşme": "%52,1 (2025)"
+    },
+    "overrides": {
+      "population": 84118,
+      "population_year": "2025"
+    }
+  },
+  "KIR": {
+    "economy": {
+      "GSYH": "349 milyon $ (2025)",
+      "Kişi başı GSYH": "2.558 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,5 (2024)"
+    },
+    "society": {
+      "Yaşam beklentisi": "66,6 yıl (2024)",
+      "Kentleşme": "%63,4 (2025)",
+      "İnternet kullanımı": "%89,4 (2024)",
+      "Okuryazarlık": "%98,6 (2020)",
+      "CO₂ / kişi": "0,6 t (2024)"
+    },
+    "overrides": {
+      "population": 136488,
+      "population_year": "2025"
+    }
+  },
+  "LIE": {
+    "economy": {
+      "GSYH": "8,9 milyar $ (2024)",
+      "Kişi başı GSYH": "220.167 $ (2024)"
+    },
+    "society": {
+      "Yaşam beklentisi": "84,2 yıl (2024)",
+      "Kentleşme": "%14,6 (2025)",
+      "İnternet kullanımı": "%98,3 (2024)"
+    },
+    "overrides": {
+      "population": 41024,
+      "population_year": "2025"
+    }
+  },
+  "MAC": {
+    "economy": {
+      "GSYH": "52,1 milyar $ (2025)",
+      "Kişi başı GSYH": "75.901 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,3 (2025)",
+      "İşsizlik": "%2,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "83,3 yıl (2024)",
+      "Kentleşme": "%100,0 (2025)",
+      "İnternet kullanımı": "%89,8 (2024)",
+      "Okuryazarlık": "%96,5 (2016)",
+      "CO₂ / kişi": "2,5 t (2024)"
+    },
+    "overrides": {
+      "population": 685900,
+      "population_year": "2025"
+    }
+  },
+  "MHL": {
+    "economy": {
+      "GSYH": "308 milyon $ (2025)",
+      "Kişi başı GSYH": "8.489 $ (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "67,1 yıl (2024)",
+      "Kentleşme": "%79,1 (2025)",
+      "İnternet kullanımı": "%65,9 (2024)",
+      "Okuryazarlık": "%95,8 (2021)",
+      "CO₂ / kişi": "0,0 t (2024)"
+    },
+    "overrides": {
+      "population": 36282,
+      "population_year": "2025"
+    }
+  },
+  "FSM": {
+    "economy": {
+      "GSYH": "502 milyon $ (2025)",
+      "Kişi başı GSYH": "4.414 $ (2025)",
+      "Enflasyon (TÜFE)": "%5,4 (2022)"
+    },
+    "society": {
+      "Yaşam beklentisi": "67,4 yıl (2024)",
+      "Kentleşme": "%22,5 (2025)",
+      "İnternet kullanımı": "%39,5 (2024)",
+      "CO₂ / kişi": "0,0 t (2024)"
+    },
+    "overrides": {
+      "population": 113683,
+      "population_year": "2025"
+    }
+  },
+  "MCO": {
+    "economy": {
+      "GSYH": "11,1 milyar $ (2024)",
+      "Kişi başı GSYH": "288.001 $ (2024)"
+    },
+    "society": {
+      "Yaşam beklentisi": "86,5 yıl (2024)",
+      "Kentleşme": "%100,0 (2025)",
+      "İnternet kullanımı": "%99,0 (2024)"
+    },
+    "overrides": {
+      "population": 38341,
+      "population_year": "2025"
+    }
+  },
+  "NRU": {
+    "economy": {
+      "GSYH": "176 milyon $ (2025)",
+      "Kişi başı GSYH": "14.639 $ (2025)",
+      "Enflasyon (TÜFE)": "%-0,1 (2012)"
+    },
+    "society": {
+      "Yaşam beklentisi": "62,3 yıl (2024)",
+      "Kentleşme": "%100,0 (2025)",
+      "İnternet kullanımı": "%83,0 (2024)",
+      "Okuryazarlık": "%96,6 (2023)",
+      "CO₂ / kişi": "0,0 t (2024)"
+    },
+    "overrides": {
+      "population": 12025,
+      "population_year": "2025"
+    }
+  },
+  "NCL": {
+    "economy": {
+      "GSYH": "8,5 milyar $ (2024)",
+      "Kişi başı GSYH": "29.213 $ (2024)",
+      "Enflasyon (TÜFE)": "%0,6 (2016)",
+      "İşsizlik": "%11,2 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "78,9 yıl (2024)",
+      "Kentleşme": "%68,2 (2025)",
+      "İnternet kullanımı": "%82,0 (2017)",
+      "Okuryazarlık": "%96,1 (1996)",
+      "CO₂ / kişi": "17,1 t (2024)"
+    },
+    "overrides": {
+      "population": 295333,
+      "population_year": "2025"
+    }
+  },
+  "MNP": {
+    "economy": {
+      "GSYH": "1,1 milyar $ (2022)",
+      "Kişi başı GSYH": "23.785 $ (2022)"
+    },
+    "society": {
+      "Yaşam beklentisi": "78,9 yıl (2024)",
+      "Kentleşme": "%92,2 (2025)",
+      "İnternet kullanımı": "%0,0 (1990)",
+      "CO₂ / kişi": "0,0 t (2024)"
+    },
+    "overrides": {
+      "population": 43541,
+      "population_year": "2025"
+    }
+  },
+  "PLW": {
+    "economy": {
+      "GSYH": "345 milyon $ (2025)",
+      "Kişi başı GSYH": "19.532 $ (2025)",
+      "Enflasyon (TÜFE)": "%-0,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "69,4 yıl (2024)",
+      "Kentleşme": "%79,3 (2025)",
+      "İnternet kullanımı": "%83,9 (2024)",
+      "Okuryazarlık": "%99,8 (2020)",
+      "CO₂ / kişi": "82,8 t (2024)"
+    },
+    "overrides": {
+      "population": 17663,
+      "population_year": "2025"
+    }
+  },
+  "PRI": {
+    "economy": {
+      "GSYH": "129,4 milyar $ (2025)",
+      "Kişi başı GSYH": "40.620 $ (2025)",
+      "İşsizlik": "%6,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "81,9 yıl (2024)",
+      "Kentleşme": "%94,3 (2025)",
+      "İnternet kullanımı": "%87,3 (2022)",
+      "Okuryazarlık": "%92,4 (2017)",
+      "CO₂ / kişi": "4,8 t (2024)"
+    },
+    "overrides": {
+      "population": 3184835,
+      "population_year": "2025"
+    }
+  },
+  "WSM": {
+    "economy": {
+      "GSYH": "1,3 milyar $ (2025)",
+      "Kişi başı GSYH": "5.872 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,2 (2025)",
+      "İşsizlik": "%5,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "71,8 yıl (2024)",
+      "Kentleşme": "%17,5 (2025)",
+      "İnternet kullanımı": "%21,2 (2014)",
+      "Okuryazarlık": "%98,0 (2019)",
+      "CO₂ / kişi": "1,6 t (2024)"
+    },
+    "overrides": {
+      "population": 219306,
+      "population_year": "2025"
+    }
+  },
+  "SMR": {
+    "economy": {
+      "GSYH": "2,0 milyar $ (2023)",
+      "Kişi başı GSYH": "59.871 $ (2023)",
+      "Enflasyon (TÜFE)": "%2,3 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "85,8 yıl (2024)",
+      "Kentleşme": "%97,2 (2025)",
+      "İnternet kullanımı": "%97,4 (2024)",
+      "Okuryazarlık": "%99,9 (2022)"
+    },
+    "overrides": {
+      "population": 34109,
+      "population_year": "2025"
+    }
+  },
+  "SXM": {
+    "economy": {
+      "GSYH": "1,9 milyar $ (2025)",
+      "Kişi başı GSYH": "42.978 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,2 (2017)"
+    },
+    "society": {
+      "Yaşam beklentisi": "76,5 yıl (2024)",
+      "Kentleşme": "%100,0 (2025)"
+    },
+    "overrides": {
+      "population": 43923,
+      "population_year": "2025"
+    }
+  },
+  "SLB": {
+    "economy": {
+      "GSYH": "1,7 milyar $ (2025)",
+      "Kişi başı GSYH": "2.086 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,4 (2025)",
+      "İşsizlik": "%1,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "70,7 yıl (2024)",
+      "Kentleşme": "%31,3 (2025)",
+      "İnternet kullanımı": "%29,0 (2024)",
+      "Okuryazarlık": "%76,6 (1999)",
+      "CO₂ / kişi": "0,4 t (2024)"
+    },
+    "overrides": {
+      "population": 838645,
+      "population_year": "2025"
+    }
+  },
+  "KNA": {
+    "economy": {
+      "GSYH": "1,2 milyar $ (2025)",
+      "Kişi başı GSYH": "25.223 $ (2025)",
+      "Enflasyon (TÜFE)": "%3,6 (2023)"
+    },
+    "society": {
+      "Yaşam beklentisi": "72,3 yıl (2024)",
+      "Kentleşme": "%31,9 (2025)",
+      "İnternet kullanımı": "%76,9 (2024)",
+      "CO₂ / kişi": "2,9 t (2024)"
+    },
+    "overrides": {
+      "population": 46922,
+      "population_year": "2025"
+    }
+  },
+  "LCA": {
+    "economy": {
+      "GSYH": "2,7 milyar $ (2025)",
+      "Kişi başı GSYH": "14.745 $ (2025)",
+      "Enflasyon (TÜFE)": "%2,0 (2025)",
+      "İşsizlik": "%9,5 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "72,8 yıl (2024)",
+      "Kentleşme": "%29,1 (2025)",
+      "İnternet kullanımı": "%68,2 (2024)",
+      "CO₂ / kişi": "1,7 t (2024)"
+    },
+    "overrides": {
+      "population": 180149,
+      "population_year": "2025"
+    }
+  },
+  "MAF": {
+    "economy": {
+      "GSYH": "649 milyon $ (2021)",
+      "Kişi başı GSYH": "21.668 $ (2021)"
+    },
+    "society": {
+      "Yaşam beklentisi": "80,4 yıl (2024)",
+      "Kentleşme": "%100,0 (2025)"
+    },
+    "overrides": {
+      "population": 24941,
+      "population_year": "2025"
+    }
+  },
+  "VCT": {
+    "economy": {
+      "GSYH": "1,3 milyar $ (2025)",
+      "Kişi başı GSYH": "12.561 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,8 (2025)",
+      "İşsizlik": "%18,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "71,4 yıl (2024)",
+      "Kentleşme": "%48,0 (2025)",
+      "İnternet kullanımı": "%76,2 (2024)",
+      "Okuryazarlık": "%95,6 (1970)",
+      "CO₂ / kişi": "1,3 t (2024)"
+    },
+    "overrides": {
+      "population": 99924,
+      "population_year": "2025"
+    }
+  },
+  "TON": {
+    "economy": {
+      "GSYH": "679 milyon $ (2025)",
+      "Kişi başı GSYH": "6.547 $ (2025)",
+      "Enflasyon (TÜFE)": "%5,6 (2025)",
+      "İşsizlik": "%2,0 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "73,1 yıl (2024)",
+      "Kentleşme": "%21,2 (2025)",
+      "İnternet kullanımı": "%67,4 (2024)",
+      "Okuryazarlık": "%99,5 (2023)",
+      "CO₂ / kişi": "1,6 t (2024)"
+    },
+    "overrides": {
+      "population": 103742,
+      "population_year": "2025"
+    }
+  },
+  "TCA": {
+    "economy": {
+      "GSYH": "1,7 milyar $ (2024)",
+      "Kişi başı GSYH": "37.506 $ (2024)"
+    },
+    "society": {
+      "Yaşam beklentisi": "78,2 yıl (2024)",
+      "Kentleşme": "%94,4 (2025)",
+      "İnternet kullanımı": "%0,0 (1990)",
+      "CO₂ / kişi": "4,9 t (2024)"
+    },
+    "overrides": {
+      "population": 46855,
+      "population_year": "2025"
+    }
+  },
+  "TUV": {
+    "economy": {
+      "GSYH": "57 milyon $ (2025)",
+      "Kişi başı GSYH": "6.041 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,5 (2011)"
+    },
+    "society": {
+      "Yaşam beklentisi": "67,3 yıl (2024)",
+      "Kentleşme": "%65,4 (2025)",
+      "İnternet kullanımı": "%35,2 (2017)",
+      "Okuryazarlık": "%100,0 (2022)",
+      "CO₂ / kişi": "0,0 t (2024)"
+    },
+    "overrides": {
+      "population": 9492,
+      "population_year": "2025"
+    }
+  },
+  "VUT": {
+    "economy": {
+      "GSYH": "1,4 milyar $ (2025)",
+      "Kişi başı GSYH": "4.038 $ (2025)",
+      "Enflasyon (TÜFE)": "%0,7 (2025)",
+      "İşsizlik": "%5,1 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "71,7 yıl (2024)",
+      "Kentleşme": "%22,3 (2025)",
+      "İnternet kullanımı": "%22,4 (2015)",
+      "Okuryazarlık": "%88,0 (2023)",
+      "CO₂ / kişi": "0,9 t (2024)"
+    },
+    "overrides": {
+      "population": 335169,
+      "population_year": "2025"
+    }
+  },
+  "VIR": {
+    "economy": {
+      "GSYH": "4,7 milyar $ (2022)",
+      "Kişi başı GSYH": "44.320 $ (2022)",
+      "İşsizlik": "%11,4 (2025)"
+    },
+    "society": {
+      "Yaşam beklentisi": "80,8 yıl (2024)",
+      "Kentleşme": "%95,4 (2025)",
+      "İnternet kullanımı": "%64,4 (2017)",
+      "CO₂ / kişi": "0,0 t (2024)"
+    },
+    "overrides": {
+      "population": 103792,
+      "population_year": "2025"
+    }
+  },
+  "VGB": {
+    "society": {
+      "Yaşam beklentisi": "77,4 yıl (2024)",
+      "Kentleşme": "%57,4 (2025)",
+      "İnternet kullanımı": "%77,7 (2017)",
+      "CO₂ / kişi": "2,3 t (2024)"
+    },
+    "overrides": {
+      "population": 39732,
+      "population_year": "2025"
+    }
+  },
+  "GIB": {
+    "society": {
+      "Yaşam beklentisi": "83,6 yıl (2024)",
+      "Kentleşme": "%100,0 (2025)",
+      "İnternet kullanımı": "%94,4 (2016)",
+      "CO₂ / kişi": "16,1 t (2024)"
+    },
+    "overrides": {
+      "population": 40126,
+      "population_year": "2025"
+    }
+  }
+}

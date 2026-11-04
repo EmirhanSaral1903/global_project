@@ -1,0 +1,2627 @@
+const API_BASE = "/api";
+const EARTH_RADIUS_KM = 6371;
+const SAT_UPDATE_MS = 250;
+const TRACK_MINUTES = 45;
+const FOOTPRINT_POINTS = 72;
+const EXCLUDED_SATS = new Set(["TURKSAT 1B", "TURKSAT 1C", "TURKSAT 2A"]);
+const DEG = Math.PI / 180;
+
+const statusEl = document.getElementById("status");
+const panel = document.getElementById("panel");
+const panelBody = document.getElementById("panel-body");
+const panelError = document.getElementById("panel-error");
+
+const MU_KM3_S2 = 398600.4418;
+
+const TR_NAMES = {
+  AFG: "Afganistan", ALB: "Arnavutluk", DZA: "Cezayir", AGO: "Angola",
+  ARG: "Arjantin", ARM: "Ermenistan", AUS: "Avustralya", AUT: "Avusturya",
+  AZE: "Azerbaycan", BHS: "Bahamalar", BHR: "Bahreyn", BGD: "Bangladeş",
+  BRB: "Barbados", BLR: "Belarus", BEL: "Belçika", BLZ: "Belize",
+  BEN: "Benin", BTN: "Butan", BOL: "Bolivya", BIH: "Bosna-Hersek",
+  BWA: "Botsvana", BRA: "Brezilya", BRN: "Brunei", BGR: "Bulgaristan",
+  BFA: "Burkina Faso", BDI: "Burundi", KHM: "Kamboçya", CMR: "Kamerun",
+  CAN: "Kanada", CPV: "Yeşil Burun Adaları", CAF: "Orta Afrika Cumhuriyeti",
+  TCD: "Çad", CHL: "Şili", CHN: "Çin", COL: "Kolombiya", COM: "Komorlar",
+  COG: "Kongo Cumhuriyeti", COD: "Demokratik Kongo Cumhuriyeti",
+  CRI: "Kosta Rika", CIV: "Fildişi Sahili", HRV: "Hırvatistan", CUB: "Küba",
+  CYP: "Kıbrıs Cumhuriyeti", CZE: "Çekya", DNK: "Danimarka", DJI: "Cibuti",
+  DOM: "Dominik Cumhuriyeti", ECU: "Ekvador", EGY: "Mısır",
+  SLV: "El Salvador", GNQ: "Ekvator Ginesi", ERI: "Eritre", EST: "Estonya",
+  SWZ: "Esvatini", ETH: "Etiyopya", FJI: "Fiji", FIN: "Finlandiya",
+  FRA: "Fransa", GAB: "Gabon", GMB: "Gambiya", GEO: "Gürcistan",
+  DEU: "Almanya", GHA: "Gana", GRC: "Yunanistan", GRL: "Grönland",
+  GTM: "Guatemala", GIN: "Gine", GNB: "Gine-Bissau", GUY: "Guyana",
+  HTI: "Haiti", HND: "Honduras", HUN: "Macaristan", ISL: "İzlanda",
+  IND: "Hindistan", IDN: "Endonezya", IRN: "İran", IRQ: "Irak",
+  IRL: "İrlanda", ISR: "İsrail", ITA: "İtalya", JAM: "Jamaika",
+  JPN: "Japonya", JOR: "Ürdün", KAZ: "Kazakistan", KEN: "Kenya",
+  PRK: "Kuzey Kore", KOR: "Güney Kore", KWT: "Kuveyt", KGZ: "Kırgızistan",
+  LAO: "Laos", LVA: "Letonya", LBN: "Lübnan", LSO: "Lesotho",
+  LBR: "Liberya", LBY: "Libya", LTU: "Litvanya", LUX: "Lüksemburg",
+  MKD: "Kuzey Makedonya", MDG: "Madagaskar", MWI: "Malavi",
+  MYS: "Malezya", MDV: "Maldivler", MLI: "Mali", MLT: "Malta",
+  MRT: "Moritanya", MUS: "Mauritius", MEX: "Meksika", MDA: "Moldova",
+  MNG: "Moğolistan", MNE: "Karadağ", MAR: "Fas", MOZ: "Mozambik",
+  MMR: "Myanmar", NAM: "Namibya", NPL: "Nepal", NLD: "Hollanda",
+  NZL: "Yeni Zelanda", NIC: "Nikaragua", NER: "Nijer", NGA: "Nijerya",
+  NOR: "Norveç", OMN: "Umman", PAK: "Pakistan", PAN: "Panama",
+  PNG: "Papua Yeni Gine", PRY: "Paraguay", PER: "Peru", PHL: "Filipinler",
+  POL: "Polonya", PRT: "Portekiz", QAT: "Katar", ROU: "Romanya",
+  RUS: "Rusya", RWA: "Ruanda", WSM: "Samoa", STP: "São Tomé ve Príncipe",
+  SAU: "Suudi Arabistan", SEN: "Senegal", SRB: "Sırbistan",
+  SYC: "Seyşeller", SLE: "Sierra Leone", SGP: "Singapur",
+  SVK: "Slovakya", SVN: "Slovenya", SLB: "Solomon Adaları",
+  SOM: "Somali", ZAF: "Güney Afrika Cumhuriyeti", SSD: "Güney Sudan",
+  ESP: "İspanya", LKA: "Sri Lanka", SDN: "Sudan", SUR: "Surinam",
+  SWE: "İsveç", CHE: "İsviçre", SYR: "Suriye", TWN: "Tayvan",
+  TJK: "Tacikistan", TZA: "Tanzanya", THA: "Tayland", TLS: "Doğu Timor",
+  TGO: "Togo", TON: "Tonga", TTO: "Trinidad ve Tobago", TUN: "Tunus",
+  TUR: "Türkiye", TKM: "Türkmenistan", UGA: "Uganda", UKR: "Ukrayna",
+  ARE: "Birleşik Arap Emirlikleri", GBR: "Birleşik Krallık",
+  USA: "Amerika Birleşik Devletleri", URY: "Uruguay", UZB: "Özbekistan",
+  VUT: "Vanuatu", VEN: "Venezuela", VNM: "Vietnam", YEM: "Yemen",
+  ZMB: "Zambiya", ZWE: "Zimbabve", PSE: "Filistin", ESH: "Batı Sahra",
+  UNK: "Kosova", ATA: "Antarktika",
+};
+
+const ISO_ALIASES_F = { KOS: "UNK", SDS: "SSD", SAH: "ESH", PSX: "PSE" };
+
+// Sensor swath widths (km) and colors for Earth-observation satellites.
+// Sources: ESA Sentinel Online, USGS Landsat missions, Airbus SPOT, NASA MODIS.
+const EO_SENSORS = [
+  { match: /SENTINEL-1/, mission: "Sentinel-1", swathKm: 250, sensor: "SAR (IW)", color: "#f72585" },
+  { match: /SENTINEL-2/, mission: "Sentinel-2", swathKm: 290, sensor: "MSI", color: "#06d6a0" },
+  { match: /SENTINEL-3/, mission: "Sentinel-3", swathKm: 1270, sensor: "OLCI", color: "#4cc9f0" },
+  { match: /SENTINEL-5|SENTINEL-6/, mission: "Sentinel-5P/6", swathKm: 2600, sensor: "TROPOMI", color: "#b5179e" },
+  { match: /LANDSAT/, mission: "Landsat", swathKm: 185, sensor: "OLI/TIRS", color: "#ffb703" },
+  { match: /SPOT/, mission: "SPOT", swathKm: 60, sensor: "NAOMI", color: "#ff8fab" },
+  { match: /TERRA|AQUA/, mission: "Terra/Aqua", swathKm: 2330, sensor: "MODIS", color: "#8ecae6" },
+];
+
+const EO_DEFAULT = { mission: "Diğer EO", swathKm: 120, sensor: "—", color: "#adb5bd" };
+
+let showSwaths = true;
+const hiddenMissions = new Set();
+let eoDefaultsApplied = false;
+const EO_DEFAULT_ON = "Sentinel-2";
+
+// ---------- Jeodezi ----------
+// WGS84 geodesy helpers: UTM, MGRS, Vincenty, polygon area
+const WGS84 = { a: 6378137.0, f: 1 / 298.257223563 };
+
+function toUtm(lat, lng) {
+  const { a, f } = WGS84;
+  const e2 = f * (2 - f);
+  const ep2 = e2 / (1 - e2);
+  const k0 = 0.9996;
+  let zone = Math.floor((lng + 180) / 6) + 1;
+  // Norveç ve Svalbard istisnalari
+  if (lat >= 56 && lat < 64 && lng >= 3 && lng < 12) zone = 32;
+  if (lat >= 72 && lat < 84) {
+    if (lng >= 0 && lng < 9) zone = 31;
+    else if (lng >= 9 && lng < 21) zone = 33;
+    else if (lng >= 21 && lng < 33) zone = 35;
+    else if (lng >= 33 && lng < 42) zone = 37;
+  }
+  const lon0 = ((zone - 1) * 6 - 180 + 3) * DEG;
+  const phi = lat * DEG;
+  const lam = lng * DEG;
+  const N = a / Math.sqrt(1 - e2 * Math.sin(phi) ** 2);
+  const T = Math.tan(phi) ** 2;
+  const C = ep2 * Math.cos(phi) ** 2;
+  const A = Math.cos(phi) * (lam - lon0);
+  const M =
+    a *
+    ((1 - e2 / 4 - (3 * e2 ** 2) / 64 - (5 * e2 ** 3) / 256) * phi -
+      ((3 * e2) / 8 + (3 * e2 ** 2) / 32 + (45 * e2 ** 3) / 1024) *
+        Math.sin(2 * phi) +
+      ((15 * e2 ** 2) / 256 + (45 * e2 ** 3) / 1024) * Math.sin(4 * phi) -
+      ((35 * e2 ** 3) / 3072) * Math.sin(6 * phi));
+  const easting =
+    k0 *
+      N *
+      (A +
+        ((1 - T + C) * A ** 3) / 6 +
+        ((5 - 18 * T + T ** 2 + 72 * C - 58 * ep2) * A ** 5) / 120) +
+    500000;
+  let northing =
+    k0 *
+    (M +
+      N *
+        Math.tan(phi) *
+        (A ** 2 / 2 +
+          ((5 - T + 9 * C + 4 * C ** 2) * A ** 4) / 24 +
+          ((61 - 58 * T + T ** 2 + 600 * C - 330 * ep2) * A ** 6) / 720));
+  if (lat < 0) northing += 10000000;
+  const bands = "CDEFGHJKLMNPQRSTUVWX";
+  const band =
+    lat >= -80 && lat <= 84 ? bands[Math.floor((lat + 80) / 8)] : "";
+  return { zone, band, easting, northing, hemisphere: lat >= 0 ? "N" : "S" };
+}
+
+function toMgrs(lat, lng, precision = 5) {
+  const u = toUtm(lat, lng);
+  const set = ((u.zone - 1) % 6) + 1;
+  const colLetters = ["ABCDEFGH", "JKLMNPQR", "STUVWXYZ"][(set - 1) % 3];
+  const col = Math.floor(u.easting / 100000);
+  const colLetter = colLetters[col - 1];
+  const rowLetters = set % 2 === 1 ? "ABCDEFGHJKLMNPQRSTUV" : "FGHJKLMNPQRSTUVABCDE";
+  const row = Math.floor(u.northing / 100000) % 20;
+  const rowLetter = rowLetters[row];
+  const div = 10 ** (5 - precision);
+  const e = String(Math.floor((u.easting % 100000) / div)).padStart(precision, "0");
+  const n = String(Math.floor((u.northing % 100000) / div)).padStart(precision, "0");
+  return `${u.zone}${u.band} ${colLetter}${rowLetter} ${e} ${n}`;
+}
+
+function vincenty(lat1, lon1, lat2, lon2) {
+  const { a, f } = WGS84;
+  const b = a * (1 - f);
+  const L = (lon2 - lon1) * DEG;
+  const U1 = Math.atan((1 - f) * Math.tan(lat1 * DEG));
+  const U2 = Math.atan((1 - f) * Math.tan(lat2 * DEG));
+  const sinU1 = Math.sin(U1), cosU1 = Math.cos(U1);
+  const sinU2 = Math.sin(U2), cosU2 = Math.cos(U2);
+  let lambda = L, lambdaP, iter = 0;
+  let sinLambda, cosLambda, sinSigma, cosSigma, sigma, sinAlpha, cos2Alpha, cos2SigmaM, C;
+  do {
+    sinLambda = Math.sin(lambda);
+    cosLambda = Math.cos(lambda);
+    sinSigma = Math.sqrt(
+      (cosU2 * sinLambda) ** 2 + (cosU1 * sinU2 - sinU1 * cosU2 * cosLambda) ** 2
+    );
+    if (sinSigma === 0) return { distance: 0, azimuth: 0, backAzimuth: 0 };
+    cosSigma = sinU1 * sinU2 + cosU1 * cosU2 * cosLambda;
+    sigma = Math.atan2(sinSigma, cosSigma);
+    sinAlpha = (cosU1 * cosU2 * sinLambda) / sinSigma;
+    cos2Alpha = 1 - sinAlpha ** 2;
+    cos2SigmaM = cos2Alpha !== 0 ? cosSigma - (2 * sinU1 * sinU2) / cos2Alpha : 0;
+    C = (f / 16) * cos2Alpha * (4 + f * (4 - 3 * cos2Alpha));
+    lambdaP = lambda;
+    lambda =
+      L +
+      (1 - C) *
+        f *
+        sinAlpha *
+        (sigma +
+          C * sinSigma * (cos2SigmaM + C * cosSigma * (-1 + 2 * cos2SigmaM ** 2)));
+  } while (Math.abs(lambda - lambdaP) > 1e-12 && ++iter < 200);
+  const u2 = (cos2Alpha * (a * a - b * b)) / (b * b);
+  const A = 1 + (u2 / 16384) * (4096 + u2 * (-768 + u2 * (320 - 175 * u2)));
+  const B = (u2 / 1024) * (256 + u2 * (-128 + u2 * (74 - 47 * u2)));
+  const deltaSigma =
+    B *
+    sinSigma *
+    (cos2SigmaM +
+      (B / 4) *
+        (cosSigma * (-1 + 2 * cos2SigmaM ** 2) -
+          (B / 6) * cos2SigmaM * (-3 + 4 * sinSigma ** 2) * (-3 + 4 * cos2SigmaM ** 2)));
+  const distance = b * A * (sigma - deltaSigma);
+  const az = Math.atan2(cosU2 * sinLambda, cosU1 * sinU2 - sinU1 * cosU2 * cosLambda);
+  const backAz = Math.atan2(cosU1 * sinLambda, -sinU1 * cosU2 + cosU1 * sinU2 * cosLambda);
+  return {
+    distance,
+    azimuth: ((az / DEG) + 360) % 360,
+    backAzimuth: ((backAz / DEG) + 180 + 360) % 360,
+  };
+}
+
+function haversine(lat1, lon1, lat2, lon2) {
+  const R = 6371008.8;
+  const dLat = (lat2 - lat1) * DEG;
+  const dLon = (lon2 - lon1) * DEG;
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1 * DEG) * Math.cos(lat2 * DEG) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+function geodesicArea(points) {
+  // Karney/Chamberlain-Duquette yaklasimi: kuresel fazla ile alan (m^2)
+  if (points.length < 3) return 0;
+  const R = 6371008.8;
+  let total = 0;
+  for (let i = 0; i < points.length; i++) {
+    const [lat1, lon1] = points[i];
+    const [lat2, lon2] = points[(i + 1) % points.length];
+    total +=
+      (lon2 - lon1) * DEG * (2 + Math.sin(lat1 * DEG) + Math.sin(lat2 * DEG));
+  }
+  return Math.abs((total * R * R) / 2);
+}
+
+const hiddenFeatured = new Set();
+let measureMode = false;
+let measurePoints = [];
+let showPlates = false;
+let showSites = false;
+let platePaths = [];
+let launchSites = [];
+let plateInfo = null;
+let plateFrame = "NNR";
+let platePoles = {};
+
+function eulerVelocity(pole, lat, lng) {
+  // pole: [plat, plon, omega deg/Myr]; donus: {speed mm/yr, azimuth deg}
+  const [plat, plon, omega] = pole;
+  const w = (omega * DEG) / 1e6; // rad/yil
+  const pl = plat * DEG;
+  const pn = plon * DEG;
+  const wv = [
+    w * Math.cos(pl) * Math.cos(pn),
+    w * Math.cos(pl) * Math.sin(pn),
+    w * Math.sin(pl),
+  ];
+  const la = lat * DEG;
+  const lo = lng * DEG;
+  const r = [
+    EARTH_RADIUS_KM * Math.cos(la) * Math.cos(lo),
+    EARTH_RADIUS_KM * Math.cos(la) * Math.sin(lo),
+    EARTH_RADIUS_KM * Math.sin(la),
+  ];
+  const v = [
+    wv[1] * r[2] - wv[2] * r[1],
+    wv[2] * r[0] - wv[0] * r[2],
+    wv[0] * r[1] - wv[1] * r[0],
+  ];
+  const e = [-Math.sin(lo), Math.cos(lo), 0];
+  const n = [
+    -Math.sin(la) * Math.cos(lo),
+    -Math.sin(la) * Math.sin(lo),
+    Math.cos(la),
+  ];
+  const ve = (v[0] * e[0] + v[1] * e[1] + v[2] * e[2]) * 1e6; // mm/yil
+  const vn = (v[0] * n[0] + v[1] * n[1] + v[2] * n[2]) * 1e6;
+  return {
+    speed: Math.hypot(ve, vn),
+    azimuth: (Math.atan2(ve, vn) / DEG + 360) % 360,
+  };
+}
+
+function poleToVector(pole) {
+  const [plat, plon, omega] = pole;
+  const pl = plat * DEG;
+  const pn = plon * DEG;
+  return [
+    omega * Math.cos(pl) * Math.cos(pn),
+    omega * Math.cos(pl) * Math.sin(pn),
+    omega * Math.sin(pl),
+  ];
+}
+
+function vectorToPole(v) {
+  const omega = Math.hypot(v[0], v[1], v[2]);
+  if (omega === 0) return [0, 0, 0];
+  return [
+    Math.asin(v[2] / omega) / DEG,
+    Math.atan2(v[1], v[0]) / DEG,
+    omega,
+  ];
+}
+
+function relativePole(codeA, codeB) {
+  const a = platePoles[codeA];
+  const b = platePoles[codeB];
+  if (!a || !b) return null;
+  const va = poleToVector(a);
+  const vb = poleToVector(b);
+  return vectorToPole([va[0] - vb[0], va[1] - vb[1], va[2] - vb[2]]);
+}
+
+async function loadPlateBoundaries() {
+  if (platePaths.length) return;
+  try {
+    const res = await fetch(`${API_BASE}/plate-boundaries`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const gj = await res.json();
+    layerStatus(`${gj.features.length} levha sınırı çizgisi yüklendi`);
+    for (const f of gj.features) {
+      const coords = f.geometry.coordinates.map((c) => [c[1], c[0], 0.004]);
+      for (const seg of splitAtAntimeridian(coords)) {
+        platePaths.push({ coords: seg, color: "#e0aaff99" });
+      }
+    }
+  } catch (err) {
+    layerStatus(`Levha sınırları alınamadı: ${err.message}`);
+    const cb = document.getElementById("plates-toggle");
+    if (cb) cb.checked = false;
+    showPlates = false;
+  }
+}
+
+function layerStatus(msg) {
+  const el = document.getElementById("layer-status");
+  if (el) el.textContent = msg;
+}
+
+async function loadLaunchSites() {
+  if (launchSites.length) return;
+  try {
+    const res = await fetch(`${API_BASE}/space-stats`);
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new Error(body.detail || `HTTP ${res.status}`);
+    }
+    const stats = await res.json();
+    spaceStats = stats;
+    launchSites = (stats.sites || []).map((s) => ({
+      ...s,
+      isSite: true,
+      alt: 0.01,
+    }));
+    if (launchSites.length === 0) {
+      layerStatus("Fırlatma sahası verisi boş — `py seed_extra.py` çalıştır.");
+    } else {
+      layerStatus(`${launchSites.length} fırlatma sahası yüklendi`);
+    }
+  } catch (err) {
+    layerStatus(`Fırlatma sahaları alınamadı: ${err.message}`);
+    const cb = document.getElementById("sites-toggle");
+    if (cb) cb.checked = false;
+    showSites = false;
+  }
+}
+
+async function fetchPlateAt(lat, lng) {
+  try {
+    const res = await fetch(`${API_BASE}/plate?lat=${lat}&lng=${lng}`);
+    plateInfo = res.ok ? await res.json() : null;
+    if (plateInfo && plateInfo.poles) platePoles = plateInfo.poles;
+  } catch {
+    plateInfo = null;
+  }
+  renderStationBox();
+}
+
+let showTracks = true;
+let showFootprints = true;
+let showTerminator = true;
+
+let coverageOn = false;
+let coverageCells = new Map(); // key -> {lat, lng, color, t}
+let coverageLastSim = 0;
+const COVERAGE_GRID_DEG = 2;
+const COVERAGE_MAX_CELLS = 22000;
+let coverageDirty = false;
+let coverageLastPush = 0;
+
+function eoInfo(name) {
+  const n = name.toUpperCase();
+  for (const s of EO_SENSORS) if (s.match.test(n)) return s;
+  return EO_DEFAULT;
+}
+
+let choroplethMode = "none";
+let choroColors = null;
+let metricsData = null;
+
+function polyIso(feature) {
+  const iso = isoOf(feature);
+  return ISO_ALIASES_F[iso] || iso;
+}
+
+function fmtCompactMoney(v) {
+  if (v >= 1e12) return (v / 1e12).toFixed(1).replace(".", ",") + " tn $";
+  if (v >= 1e9) return (v / 1e9).toFixed(0) + " mr $";
+  if (v >= 1e6) return (v / 1e6).toFixed(0) + " mn $";
+  return Math.round(v).toLocaleString("tr-TR") + " $";
+}
+
+function fmtCompactCount(v) {
+  if (v >= 1e9) return (v / 1e9).toFixed(2).replace(".", ",") + " mr";
+  if (v >= 1e6) return (v / 1e6).toFixed(1).replace(".", ",") + " mn";
+  if (v >= 1e3) return (v / 1e3).toFixed(0) + " b";
+  return Math.round(v).toString();
+}
+
+function fmtMetricVal(unit, v) {
+  if (unit === "money") return fmtCompactMoney(v);
+  if (unit === "percent") return "%" + v.toFixed(1).replace(".", ",");
+  if (unit === "density") return fmtNum(v, 0) + " kişi/km²";
+  return fmtCompactCount(v);
+}
+
+function metricValue(m, mode) {
+  if (!m) return null;
+  if (mode === "density")
+    return m.area_km2 > 0 && m.population > 0 ? m.population / m.area_km2 : null;
+  if (mode === "gdp") return m.gdp > 0 ? m.gdp : null;
+  if (mode === "military") return m.military > 0 ? m.military : null;
+  return null;
+}
+
+function rampColor(t) {
+  const a = [18, 49, 79];
+  const b = [255, 176, 32];
+  const c = a.map((av, i) => Math.round(av + (b[i] - av) * t));
+  return `rgba(${c[0]}, ${c[1]}, ${c[2]}, 0.85)`;
+}
+
+async function applyChoropleth(mode) {
+  choroplethMode = mode;
+  const legend = document.getElementById("choropleth-legend");
+  if (mode === "none") {
+    choroColors = null;
+    legend.classList.add("hidden");
+    document.getElementById("layer-status").textContent = "";
+    globe.polygonCapColor(globe.polygonCapColor());
+    return;
+  }
+  const status = document.getElementById("layer-status");
+  if (!metricsData) {
+    try {
+      const res = await fetch(`${API_BASE}/metrics`);
+      metricsData = res.ok ? await res.json() : null;
+    } catch {
+      metricsData = null;
+    }
+  }
+  if (!metricsData) {
+    status.textContent = "Metrik verisi alınamadı (backend çalışıyor mu?)";
+    return;
+  }
+  const values = [];
+  for (const m of Object.values(metricsData)) {
+    const v = metricValue(m, mode);
+    if (v != null) values.push(v);
+  }
+  if (values.length === 0) {
+    choroColors = null;
+    legend.classList.add("hidden");
+    status.textContent =
+      "Bu katman için veri yok — `py seed_extra.py` çalıştırıldı mı?";
+    globe.polygonCapColor(globe.polygonCapColor());
+    return;
+  }
+  values.sort((a, b) => a - b);
+  const lo = values[Math.floor(0.02 * (values.length - 1))];
+  const hi = values[Math.ceil(0.98 * (values.length - 1))];
+  const logLo = Math.log(lo);
+  const logHi = Math.log(hi);
+  choroColors = {};
+  for (const [code, m] of Object.entries(metricsData)) {
+    const v = metricValue(m, mode);
+    if (v == null) continue;
+    let t = logHi > logLo ? (Math.log(v) - logLo) / (logHi - logLo) : 0.5;
+    t = Math.min(1, Math.max(0, t));
+    choroColors[code] = rampColor(t);
+  }
+  const unit = mode === "density" ? "density" : "money";
+  document.getElementById("legend-min").textContent =
+    "≤ " + fmtMetricVal(unit, lo);
+  document.getElementById("legend-max").textContent =
+    "≥ " + fmtMetricVal(unit, hi);
+  legend.classList.remove("hidden");
+  status.textContent = `${Object.keys(choroColors).length} ülke boyandı`;
+  globe.polygonCapColor(globe.polygonCapColor());
+}
+
+const REGION_TR = {
+  Africa: "Afrika",
+  Americas: "Amerikalar",
+  Asia: "Asya",
+  Europe: "Avrupa",
+  Oceania: "Okyanusya",
+  Antarctic: "Antarktika",
+  "Polar": "Kutup",
+};
+
+const SUBREGION_TR = {
+  "Northern Africa": "Kuzey Afrika",
+  "Western Africa": "Batı Afrika",
+  "Eastern Africa": "Doğu Afrika",
+  "Middle Africa": "Orta Afrika",
+  "Southern Africa": "Güney Afrika",
+  "Northern America": "Kuzey Amerika",
+  "Central America": "Orta Amerika",
+  "South America": "Güney Amerika",
+  Caribbean: "Karayipler",
+  "Central Asia": "Orta Asya",
+  "Eastern Asia": "Doğu Asya",
+  "South-Eastern Asia": "Güneydoğu Asya",
+  "Southern Asia": "Güney Asya",
+  "Western Asia": "Batı Asya",
+  "Northern Europe": "Kuzey Avrupa",
+  "Western Europe": "Batı Avrupa",
+  "Eastern Europe": "Doğu Avrupa",
+  "Southern Europe": "Güney Avrupa",
+  "Central Europe": "Orta Avrupa",
+  "Australia and New Zealand": "Avustralya ve Yeni Zelanda",
+  Melanesia: "Melanezya",
+  Micronesia: "Mikronezya",
+  Polynesia: "Polinezya",
+};
+
+const CONSTELLATION_COLORS = {
+  GPS: "#c77dff",
+  GLONASS: "#ff5d5d",
+  GALILEO: "#00bbf9",
+  BEIDOU: "#fee440",
+  QZSS: "#f15bb5",
+  NavIC: "#ff9e00",
+  GNSS: "#8d99ae",
+};
+
+let hoverD = null;
+let satData = [];
+let trackPaths = [];
+let elevationMask = 10;
+const hiddenConstellations = new Set();
+let timeScale = 1;
+let simTime = Date.now();
+let lastTick = Date.now();
+let lastTrackSim = 0;
+let selectedSat = null;
+let station = null;
+let trackSat = false;
+let passCache = null;
+let sunNow = null;
+const sunMarker = { isSun: true, lat: 0, lng: 0, alt: 0.06 };
+
+function isoOf(feature) {
+  const p = feature.properties;
+  return p.ISO_A3 !== "-99" ? p.ISO_A3 : p.ADM0_A3;
+}
+
+const globe = Globe()(document.getElementById("globe"))
+  .globeImageUrl("vendor/img/earth-blue-marble.jpg")
+  .bumpImageUrl("vendor/img/earth-topology.png")
+  .backgroundImageUrl("vendor/img/night-sky.png")
+  .polygonAltitude((d) => (d === hoverD ? 0.04 : 0.008))
+  .polygonCapColor((d) => {
+    if (d === hoverD) return "rgba(255, 176, 32, 0.55)";
+    const c = choroColors && choroColors[polyIso(d)];
+    return c || "rgba(120, 170, 255, 0.12)";
+  })
+  .polygonSideColor(() => "rgba(120, 170, 255, 0.08)")
+  .polygonStrokeColor(() => "rgba(180, 210, 255, 0.6)")
+  .polygonsTransitionDuration(200)
+  .polygonLabel((d) => `<span class="globe-tooltip">${d.properties.NAME}</span>`)
+  .onPolygonHover((d) => {
+    hoverD = d;
+    document.body.style.cursor = d ? "pointer" : "default";
+    globe
+      .polygonAltitude(globe.polygonAltitude())
+      .polygonCapColor(globe.polygonCapColor());
+  })
+  .onPolygonClick((d, ev, { lat, lng }) => {
+    if (measureMode) return addMeasurePoint(lat, lng);
+    showCountry(isoOf(d));
+  })
+  .onGlobeClick(({ lat, lng }) => {
+    if (measureMode) addMeasurePoint(lat, lng);
+  })
+  .htmlLat("lat")
+  .htmlLng("lng")
+  .htmlAltitude("alt")
+  .htmlElement((d) => {
+    const el = document.createElement("div");
+    if (d.isStation) {
+      el.className = "station-marker";
+      el.textContent = "▲";
+      return el;
+    }
+    if (d.isSite) {
+      el.className = "site-marker";
+      el.textContent = "▮";
+      el.title = `${d.name} — ${d.count} fırlatma (${d.first}–${d.last})`;
+      el.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        setStation(d.lat, d.lng);
+      });
+      return el;
+    }
+    if (d.isSun) {
+      el.className = "sun-marker";
+      el.textContent = "☀";
+      el.title = "Güneş alt-noktası";
+      return el;
+    }
+    const compact = d.group === "gnss" || (d.group === "eo" && d !== selectedSat);
+    el.className = compact ? "sat-marker sat-marker-gnss" : "sat-marker";
+    el.innerHTML =
+      compact
+        ? `<span class="sat-marker-dot" style="background:${d.color}"></span>`
+        : `<span class="sat-marker-dot" style="background:${d.color}"></span>` +
+          `<span class="sat-marker-label" style="color:${d.color}">${d.name}</span>`;
+    if (d.group === "eo") el.title = `${d.name} — ${d.eo.mission}, ${d.eo.swathKm} km`;
+    if (d.group !== "gnss") {
+      el.classList.add("sat-marker-clickable");
+      el.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        showSatellite(d);
+      });
+    }
+    return el;
+  })
+  .onGlobeRightClick(({ lat, lng }) => setStation(lat, lng))
+  .onPolygonRightClick((d, ev, { lat, lng }) => setStation(lat, lng))
+  .pathPointLat((p) => p[0])
+  .pathPointLng((p) => p[1])
+  .pathPointAlt((p) => p[2])
+  .pathColor((d) => d.color)
+  .pathStroke(1.2)
+  .hexBinPointLat("lat")
+  .hexBinPointLng("lng")
+  .hexBinPointWeight("hits")
+  .hexBinResolution(2)
+  .hexMargin(0.05)
+  .hexAltitude(0.002)
+  .hexTopColor((d) => d.points[0].color + "aa")
+  .hexSideColor((d) => d.points[0].color + "55")
+  .hexBinMerge(false)
+  .hexTransitionDuration(0)
+  .pathDashLength((d) => (d.dash ? 0.012 : 1))
+  .pathDashGap((d) => (d.dash ? 0.008 : 0))
+  .pathTransitionDuration(0);
+
+globe.controls().autoRotate = true;
+globe.controls().autoRotateSpeed = 0.35;
+globe.controls().minDistance = 140;
+globe.controls().maxDistance = 1600;
+
+function resize() {
+  globe.width(window.innerWidth).height(window.innerHeight);
+}
+window.addEventListener("resize", resize);
+resize();
+
+function localTimeFromTz(tzText) {
+  if (!tzText) return null;
+  const m = tzText.match(/UTC([+-])(\d{2}):(\d{2})/);
+  if (!m) return tzText.startsWith("UTC") ? null : null;
+  const sign = m[1] === "-" ? -1 : 1;
+  const offsetMin = sign * (Number(m[2]) * 60 + Number(m[3]));
+  const local = new Date(simTime + offsetMin * 60000);
+  const hh = String(local.getUTCHours()).padStart(2, "0");
+  const mm = String(local.getUTCMinutes()).padStart(2, "0");
+  const multi = tzText.includes(",") ? ", ilk dilim" : "";
+  return `${hh}:${mm} (UTC${m[1]}${m[2]}:${m[3]}${multi})`;
+}
+
+let countryList = [];
+
+async function loadCountryList() {
+  try {
+    const res = await fetch(`${API_BASE}/countries`);
+    countryList = res.ok ? await res.json() : [];
+  } catch {
+    countryList = [];
+  }
+}
+
+function setupSearch() {
+  const input = document.getElementById("country-search");
+  const results = document.getElementById("search-results");
+  if (!input || !results) return;
+
+  const hide = () => results.classList.add("hidden");
+
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLocaleLowerCase("tr");
+    if (q.length < 2) {
+      hide();
+      return;
+    }
+    const matches = countryList
+      .filter(
+        (c) =>
+          c.name.toLocaleLowerCase("tr").includes(q) ||
+          (c.name_en || "").toLowerCase().includes(q)
+      )
+      .slice(0, 8);
+    results.innerHTML = "";
+    if (matches.length === 0) {
+      hide();
+      return;
+    }
+    for (const c of matches) {
+      const item = document.createElement("button");
+      item.className = "search-item";
+      item.textContent = c.name;
+      item.addEventListener("mousedown", (ev) => {
+        ev.preventDefault();
+        input.value = "";
+        hide();
+        showCountry(c.code);
+      });
+      results.appendChild(item);
+    }
+    results.classList.remove("hidden");
+  });
+
+  input.addEventListener("blur", () => setTimeout(hide, 150));
+  input.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") {
+      input.value = "";
+      hide();
+      input.blur();
+    }
+    if (ev.key === "Enter") {
+      const first = results.querySelector(".search-item");
+      if (first) first.dispatchEvent(new MouseEvent("mousedown"));
+    }
+  });
+}
+
+async function loadBoundaries() {
+  try {
+    const res = await fetch(`${API_BASE}/boundaries`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const geojson = await res.json();
+    globe.polygonsData(geojson.features);
+    statusEl.textContent = `${geojson.features.length} countries`;
+  } catch (err) {
+    statusEl.textContent = `boundary load failed: ${err.message}`;
+  }
+}
+
+function gnssConstellation(name) {
+  const n = name.toUpperCase();
+  if (n.includes("NAVSTAR") || n.startsWith("GPS")) return "GPS";
+  if (n.includes("GLONASS") || n.includes("COSMOS")) return "GLONASS";
+  if (n.includes("GALILEO") || n.includes("GSAT")) return "GALILEO";
+  if (n.includes("BEIDOU")) return "BEIDOU";
+  if (n.includes("QZS")) return "QZSS";
+  if (n.includes("IRNSS") || n.includes("NVS")) return "NavIC";
+  return "GNSS";
+}
+
+function satColor(name, group) {
+  if (group === "eo") return eoInfo(name).color;
+  if (group === "gnss") return CONSTELLATION_COLORS[gnssConstellation(name)];
+  const n = name.toUpperCase();
+  if (n.includes("ISS")) return "#ffd166";
+  if (n.includes("TURKSAT")) return "#4cc9f0";
+  if (n.includes("GOKTURK")) return "#80ed99";
+  if (n.includes("IMECE")) return "#f4845f";
+  return "#e0e0e0";
+}
+
+function satPosition(rec, date) {
+  const pv = satellite.propagate(rec, date);
+  if (!pv.position) return null;
+  const gmst = satellite.gstime(date);
+  const geo = satellite.eciToGeodetic(pv.position, gmst);
+  const v = pv.velocity;
+  return {
+    lat: satellite.degreesLat(geo.latitude),
+    lng: satellite.degreesLong(geo.longitude),
+    alt: geo.height / EARTH_RADIUS_KM,
+    altKm: geo.height,
+    speedKmS: v ? Math.hypot(v.x, v.y, v.z) : null,
+    positionEci: pv.position,
+    gmst,
+  };
+}
+
+function orbitalParams(rec) {
+  const nRadS = rec.no / 60;
+  const a = Math.cbrt(MU_KM3_S2 / (nRadS * nRadS));
+  const e = rec.ecco;
+  return {
+    inclinationDeg: rec.inclo / DEG,
+    periodMin: (2 * Math.PI) / rec.no,
+    eccentricity: e,
+    apogeeKm: a * (1 + e) - EARTH_RADIUS_KM,
+    perigeeKm: a * (1 - e) - EARTH_RADIUS_KM,
+    noradId: rec.satnum,
+  };
+}
+
+function sunState(date) {
+  const jd = date.getTime() / 86400000 + 2440587.5;
+  const n = jd - 2451545.0;
+  const L = (280.46 + 0.9856474 * n) % 360;
+  const g = ((357.528 + 0.9856003 * n) % 360) * DEG;
+  const lambda = (L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * DEG;
+  const eps = (23.439 - 0.0000004 * n) * DEG;
+  const alpha = Math.atan2(Math.cos(eps) * Math.sin(lambda), Math.cos(lambda));
+  const delta = Math.asin(Math.sin(eps) * Math.sin(lambda));
+  const gmst = satellite.gstime(date);
+  let lng = (alpha - gmst) / DEG;
+  lng = ((lng + 540) % 360) - 180;
+  return {
+    lat: delta / DEG,
+    lng,
+    unit: {
+      x: Math.cos(delta) * Math.cos(alpha),
+      y: Math.cos(delta) * Math.sin(alpha),
+      z: Math.sin(delta),
+    },
+    gmst,
+  };
+}
+
+function satEclipsed(positionEci, sun) {
+  const r = positionEci;
+  const s = r.x * sun.unit.x + r.y * sun.unit.y + r.z * sun.unit.z;
+  if (s > 0) return false;
+  const dx = r.x - s * sun.unit.x;
+  const dy = r.y - s * sun.unit.y;
+  const dz = r.z - s * sun.unit.z;
+  return Math.hypot(dx, dy, dz) < EARTH_RADIUS_KM;
+}
+
+function sunElevationAt(observerGd, sun) {
+  const AU = 1.496e8;
+  const eci = {
+    x: sun.unit.x * AU,
+    y: sun.unit.y * AU,
+    z: sun.unit.z * AU,
+  };
+  const ecf = satellite.eciToEcf(eci, sun.gmst);
+  return satellite.ecfToLookAngles(observerGd, ecf).elevation / DEG;
+}
+
+function greatCircle(lat0, lng0, radiusRad, points) {
+  const lat1 = lat0 * DEG;
+  const lng1 = lng0 * DEG;
+  const coords = [];
+  for (let i = 0; i <= points; i++) {
+    const brg = (i / points) * 2 * Math.PI;
+    const lat2 = Math.asin(
+      Math.sin(lat1) * Math.cos(radiusRad) +
+        Math.cos(lat1) * Math.sin(radiusRad) * Math.cos(brg)
+    );
+    const lng2 =
+      lng1 +
+      Math.atan2(
+        Math.sin(brg) * Math.sin(radiusRad) * Math.cos(lat1),
+        Math.cos(radiusRad) - Math.sin(lat1) * Math.sin(lat2)
+      );
+    coords.push([lat2 / DEG, (((lng2 / DEG) + 540) % 360) - 180, 0.012]);
+  }
+  return coords;
+}
+
+function splitAtAntimeridian(coords) {
+  const segments = [];
+  let seg = [];
+  for (const c of coords) {
+    if (seg.length && Math.abs(c[1] - seg[seg.length - 1][1]) > 180) {
+      if (seg.length > 1) segments.push(seg);
+      seg = [];
+    }
+    seg.push(c);
+  }
+  if (seg.length > 1) segments.push(seg);
+  return segments;
+}
+
+function footprintCircle(lat0, lng0, altRatio) {
+  // angular radius of the visibility cap: r = acos(Re / (Re + h))
+  const r = Math.acos(1 / (1 + altRatio));
+  return splitAtAntimeridian(greatCircle(lat0, lng0, r, FOOTPRINT_POINTS));
+}
+
+function visibleSats() {
+  const items = satData.filter((s) => {
+    if (s.group === "gnss") return !hiddenConstellations.has(s.constellation);
+    if (s.group === "eo") return !hiddenMissions.has(s.eo.mission);
+    return !hiddenFeatured.has(s.name);
+  });
+  if (station) items.push(station);
+  if (sunNow && showTerminator) items.push(sunMarker);
+  if (showSites) items.push(...launchSites);
+  return items;
+}
+
+function destPoint(latDeg, lngDeg, bearingRad, angDist) {
+  const lat1 = latDeg * DEG;
+  const lng1 = lngDeg * DEG;
+  const lat2 = Math.asin(
+    Math.sin(lat1) * Math.cos(angDist) +
+      Math.cos(lat1) * Math.sin(angDist) * Math.cos(bearingRad)
+  );
+  const lng2 =
+    lng1 +
+    Math.atan2(
+      Math.sin(bearingRad) * Math.sin(angDist) * Math.cos(lat1),
+      Math.cos(angDist) - Math.sin(lat1) * Math.sin(lat2)
+    );
+  return [lat2 / DEG, (((lng2 / DEG) + 540) % 360) - 180];
+}
+
+function initialBearing(lat1d, lng1d, lat2d, lng2d) {
+  const lat1 = lat1d * DEG;
+  const lat2 = lat2d * DEG;
+  const dLng = (lng2d - lng1d) * DEG;
+  const y = Math.sin(dLng) * Math.cos(lat2);
+  const x =
+    Math.cos(lat1) * Math.sin(lat2) -
+    Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+  return Math.atan2(y, x);
+}
+
+function swathEdges(sat) {
+  const halfAng = sat.eo.swathKm / 2 / EARTH_RADIUS_KM;
+  const stepMin = 0.5;
+  const spanMin = 12;
+  const left = [];
+  const right = [];
+  for (let m = -spanMin; m <= spanMin; m += stepMin) {
+    const p0 = satPosition(sat.rec, new Date(simTime + m * 60000));
+    const p1 = satPosition(sat.rec, new Date(simTime + (m + 0.05) * 60000));
+    if (!p0 || !p1) continue;
+    const brg = initialBearing(p0.lat, p0.lng, p1.lat, p1.lng);
+    const l = destPoint(p0.lat, p0.lng, brg - Math.PI / 2, halfAng);
+    const r = destPoint(p0.lat, p0.lng, brg + Math.PI / 2, halfAng);
+    left.push([l[0], l[1], 0.006]);
+    right.push([r[0], r[1], 0.006]);
+  }
+  return [left, right];
+}
+
+function coverageKey(lat, lng) {
+  const r = Math.round(lat / COVERAGE_GRID_DEG);
+  const c = Math.round(lng / COVERAGE_GRID_DEG);
+  return `${r}:${c}`;
+}
+
+function accumulateCoverage() {
+  if (!coverageOn) return;
+  const stepMs = 30000;
+  const from = coverageLastSim;
+  const to = simTime;
+  if (to <= from) {
+    coverageLastSim = to;
+    return;
+  }
+  // cap work per tick: at high time scales sample a bounded number of steps
+  const rawSteps = Math.ceil((to - from) / stepMs);
+  const steps = Math.min(rawSteps, 400);
+  const dt = (to - from) / steps;
+
+  for (const s of satData) {
+    if (s.group !== "eo" || hiddenMissions.has(s.eo.mission)) continue;
+    if (selectedSat && selectedSat.group === "eo" && s !== selectedSat) continue;
+    const halfAng = s.eo.swathKm / 2 / EARTH_RADIUS_KM;
+    const halfDeg = (halfAng / DEG);
+    for (let i = 0; i < steps; i++) {
+      const t = from + i * dt;
+      const p0 = satPosition(s.rec, new Date(t));
+      const p1 = satPosition(s.rec, new Date(t + 3000));
+      if (!p0 || !p1) continue;
+      const brg = initialBearing(p0.lat, p0.lng, p1.lat, p1.lng);
+      const across = Math.max(1, Math.round(halfDeg / COVERAGE_GRID_DEG));
+      for (let k = -across; k <= across; k++) {
+        const off = (k / across) * halfAng;
+        const pt =
+          k === 0
+            ? [p0.lat, p0.lng]
+            : destPoint(p0.lat, p0.lng, brg + (off > 0 ? Math.PI / 2 : -Math.PI / 2), Math.abs(off));
+        const key = coverageKey(pt[0], pt[1]);
+        const cell = coverageCells.get(key);
+        if (cell) {
+          cell.t = t;
+          cell.hits++;
+        } else {
+          coverageCells.set(key, {
+            lat: Math.round(pt[0] / COVERAGE_GRID_DEG) * COVERAGE_GRID_DEG,
+            lng: Math.round(pt[1] / COVERAGE_GRID_DEG) * COVERAGE_GRID_DEG,
+            color: s.color,
+            t,
+            hits: 1,
+          });
+        }
+      }
+    }
+  }
+  coverageLastSim = to;
+
+  if (coverageCells.size > COVERAGE_MAX_CELLS) {
+    const sorted = [...coverageCells.entries()].sort((a, b) => a[1].t - b[1].t);
+    for (let i = 0; i < sorted.length - COVERAGE_MAX_CELLS; i++) {
+      coverageCells.delete(sorted[i][0]);
+    }
+  }
+  coverageDirty = true;
+  const now = Date.now();
+  if (now - coverageLastPush > 1000) {
+    coverageLastPush = now;
+    coverageDirty = false;
+    globe.hexBinPointsData([...coverageCells.values()]);
+    const el = document.getElementById("coverage-stat");
+    if (el) {
+      const pct =
+        (coverageCells.size * COVERAGE_GRID_DEG * COVERAGE_GRID_DEG * 100) /
+        (360 * 180);
+      el.textContent = `${coverageCells.size} hücre · yüzeyin ~%${pct.toFixed(
+        1
+      )}'i`;
+    }
+  }
+}
+
+function resetCoverage() {
+  coverageCells = new Map();
+  coverageLastSim = simTime;
+  globe.hexBinPointsData([]);
+  const el = document.getElementById("coverage-stat");
+  if (el) el.textContent = "";
+}
+
+function fmtDistance(m) {
+  if (m < 1000) return `${fmtNum(m, 1)} m`;
+  if (m < 100000) return `${fmtNum(m / 1000, 3)} km`;
+  return `${fmtNum(m / 1000, 2)} km`;
+}
+
+function fmtArea(m2) {
+  if (m2 < 1e6) return `${fmtNum(m2, 0)} m²`;
+  if (m2 < 1e10) return `${fmtNum(m2 / 1e6, 2)} km²`;
+  return `${fmtNum(m2 / 1e6, 0)} km²`;
+}
+
+function addMeasurePoint(lat, lng) {
+  measurePoints.push([lat, lng]);
+  renderMeasure();
+  refreshPaths();
+}
+
+function clearMeasure() {
+  measurePoints = [];
+  renderMeasure();
+  refreshPaths();
+}
+
+function measurePaths() {
+  if (measurePoints.length < 2) return [];
+  const out = [];
+  for (let i = 0; i < measurePoints.length - 1; i++) {
+    const [a, b] = [measurePoints[i], measurePoints[i + 1]];
+    const seg = [];
+    // buyuk daire boyunca ara noktalar (gorsel dogruluk icin)
+    for (let t = 0; t <= 1.0001; t += 0.02) {
+      const lat = a[0] + (b[0] - a[0]) * t;
+      let dLng = b[1] - a[1];
+      if (Math.abs(dLng) > 180) dLng -= Math.sign(dLng) * 360;
+      seg.push([lat, a[1] + dLng * t, 0.008]);
+    }
+    for (const s of splitAtAntimeridian(seg)) {
+      out.push({ coords: s, color: "#00f5d4" });
+    }
+  }
+  return out;
+}
+
+function renderMeasure() {
+  const box = document.getElementById("measure-readout");
+  if (!box) return;
+  if (measurePoints.length === 0) {
+    box.innerHTML =
+      `<p class="plate-note">Küre üzerine tıklayarak nokta ekle.</p>`;
+    return;
+  }
+  let html = "";
+  let total = 0;
+  let totalHav = 0;
+  for (let i = 0; i < measurePoints.length - 1; i++) {
+    const [a, b] = [measurePoints[i], measurePoints[i + 1]];
+    const v = vincenty(a[0], a[1], b[0], b[1]);
+    const h = haversine(a[0], a[1], b[0], b[1]);
+    total += v.distance;
+    totalHav += h;
+    html +=
+      `<p class="station-row">${i + 1}→${i + 2}: <b>${fmtDistance(v.distance)}</b>` +
+      ` · az ${fmtNum(v.azimuth, 2)}° / geri ${fmtNum(v.backAzimuth, 2)}°</p>`;
+  }
+  if (measurePoints.length >= 2) {
+    html += `<p class="station-row">Toplam: <b>${fmtDistance(total)}</b></p>`;
+    html +=
+      `<p class="plate-note">Küresel (haversine) farkı: ` +
+      `${fmtNum(total - totalHav, 1)} m</p>`;
+  }
+  if (measurePoints.length >= 3) {
+    html += `<p class="station-row">Alan: <b>${fmtArea(geodesicArea(measurePoints))}</b></p>`;
+  }
+  const last = measurePoints[measurePoints.length - 1];
+  html += `<p class="plate-note">Son nokta: ${fmtNum(last[0], 5)}°, ${fmtNum(last[1], 5)}° · ${
+    toMgrs(last[0], last[1], 4)
+  }</p>`;
+  box.innerHTML = html;
+}
+
+function refreshPaths() {
+  const extras = [];
+  for (const s of satData) {
+    if (s.group === "gnss") continue;
+    if (s.group === "eo") {
+      if (hiddenMissions.has(s.eo.mission) || !showSwaths) continue;
+      if (selectedSat && selectedSat.group === "eo" && s !== selectedSat) continue;
+      for (const edge of swathEdges(s)) {
+        for (const seg of splitAtAntimeridian(edge)) {
+          extras.push({ coords: seg, color: s.color + "cc" });
+        }
+      }
+      continue;
+    }
+    if (hiddenFeatured.has(s.name) || !showFootprints) continue;
+    for (const seg of footprintCircle(s.lat, s.lng, s.alt)) {
+      extras.push({ coords: seg, color: s.color + "55" });
+    }
+  }
+  if (sunNow && showTerminator) {
+    for (const seg of splitAtAntimeridian(
+      greatCircle(sunNow.lat, sunNow.lng, Math.PI / 2, 120)
+    )) {
+      extras.push({ coords: seg, color: "#ffd60a66", dash: true });
+    }
+  }
+  if (station) {
+    for (const s of satData) {
+      if (s.group === "gnss" || s.look == null || s.look.elevationDeg < elevationMask)
+        continue;
+      extras.push({
+        coords: [
+          [station.lat, station.lng, 0.01],
+          [s.lat, s.lng, s.alt],
+        ],
+        color: s.color + "aa",
+      });
+    }
+  }
+  globe
+    .pathsData([
+      ...(showTracks ? trackPaths : []),
+      ...(showPlates ? platePaths : []),
+      ...measurePaths(),
+      ...extras,
+    ])
+    .pathPoints("coords");
+}
+
+function computeLookAngles(sat) {
+  if (!station || !sat.positionEci) return null;
+  const ecf = satellite.eciToEcf(sat.positionEci, sat.gmst);
+  const look = satellite.ecfToLookAngles(station.observerGd, ecf);
+  return {
+    azimuthDeg: look.azimuth / DEG,
+    elevationDeg: look.elevation / DEG,
+    rangeKm: look.rangeSat,
+  };
+}
+
+function tick() {
+  const realNow = Date.now();
+  simTime += (realNow - lastTick) * timeScale;
+  lastTick = realNow;
+
+  const simDate = new Date(simTime);
+  sunNow = sunState(simDate);
+  sunMarker.lat = sunNow.lat;
+  sunMarker.lng = sunNow.lng;
+  for (const s of satData) {
+    const pos = satPosition(s.rec, simDate);
+    if (pos) Object.assign(s, pos);
+    s.look = computeLookAngles(s);
+    s.eclipsed = s.positionEci ? satEclipsed(s.positionEci, sunNow) : null;
+  }
+  if (trackSat && selectedSat) {
+    globe.pointOfView(
+      {
+        lat: selectedSat.lat,
+        lng: selectedSat.lng,
+        altitude: Math.max(0.8, selectedSat.alt + 0.6),
+      },
+      0
+    );
+  }
+  accumulateCoverage();
+  if (Math.abs(simTime - lastTrackSim) > 5 * 60000) buildGroundTracks();
+  globe.htmlElementsData(visibleSats());
+  refreshPaths();
+  for (const radio of document.querySelectorAll('input[name="choropleth"]')) {
+  radio.addEventListener("change", () => applyChoropleth(radio.value));
+}
+document.getElementById("station-clear").addEventListener("click", clearStation);
+document.getElementById("mask-slider").addEventListener("input", (ev) => {
+  elevationMask = Number(ev.target.value);
+  document.getElementById("mask-value").textContent = `${elevationMask}°`;
+  passCache = null;
+  if (station) renderStationBox();
+  if (selectedSat) renderPasses();
+  refreshPaths();
+});
+
+document.getElementById("sat-track").addEventListener("click", () => {
+  trackSat = !trackSat;
+  document.getElementById("sat-track").classList.toggle("active", trackSat);
+  if (trackSat) globe.controls().autoRotate = false;
+});
+updateClock();
+  if (selectedSat) renderSatelliteLive();
+  if (station) renderStationBox();
+}
+
+function updateClock() {
+  const el = document.getElementById("sim-clock");
+  const d = new Date(simTime);
+  const offsetMin = Math.round((simTime - Date.now()) / 60000);
+  el.textContent =
+    d.toLocaleTimeString("tr-TR") +
+    (timeScale === 1 && offsetMin === 0 ? "" : ` (${offsetMin >= 0 ? "+" : ""}${offsetMin} dk)`);
+}
+
+function buildGroundTracks() {
+  const now = simTime;
+  lastTrackSim = simTime;
+  trackPaths = [];
+  for (const s of satData) {
+    if (s.group === "gnss") continue;
+    if (s.group === "eo" && hiddenMissions.has(s.eo.mission)) continue;
+    if (s.group === "featured" && hiddenFeatured.has(s.name)) continue;
+    const coords = [];
+    const win = s.group === "eo" ? 15 : TRACK_MINUTES;
+    for (let m = -win; m <= win; m += 1) {
+      const pos = satPosition(s.rec, new Date(now + m * 60000));
+      if (pos) coords.push([pos.lat, pos.lng, pos.alt]);
+    }
+    for (const seg of splitAtAntimeridian(coords)) {
+      trackPaths.push({ coords: seg, color: s.color });
+    }
+  }
+}
+
+function redrawLayers() {
+  globe.htmlElementsData(visibleSats());
+  buildGroundTracks();
+  refreshPaths();
+}
+
+function setupDisplayToggles() {
+  const map = {
+    "toggle-tracks": (v) => (showTracks = v),
+    "toggle-footprints": (v) => (showFootprints = v),
+    "toggle-terminator": (v) => (showTerminator = v),
+  };
+  for (const [id, setter] of Object.entries(map)) {
+    const el = document.getElementById(id);
+    el.addEventListener("change", () => {
+      setter(el.checked);
+      redrawLayers();
+    });
+  }
+  document.getElementById("hide-all-sats").addEventListener("click", () => {
+    for (const s of satData) {
+      if (s.group === "featured") hiddenFeatured.add(s.name);
+      if (s.group === "gnss") hiddenConstellations.add(s.constellation);
+      if (s.group === "eo") hiddenMissions.add(s.eo.mission);
+    }
+    showTracks = false;
+    showFootprints = false;
+    showTerminator = false;
+    document.getElementById("toggle-tracks").checked = false;
+    document.getElementById("toggle-footprints").checked = false;
+    document.getElementById("toggle-terminator").checked = false;
+    renderLegend();
+    redrawLayers();
+  });
+}
+
+function renderLegend() {
+  const box = document.getElementById("sat-legend");
+  const list = document.getElementById("sat-legend-list");
+  list.innerHTML = "";
+  for (const s of satData) {
+    if (s.group !== "featured") continue;
+    const li = document.createElement("li");
+    const label = document.createElement("label");
+    label.className = "sat-legend-gnss";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !hiddenFeatured.has(s.name);
+    cb.addEventListener("change", () => {
+      if (cb.checked) hiddenFeatured.delete(s.name);
+      else hiddenFeatured.add(s.name);
+      redrawLayers();
+    });
+    const dot = document.createElement("span");
+    dot.className = "sat-dot";
+    dot.style.background = s.color;
+    const text = document.createElement("span");
+    text.textContent = s.name;
+    label.append(cb, dot, text);
+    li.appendChild(label);
+    list.appendChild(li);
+  }
+  const eoBox = document.getElementById("eo-toggles");
+  eoBox.innerHTML = "";
+  const eoCounts = {};
+  for (const s of satData) {
+    if (s.group === "eo") {
+      eoCounts[s.eo.mission] = eoCounts[s.eo.mission] || { n: 0, info: s.eo };
+      eoCounts[s.eo.mission].n++;
+    }
+  }
+  if (!eoDefaultsApplied && Object.keys(eoCounts).length > 0) {
+    for (const mission of Object.keys(eoCounts)) {
+      if (mission !== EO_DEFAULT_ON) hiddenMissions.add(mission);
+    }
+    eoDefaultsApplied = true;
+    globe.htmlElementsData(visibleSats());
+    buildGroundTracks();
+    refreshPaths();
+  }
+  if (Object.keys(eoCounts).length > 0) {
+    const head = document.createElement("p");
+    head.className = "sat-legend-title";
+    head.textContent = "Gözlem Uyduları";
+    eoBox.appendChild(head);
+    for (const [mission, { n, info }] of Object.entries(eoCounts).sort()) {
+      const label = document.createElement("label");
+      label.className = "sat-legend-gnss";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !hiddenMissions.has(mission);
+      cb.addEventListener("change", () => {
+        if (cb.checked) hiddenMissions.delete(mission);
+        else hiddenMissions.add(mission);
+        globe.htmlElementsData(visibleSats());
+        buildGroundTracks();
+        refreshPaths();
+      });
+      const dot = document.createElement("span");
+      dot.className = "sat-dot";
+      dot.style.background = info.color;
+      const text = document.createElement("span");
+      text.textContent = `${mission} (${n}) · ${info.swathKm} km`;
+      label.append(cb, dot, text);
+      eoBox.appendChild(label);
+    }
+    const swathLabel = document.createElement("label");
+    swathLabel.className = "sat-legend-gnss swath-toggle";
+    const scb = document.createElement("input");
+    scb.type = "checkbox";
+    scb.checked = showSwaths;
+    scb.addEventListener("change", () => {
+      showSwaths = scb.checked;
+      refreshPaths();
+    });
+    const stext = document.createElement("span");
+    stext.textContent = "Tarama şeritleri";
+    swathLabel.append(scb, stext);
+    eoBox.appendChild(swathLabel);
+  }
+
+  const togglesBox = document.getElementById("constellation-toggles");
+  togglesBox.innerHTML = "";
+  const counts = {};
+  for (const s of satData) {
+    if (s.group === "gnss") counts[s.constellation] = (counts[s.constellation] || 0) + 1;
+  }
+  for (const [constellation, count] of Object.entries(counts).sort()) {
+    const label = document.createElement("label");
+    label.className = "sat-legend-gnss";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !hiddenConstellations.has(constellation);
+    cb.addEventListener("change", () => {
+      if (cb.checked) hiddenConstellations.delete(constellation);
+      else hiddenConstellations.add(constellation);
+      globe.htmlElementsData(visibleSats());
+      if (station) renderStationBox();
+    });
+    const dot = document.createElement("span");
+    dot.className = "sat-dot";
+    dot.style.background = CONSTELLATION_COLORS[constellation];
+    const text = document.createElement("span");
+    text.textContent = `${constellation} (${count})`;
+    label.append(cb, dot, text);
+    togglesBox.appendChild(label);
+  }
+  box.classList.remove("hidden");
+}
+
+async function loadSatellites() {
+  try {
+    const res = await fetch(`${API_BASE}/satellites`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const tles = await res.json();
+    satData = tles
+      .filter((t) => !EXCLUDED_SATS.has(t.name.toUpperCase()))
+      .map((t) => ({
+        name: t.name,
+        group: t.group || "featured",
+        constellation:
+          (t.group || "featured") === "gnss" ? gnssConstellation(t.name) : null,
+        eo: (t.group || "featured") === "eo" ? eoInfo(t.name) : null,
+        rec: satellite.twoline2satrec(t.line1, t.line2),
+        lat: 0,
+        lng: 0,
+        alt: 0,
+        color: satColor(t.name, t.group),
+      }))
+      .filter((s) => satPosition(s.rec, new Date()) !== null);
+    if (satData.length === 0) throw new Error("TLE parse edilemedi");
+    buildGroundTracks();
+    tick();
+    renderLegend();
+    setupDisplayToggles();
+    setInterval(tick, SAT_UPDATE_MS);
+  } catch (err) {
+    statusEl.textContent += ` · uydu verisi yok (${err.message})`;
+  }
+}
+
+async function showCountry(iso) {
+  globe.controls().autoRotate = false;
+  selectedSat = null;
+  document.getElementById("sat-body").classList.add("hidden");
+  panel.classList.remove("hidden");
+  panelBody.classList.remove("hidden");
+  panelBody.classList.add("loading");
+  panelError.classList.add("hidden");
+
+  try {
+    const res = await fetch(`${API_BASE}/countries/${iso}`);
+    if (res.status === 404) {
+      showError(`Bu bölge için veri yok (${iso}).`);
+      return;
+    }
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      showError(body.detail || `HTTP ${res.status}`);
+      return;
+    }
+    const data = await res.json();
+    let seriesData = null;
+    try {
+      const sres = await fetch(`${API_BASE}/series/${data.iso_code}`);
+      if (sres.ok) seriesData = await sres.json();
+    } catch {
+      seriesData = null;
+    }
+    renderCountry(data, seriesData);
+  } catch (err) {
+    showError(`Backend'e ulaşılamadı: ${err.message}`);
+  } finally {
+    panelBody.classList.remove("loading");
+  }
+}
+
+function renderCountry(c, series) {
+  panelBody.classList.remove("hidden");
+  panelError.classList.add("hidden");
+
+  const flag = document.getElementById("panel-flag");
+  flag.src = c.flag_url;
+  flag.alt = c.flag_alt || `${c.name} bayrağı`;
+
+  const region = REGION_TR[c.region] || c.region;
+  const subregion = SUBREGION_TR[c.subregion] || c.subregion;
+  document.getElementById("panel-region").textContent = [region, subregion]
+    .filter(Boolean)
+    .join(" / ");
+
+  const trName = c.name_tr || TR_NAMES[c.iso_code] || c.name;
+  document.getElementById("panel-name").textContent = trName;
+  const subtitle = [trName !== c.name ? c.name : "", c.official_name]
+    .filter((t) => t && t !== trName)
+    .join(" · ");
+  document.getElementById("panel-official").textContent = subtitle;
+
+  const tabs = [];
+
+  const generalRows = [
+    ["Başkent", c.capital.join(", ") || "—"],
+    [
+      "Nüfus",
+      c.population.toLocaleString("tr-TR") +
+        (c.population_year ? ` (${c.population_year})` : ""),
+    ],
+    ["Yüzölçümü", `${c.area_km2.toLocaleString("tr-TR")} km²`],
+    ["ISO A3", c.iso_code],
+  ];
+  if (c.area_km2 > 0 && c.population > 0) {
+    generalRows.push([
+      "Nüfus yoğunluğu",
+      `${fmtNum(c.population / c.area_km2, 1)} kişi/km²`,
+    ]);
+  }
+  if (c.currency) generalRows.push(["Para birimi", c.currency]);
+  if (c.languages) generalRows.push(["Diller", c.languages]);
+  if (c.calling_code) generalRows.push(["Telefon", c.calling_code]);
+  if (c.timezones) generalRows.push(["Saat dilimi", c.timezones]);
+  const localTime = localTimeFromTz(c.timezones);
+  if (localTime) generalRows.push(["Yerel saat", localTime]);
+  tabs.push({
+    label: "Genel",
+    render: (el) => {
+      const wiki = document.createElement("a");
+      wiki.className = "wiki-page-link";
+      wiki.href =
+        c.wiki_url ||
+        "https://tr.wikipedia.org/wiki/" +
+          encodeURIComponent(trName.replace(/ /g, "_"));
+      wiki.target = "_blank";
+      wiki.rel = "noopener";
+      wiki.textContent = "Wikipedia sayfasını aç →";
+      el.appendChild(wiki);
+      el.appendChild(buildGrid(generalRows, 2));
+      const popChart = chartBlock("Nüfus", series && series.population, "count");
+      if (popChart) el.appendChild(popChart);
+      const nb = document.createElement("div");
+      nb.className = "panel-borders";
+      const dt = document.createElement("dt");
+      dt.textContent = "Komşular";
+      nb.appendChild(dt);
+      const dd = document.createElement("dd");
+      if (c.borders.length === 0) {
+        dd.textContent = "Kara sınırı yok";
+      } else {
+        for (const n of c.borders) {
+          const btn = document.createElement("button");
+          btn.className = "neighbor-chip";
+          btn.textContent = TR_NAMES[n.code] || n.name;
+          btn.addEventListener("click", () => showCountry(n.code));
+          dd.appendChild(btn);
+        }
+      }
+      nb.appendChild(dd);
+      el.appendChild(nb);
+    },
+  });
+
+  const sectionCharts = {
+    Ekonomi: [
+      ["GSYH", series && series.gdp, "money"],
+      ["Enflasyon", series && series.inflation, "percent"],
+    ],
+    Askeri: [["Askeri harcama", series && series.military, "money"]],
+  };
+  for (const [label, data] of [
+    ["Toplum", c.society],
+    ["Ekonomi", c.economy],
+    ["Askeri", c.military],
+    ["Uzay", c.space],
+  ]) {
+    const charts = (sectionCharts[label] || [])
+      .map(([t, s, u]) => chartBlock(t, s, u))
+      .filter(Boolean);
+    const hasData = data && Object.keys(data).length > 0;
+    if (!hasData && charts.length === 0) continue;
+    tabs.push({
+      label,
+      render: (el) => {
+        if (hasData) el.appendChild(buildGrid(Object.entries(data), 1));
+        for (const chart of charts) el.appendChild(chart);
+      },
+    });
+  }
+
+  const tabBar = document.getElementById("panel-tabs");
+  const content = document.getElementById("panel-tab-content");
+  tabBar.innerHTML = "";
+  const activate = (tab, btn) => {
+    content.innerHTML = "";
+    tab.render(content);
+    tabBar
+      .querySelectorAll(".panel-tab")
+      .forEach((b) => b.classList.toggle("active", b === btn));
+  };
+  tabs.forEach((tab, i) => {
+    const btn = document.createElement("button");
+    btn.className = "panel-tab";
+    btn.textContent = tab.label;
+    btn.addEventListener("click", () => activate(tab, btn));
+    tabBar.appendChild(btn);
+    if (i === 0) activate(tab, btn);
+  });
+
+  if (Array.isArray(c.latlng) && c.latlng.length === 2) {
+    globe.pointOfView({ lat: c.latlng[0], lng: c.latlng[1], altitude: 1.7 }, 1000);
+  }
+}
+
+function chartBlock(title, series, unit) {
+  if (!series || series.length < 2) return null;
+  const w = 300;
+  const h = 56;
+  const vals = series.map((p) => p[1]);
+  const vMin = Math.min(...vals);
+  const vMax = Math.max(...vals);
+  const span = vMax - vMin || 1;
+  const pts = series
+    .map((p, i) => {
+      const x = (i / (series.length - 1)) * w;
+      const y = h - 3 - ((p[1] - vMin) / span) * (h - 6);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
+  const first = series[0];
+  const last = series[series.length - 1];
+  const el = document.createElement("div");
+  el.className = "chart";
+  el.innerHTML =
+    `<div class="chart-head"><span>${title} · ${first[0]}–${last[0]}</span>` +
+    `<span class="chart-latest">${fmtMetricVal(unit, last[1])}</span></div>` +
+    `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">` +
+    `<polyline points="${pts}" class="chart-line"/></svg>`;
+  return el;
+}
+
+function buildGrid(rows, columns) {
+  const grid = document.createElement("dl");
+  grid.className = "panel-grid";
+  if (columns === 1) grid.style.gridTemplateColumns = "1fr";
+  for (const [label, value] of rows) {
+    const row = document.createElement("div");
+    const k = document.createElement("dt");
+    k.textContent = label;
+    const v = document.createElement("dd");
+    v.textContent = value;
+    row.append(k, v);
+    grid.appendChild(row);
+  }
+  return grid;
+}
+
+function showSatellite(sat) {
+  selectedSat = sat;
+  globe.controls().autoRotate = false;
+  panel.classList.remove("hidden");
+  panelBody.classList.add("hidden");
+  panelError.classList.add("hidden");
+  document.getElementById("sat-body").classList.remove("hidden");
+  document.getElementById("sat-group").textContent =
+    sat.group === "gnss" ? "GNSS" : "Uydu / Canlı takip";
+  document.getElementById("sat-name").textContent = sat.name;
+  trackSat = false;
+  document.getElementById("sat-track").classList.remove("active");
+  globe.htmlElementsData(visibleSats());
+  refreshPaths();
+  renderSatelliteLive();
+  renderPasses();
+}
+
+function fmtNum(v, digits = 0) {
+  return v.toLocaleString("tr-TR", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+}
+
+function tleAgeDays(rec) {
+  const jd = rec.jdsatepoch + (rec.jdsatepochF || 0);
+  const nowJd = simTime / 86400000 + 2440587.5;
+  return nowJd - jd;
+}
+
+function renderSatelliteLive() {
+  const s = selectedSat;
+  if (!s) return;
+  const p = orbitalParams(s.rec);
+  const age = tleAgeDays(s.rec);
+  const rows = [
+    ["NORAD ID", String(p.noradId).trim()],
+    ["Eğim", `${fmtNum(p.inclinationDeg, 2)}°`],
+    ["Periyot", `${fmtNum(p.periodMin, 1)} dk`],
+    ["Dışmerkezlik", p.eccentricity.toFixed(4)],
+    ["Apogee", `${fmtNum(p.apogeeKm)} km`],
+    ["Perigee", `${fmtNum(p.perigeeKm)} km`],
+    ["Anlık yükseklik", s.altKm != null ? `${fmtNum(s.altKm)} km` : "—"],
+    ["Anlık hız", s.speedKmS != null ? `${fmtNum(s.speedKmS, 2)} km/s` : "—"],
+    ["Aydınlanma", s.eclipsed == null ? "—" : s.eclipsed ? "Dünya gölgesinde" : "Güneşte"],
+    [
+      "TLE yaşı",
+      `${fmtNum(age, 1)} gün` + (age > 7 ? " ⚠" : ""),
+    ],
+  ];
+  if (s.eo) {
+    rows.splice(
+      1,
+      0,
+      ["Misyon", s.eo.mission],
+      ["Sensör", s.eo.sensor],
+      ["Tarama genişliği", `${s.eo.swathKm} km`]
+    );
+    if (s.altKm != null) {
+      const halfAng = s.eo.swathKm / 2 / EARTH_RADIUS_KM;
+      const offNadir = Math.atan2(
+        Math.sin(halfAng),
+        1 + s.altKm / EARTH_RADIUS_KM - Math.cos(halfAng)
+      );
+      rows.push(["Kenar bakış açısı", `${fmtNum(offNadir / DEG, 1)}°`]);
+    }
+  }
+  if (s.look) {
+    rows.push(["İstasyondan yükseliş", `${fmtNum(s.look.elevationDeg, 1)}°`]);
+    rows.push(["İstasyondan azimut", `${fmtNum(s.look.azimuthDeg, 1)}°`]);
+    rows.push(["Menzil", `${fmtNum(s.look.rangeKm)} km`]);
+  }
+  const grid = document.getElementById("sat-grid");
+  grid.innerHTML = "";
+  for (const [label, value] of rows) {
+    const row = document.createElement("div");
+    const k = document.createElement("dt");
+    k.textContent = label;
+    const v = document.createElement("dd");
+    v.textContent = value;
+    row.append(k, v);
+    grid.appendChild(row);
+  }
+}
+
+function stationKey() {
+  return station ? `${station.lat.toFixed(3)},${station.lng.toFixed(3)}` : "";
+}
+
+function elevationOf(rec, observerGd, date) {
+  const pv = satellite.propagate(rec, date);
+  if (!pv.position) return null;
+  const gmst = satellite.gstime(date);
+  const ecf = satellite.eciToEcf(pv.position, gmst);
+  return satellite.ecfToLookAngles(observerGd, ecf).elevation / DEG;
+}
+
+function computePasses(sat) {
+  const stepMs = 30000;
+  const horizonEnd = simTime + 24 * 3600000;
+  const passes = [];
+  let current = null;
+  let visibleCount = 0;
+  let samples = 0;
+
+  for (let t = simTime; t <= horizonEnd; t += stepMs) {
+    const date = new Date(t);
+    const el = elevationOf(sat.rec, station.observerGd, date);
+    if (el == null) continue;
+    samples++;
+    const visible = el > elevationMask;
+    if (visible) visibleCount++;
+    if (visible && !current) {
+      current = { start: t, maxEl: el, maxT: t };
+    } else if (visible && current) {
+      if (el > current.maxEl) {
+        current.maxEl = el;
+        current.maxT = t;
+      }
+    } else if (!visible && current) {
+      current.end = t;
+      passes.push(current);
+      current = null;
+      if (passes.length >= 6) break;
+    }
+  }
+  if (current) {
+    current.end = horizonEnd;
+    passes.push(current);
+  }
+  if (samples > 0 && visibleCount === samples) return "always";
+  if (passes.length === 0) return "none";
+
+  for (const p of passes) {
+    const peak = new Date(p.maxT);
+    const peakSun = sunState(peak);
+    const pv = satellite.propagate(sat.rec, peak);
+    const sunlit = pv.position ? !satEclipsed(pv.position, peakSun) : false;
+    const dark = sunElevationAt(station.observerGd, peakSun) < -6;
+    p.visual = sunlit && dark;
+  }
+  return passes;
+}
+
+function stationInSwath(sat, t) {
+  const p0 = satPosition(sat.rec, new Date(t));
+  const p1 = satPosition(sat.rec, new Date(t + 3000));
+  if (!p0 || !p1) return null;
+  const halfAng = sat.eo.swathKm / 2 / EARTH_RADIUS_KM;
+  const lat1 = station.lat * DEG;
+  const lat2 = p0.lat * DEG;
+  const dLng = (station.lng - p0.lng) * DEG;
+  const cosC =
+    Math.sin(lat1) * Math.sin(lat2) + Math.cos(lat1) * Math.cos(lat2) * Math.cos(dLng);
+  const groundAng = Math.acos(Math.min(1, Math.max(-1, cosC)));
+  if (groundAng > halfAng * 4) return { inside: false, groundAng, halfAng };
+  const brg = initialBearing(p0.lat, p0.lng, p1.lat, p1.lng);
+  const brgToStation = initialBearing(p0.lat, p0.lng, station.lat, station.lng);
+  const crossTrack = Math.asin(Math.sin(groundAng) * Math.sin(brgToStation - brg));
+  return {
+    inside: Math.abs(crossTrack) <= halfAng,
+    crossTrackKm: Math.abs(crossTrack) * EARTH_RADIUS_KM,
+    groundAng,
+    halfAng,
+  };
+}
+
+function renderEoPasses() {
+  const box = document.getElementById("sat-passes");
+  const sat = selectedSat;
+  const stepMs = 20000;
+  const horizon = simTime + 5 * 86400000;
+  const passes = [];
+  let current = null;
+  for (let t = simTime; t <= horizon; t += stepMs) {
+    const r = stationInSwath(sat, t);
+    if (!r) continue;
+    if (r.inside && !current) {
+      current = { start: t, minCross: r.crossTrackKm, minT: t };
+    } else if (r.inside && current) {
+      if (r.crossTrackKm < current.minCross) {
+        current.minCross = r.crossTrackKm;
+        current.minT = t;
+      }
+    } else if (!r.inside && current) {
+      current.end = t;
+      passes.push(current);
+      current = null;
+      if (passes.length >= 5) break;
+    }
+  }
+  if (current) {
+    current.end = horizon;
+    passes.push(current);
+  }
+  if (passes.length === 0) {
+    box.innerHTML =
+      `<p class="pass-hint">5 gün içinde istasyon şeridin içine girmiyor.</p>`;
+    return;
+  }
+  box.innerHTML = `<p class="pass-hint">İstasyon tarama şeridinde:</p>`;
+  for (const p of passes) {
+    const btn = document.createElement("button");
+    btn.className = "pass-item";
+    const d = new Date(p.minT);
+    btn.innerHTML =
+      `<span>${d.toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit" })} ` +
+      `${fmtClock(p.minT)}</span>` +
+      `<span>nadirden ${fmtNum(p.minCross, 0)} km · ` +
+      `${Math.max(1, Math.round((p.end - p.start) / 60000))} dk</span>`;
+    btn.addEventListener("click", () => {
+      simTime = p.start - 120000;
+      lastTick = Date.now();
+      setTimeScale(60);
+      buildGroundTracks();
+    });
+    box.appendChild(btn);
+  }
+}
+
+function fmtClock(t) {
+  return new Date(t).toLocaleTimeString("tr-TR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function renderPasses() {
+  const box = document.getElementById("sat-passes");
+  const title = document.getElementById("passes-title");
+  if (selectedSat && selectedSat.eo && station) {
+    title.textContent = "Şerit geçişleri (5 gün)";
+    renderEoPasses();
+    return;
+  }
+  title.textContent = "Geçişler (24 sa)";
+  if (!station) {
+    box.innerHTML =
+      `<p class="pass-hint">Geçiş tahmini için haritaya sağ tıklayıp istasyon kur.</p>`;
+    return;
+  }
+  const s = selectedSat;
+  const key = `${s.name}|${stationKey()}|${elevationMask}`;
+  if (!passCache || passCache.key !== key) {
+    passCache = { key, result: computePasses(s) };
+  }
+  const result = passCache.result;
+  if (result === "always") {
+    box.innerHTML = `<p class="pass-hint">İstasyondan sürekli görünür (GEO).</p>`;
+    return;
+  }
+  if (result === "none") {
+    box.innerHTML =
+      `<p class="pass-hint">Önümüzdeki 24 saatte maske üzerinde geçiş yok.</p>`;
+    return;
+  }
+  box.innerHTML = "";
+  for (const p of result) {
+    const btn = document.createElement("button");
+    btn.className = "pass-item";
+    const dur = Math.round((p.end - p.start) / 60000);
+    btn.innerHTML =
+      `<span>${fmtClock(p.start)}–${fmtClock(p.end)}</span>` +
+      `<span>maks el ${fmtNum(p.maxEl, 0)}° · ${dur} dk` +
+      `${p.visual ? ' · <b class="pass-visual">görsel</b>' : ""}</span>`;
+    btn.addEventListener("click", () => {
+      simTime = p.start - 60000;
+      lastTick = Date.now();
+      setTimeScale(60);
+      buildGroundTracks();
+    });
+    box.appendChild(btn);
+  }
+}
+
+function setStation(lat, lng) {
+  station = {
+    isStation: true,
+    lat,
+    lng,
+    alt: 0.01,
+    observerGd: {
+      latitude: lat * DEG,
+      longitude: lng * DEG,
+      height: 0,
+    },
+  };
+  document.getElementById("station-box").classList.remove("hidden");
+  passCache = null;
+  plateInfo = null;
+  renderStationBox();
+  fetchPlateAt(lat, lng);
+  if (selectedSat) renderPasses();
+}
+
+function clearStation() {
+  station = null;
+  passCache = null;
+  for (const s of satData) s.look = null;
+  if (selectedSat) renderPasses();
+  document.getElementById("station-box").classList.add("hidden");
+  globe.htmlElementsData(visibleSats());
+  refreshPaths();
+}
+
+function stationVisibleSats() {
+  return satData.filter(
+    (s) =>
+      s.look &&
+      s.look.elevationDeg > elevationMask &&
+      (s.group !== "gnss" || !hiddenConstellations.has(s.constellation))
+  );
+}
+
+function invert4(m) {
+  const a = m.map((row, i) => [
+    ...row,
+    ...[0, 0, 0, 0].map((_, j) => (i === j ? 1 : 0)),
+  ]);
+  for (let col = 0; col < 4; col++) {
+    let pivot = col;
+    for (let r = col + 1; r < 4; r++) {
+      if (Math.abs(a[r][col]) > Math.abs(a[pivot][col])) pivot = r;
+    }
+    if (Math.abs(a[pivot][col]) < 1e-12) return null;
+    [a[col], a[pivot]] = [a[pivot], a[col]];
+    const div = a[col][col];
+    for (let j = 0; j < 8; j++) a[col][j] /= div;
+    for (let r = 0; r < 4; r++) {
+      if (r === col) continue;
+      const f = a[r][col];
+      for (let j = 0; j < 8; j++) a[r][j] -= f * a[col][j];
+    }
+  }
+  return a.map((row) => row.slice(4));
+}
+
+function computeDop(sats) {
+  if (sats.length < 4) return null;
+  const N = [
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+  ];
+  for (const s of sats) {
+    const az = s.look.azimuthDeg * DEG;
+    const el = s.look.elevationDeg * DEG;
+    const row = [
+      Math.cos(el) * Math.sin(az),
+      Math.cos(el) * Math.cos(az),
+      Math.sin(el),
+      1,
+    ];
+    for (let i = 0; i < 4; i++) {
+      for (let j = 0; j < 4; j++) N[i][j] += row[i] * row[j];
+    }
+  }
+  const Q = invert4(N);
+  if (!Q) return null;
+  const q = [Q[0][0], Q[1][1], Q[2][2], Q[3][3]];
+  if (q.some((v) => v < 0)) return null;
+  return {
+    gdop: Math.sqrt(q[0] + q[1] + q[2] + q[3]),
+    pdop: Math.sqrt(q[0] + q[1] + q[2]),
+    hdop: Math.sqrt(q[0] + q[1]),
+    vdop: Math.sqrt(q[2]),
+    n: sats.length,
+  };
+}
+
+function skyPlotSvg(sats) {
+  const R = 78;
+  const cx = 95;
+  const cy = 95;
+  const pt = (azDeg, elDeg) => {
+    const r = ((90 - elDeg) / 90) * R;
+    const az = azDeg * DEG;
+    return [cx + r * Math.sin(az), cy - r * Math.cos(az)];
+  };
+  let svg =
+    `<svg viewBox="0 0 190 190" xmlns="http://www.w3.org/2000/svg">` +
+    `<circle cx="${cx}" cy="${cy}" r="${R}" class="sky-grid"/>` +
+    `<circle cx="${cx}" cy="${cy}" r="${(R * 60) / 90}" class="sky-grid"/>` +
+    `<circle cx="${cx}" cy="${cy}" r="${(R * 30) / 90}" class="sky-grid"/>` +
+    `<line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" class="sky-grid"/>` +
+    `<line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" class="sky-grid"/>` +
+    `<circle cx="${cx}" cy="${cy}" r="${((90 - elevationMask) / 90) * R}" class="sky-mask"/>` +
+    `<text x="${cx}" y="${cy - R - 4}" class="sky-label">K</text>` +
+    `<text x="${cx + R + 7}" y="${cy + 3}" class="sky-label">D</text>` +
+    `<text x="${cx}" y="${cy + R + 11}" class="sky-label">G</text>` +
+    `<text x="${cx - R - 7}" y="${cy + 3}" class="sky-label">B</text>`;
+  for (const s of sats) {
+    const [x, y] = pt(s.look.azimuthDeg, s.look.elevationDeg);
+    const r = s.group === "gnss" ? 2.2 : 3.5;
+    const stroke = s.group === "gnss" ? "" : ` stroke="#fff" stroke-width="0.7"`;
+    svg +=
+      `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" ` +
+      `fill="${s.color}"${stroke}><title>${s.name} — el ${s.look.elevationDeg.toFixed(0)}° az ${s.look.azimuthDeg.toFixed(0)}°</title></circle>`;
+  }
+  return svg + `</svg>`;
+}
+
+function renderStationBox() {
+  if (!station) return;
+  document.getElementById("station-coords").textContent =
+    `${fmtNum(station.lat, 2)}°, ${fmtNum(station.lng, 2)}°`;
+
+  const above = stationVisibleSats().sort(
+    (a, b) => b.look.elevationDeg - a.look.elevationDeg
+  );
+  const gnssAbove = above.filter((s) => s.group === "gnss");
+  const featured = above.filter((s) => s.group !== "gnss");
+
+  const dop = computeDop(gnssAbove);
+  const dopRow = document.getElementById("dop-row");
+  if (dop) {
+    dopRow.innerHTML =
+      `<span>PDOP <b>${dop.pdop.toFixed(1)}</b></span>` +
+      `<span>HDOP <b>${dop.hdop.toFixed(1)}</b></span>` +
+      `<span>VDOP <b>${dop.vdop.toFixed(1)}</b></span>` +
+      `<span>GDOP <b>${dop.gdop.toFixed(1)}</b></span>`;
+  } else {
+    dopRow.innerHTML = `<span>DOP: yetersiz uydu (${gnssAbove.length})</span>`;
+  }
+
+  const utm = toUtm(station.lat, station.lng);
+  const coordBox = document.getElementById("station-coord-detail");
+  if (coordBox) {
+    coordBox.innerHTML =
+      `<p class="station-row">UTM <b>${utm.zone}${utm.band}</b> ` +
+      `${fmtNum(utm.easting, 0)} E · ${fmtNum(utm.northing, 0)} N</p>` +
+      `<p class="station-row">MGRS <b>${toMgrs(station.lat, station.lng, 4)}</b></p>`;
+  }
+
+  const plateBox = document.getElementById("plate-info");
+  if (plateBox) {
+    if (!plateInfo) {
+      plateBox.innerHTML = "";
+    } else {
+      const code = plateInfo.code;
+      let pole = plateInfo.pole;
+      let frameLabel = "NNR (mutlak)";
+      if (plateFrame !== "NNR" && plateFrame !== code) {
+        const rel = relativePole(code, plateFrame);
+        if (rel) {
+          pole = rel;
+          frameLabel = `${plateFrame} levhasına göre`;
+        }
+      } else if (plateFrame === code) {
+        pole = [0, 0, 0];
+        frameLabel = "referans levha";
+      }
+      const opts = ["NNR", ...Object.keys(platePoles).sort()]
+        .map(
+          (k) =>
+            `<option value="${k}"${k === plateFrame ? " selected" : ""}>${k}</option>`
+        )
+        .join("");
+      let line = "hız verisi yok";
+      if (pole) {
+        const v = eulerVelocity(pole, station.lat, station.lng);
+        line =
+          v.speed < 0.05
+            ? "0 mm/yıl (referans)"
+            : `${fmtNum(v.speed, 1)} mm/yıl · azimut ${fmtNum(v.azimuth, 0)}°`;
+      }
+      plateBox.innerHTML =
+        `<p class="plate-title">Levha: <b>${plateInfo.name} (${code})</b></p>` +
+        `<p class="station-row">${line}</p>` +
+        `<label class="plate-frame">Çerçeve <select id="plate-frame">${opts}</select></label>` +
+        `<p class="plate-note">${frameLabel}</p>`;
+    }
+  }
+
+  document.getElementById("sky-plot").innerHTML = skyPlotSvg(above);
+
+  let listHtml = "";
+  for (const s of featured.slice(0, 5)) {
+    listHtml +=
+      `<p class="station-row"><span style="color:${s.color}">${s.name}</span> ` +
+      `el ${fmtNum(s.look.elevationDeg, 0)}° az ${fmtNum(s.look.azimuthDeg, 0)}°</p>`;
+  }
+  listHtml += `<p class="station-row station-gnss">Görünür GNSS: ${gnssAbove.length} uydu (maske ${elevationMask}°)</p>`;
+  document.getElementById("station-list").innerHTML = listHtml;
+}
+
+function showError(msg) {
+  panelBody.classList.add("hidden");
+  panelError.classList.remove("hidden");
+  panelError.textContent = msg;
+}
+
+document.getElementById("panel-close").addEventListener("click", () => {
+  panel.classList.add("hidden");
+  selectedSat = null;
+  trackSat = false;
+  document.getElementById("sat-track").classList.remove("active");
+  globe.controls().autoRotate = true;
+});
+
+function setTimeScale(scale) {
+  timeScale = scale;
+  document
+    .querySelectorAll(".time-btn[data-scale]")
+    .forEach((b) => b.classList.toggle("active", Number(b.dataset.scale) === scale));
+}
+
+for (const btn of document.querySelectorAll(".time-btn[data-scale]")) {
+  btn.addEventListener("click", () => setTimeScale(Number(btn.dataset.scale)));
+}
+document.getElementById("time-reset").addEventListener("click", () => {
+  simTime = Date.now();
+  lastTick = Date.now();
+  coverageLastSim = simTime;
+  buildGroundTracks();
+});
+
+document.getElementById("coverage-toggle").addEventListener("change", (ev) => {
+  coverageOn = ev.target.checked;
+  coverageLastSim = simTime;
+  if (!coverageOn) resetCoverage();
+});
+
+document.getElementById("coverage-reset").addEventListener("click", resetCoverage);
+for (const radio of document.querySelectorAll('input[name="choropleth"]')) {
+  radio.addEventListener("change", () => applyChoropleth(radio.value));
+}
+document.getElementById("station-clear").addEventListener("click", clearStation);
+document.getElementById("mask-slider").addEventListener("input", (ev) => {
+  elevationMask = Number(ev.target.value);
+  document.getElementById("mask-value").textContent = `${elevationMask}°`;
+  passCache = null;
+  if (station) renderStationBox();
+  if (selectedSat) renderPasses();
+  refreshPaths();
+});
+
+document.getElementById("sat-track").addEventListener("click", () => {
+  trackSat = !trackSat;
+  document.getElementById("sat-track").classList.toggle("active", trackSat);
+  if (trackSat) globe.controls().autoRotate = false;
+});
+updateClock();
+
+loadBoundaries();
+loadSatellites();
+loadCountryList();
+setupSearch();
+
+// ---------- Veri penceresi ----------
+
+const DATA_COLUMNS = {
+  countries: [
+    { key: "code", label: "ISO", type: "text" },
+    { key: "name", label: "Ülke", type: "text" },
+    { key: "region", label: "Bölge", type: "text" },
+    { key: "capital", label: "Başkent", type: "text" },
+    { key: "population", label: "Nüfus", type: "int" },
+    { key: "area_km2", label: "Yüzölçümü (km²)", type: "int" },
+    { key: "density", label: "Yoğunluk (kişi/km²)", type: "num1" },
+    { key: "gdp", label: "GSYH ($)", type: "int" },
+    { key: "gdp_per_capita", label: "Kişi başı GSYH ($)", type: "int" },
+    { key: "inflation", label: "Enflasyon (%)", type: "num1" },
+    { key: "military", label: "Askeri harcama ($)", type: "int" },
+    { key: "military_pct_gdp", label: "Askeri/GSYH (%)", type: "num1" },
+    { key: "military_per_capita", label: "Kişi başı askeri ($)", type: "int" },
+    { key: "satellites", label: "Yörüngedeki yük", type: "int" },
+    { key: "satellites_active", label: "Aktif uydu", type: "int" },
+  ],
+  sites: [
+    { key: "name", label: "Fırlatma sahası", type: "text" },
+    { key: "code", label: "Kod", type: "text" },
+    { key: "count", label: "Fırlatma sayısı", type: "int" },
+    { key: "first", label: "İlk", type: "int" },
+    { key: "last", label: "Son", type: "int" },
+    { key: "lat", label: "Enlem", type: "num2" },
+    { key: "lng", label: "Boylam", type: "num2" },
+  ],
+  satellites: [
+    { key: "name", label: "Uydu", type: "text" },
+    { key: "kind", label: "Tür", type: "text" },
+    { key: "norad", label: "NORAD", type: "int" },
+    { key: "inclination", label: "Eğim (°)", type: "num2" },
+    { key: "period", label: "Periyot (dk)", type: "num1" },
+    { key: "altKm", label: "Yükseklik (km)", type: "int" },
+    { key: "speedKmS", label: "Hız (km/s)", type: "num2" },
+    { key: "lat", label: "Enlem", type: "num2" },
+    { key: "lng", label: "Boylam", type: "num2" },
+    { key: "swathKm", label: "Şerit (km)", type: "int" },
+    { key: "elevation", label: "İst. yükseliş (°)", type: "num1" },
+    { key: "azimuth", label: "İst. azimut (°)", type: "num1" },
+    { key: "rangeKm", label: "Menzil (km)", type: "int" },
+    { key: "sunlit", label: "Aydınlanma", type: "text" },
+    { key: "tleAge", label: "TLE yaşı (gün)", type: "num1" },
+  ],
+};
+
+let spaceStats = null;
+let dataView = "countries";
+let dataSort = { key: "name", dir: 1 };
+let dataFilter = "";
+let countryTable = null;
+
+function satTableRows() {
+  return satData.map((s) => {
+    const p = orbitalParams(s.rec);
+    return {
+      name: s.name,
+      kind:
+        s.group === "eo" ? s.eo.mission : s.group === "gnss" ? s.constellation : "Diğer",
+      norad: Number(String(p.noradId).trim()),
+      inclination: p.inclinationDeg,
+      period: p.periodMin,
+      altKm: s.altKm ?? null,
+      speedKmS: s.speedKmS ?? null,
+      lat: s.lat,
+      lng: s.lng,
+      swathKm: s.eo ? s.eo.swathKm : null,
+      elevation: s.look ? s.look.elevationDeg : null,
+      azimuth: s.look ? s.look.azimuthDeg : null,
+      rangeKm: s.look ? s.look.rangeKm : null,
+      sunlit: s.eclipsed == null ? "" : s.eclipsed ? "gölge" : "güneş",
+      tleAge: tleAgeDays(s.rec),
+      _code: null,
+    };
+  });
+}
+
+function fmtCell(v, type) {
+  if (v == null || v === "") return "—";
+  if (type === "int") return Math.round(v).toLocaleString("tr-TR");
+  if (type === "num1") return fmtNum(v, 1);
+  if (type === "num2") return fmtNum(v, 2);
+  return String(v);
+}
+
+let dataError = "";
+
+async function ensureSpaceStats() {
+  if (spaceStats) return;
+  try {
+    const res = await fetch(`${API_BASE}/space-stats`);
+    spaceStats = res.ok ? await res.json() : null;
+  } catch {
+    spaceStats = null;
+  }
+}
+
+function renderStatsSummary() {
+  const box = document.getElementById("data-summary");
+  if (!box) return;
+  if (dataView !== "sites" || !spaceStats) {
+    box.innerHTML = "";
+    box.classList.add("hidden");
+    return;
+  }
+  const r = spaceStats.regimes || {};
+  const t = spaceStats.types || {};
+  const order = ["LEO", "MEO", "GEO", "HEO", "yüksek", "bilinmiyor"];
+  const regimeHtml = order
+    .filter((k) => r[k])
+    .map((k) => `<span><b>${k}</b> ${r[k].toLocaleString("tr-TR")}</span>`)
+    .join("");
+  const typeNames = { PAY: "yük", DEB: "enkaz", "R/B": "roket gövdesi", "?": "bilinmeyen" };
+  const typeHtml = Object.entries(t)
+    .sort((a, b) => b[1] - a[1])
+    .map(
+      ([k, v]) =>
+        `<span><b>${typeNames[k] || k}</b> ${v.toLocaleString("tr-TR")}</span>`
+    )
+    .join("");
+  box.innerHTML =
+    `<div class="stat-row"><span class="stat-label">Yörüngedeki nesne</span>` +
+    `<span><b>${(spaceStats.in_orbit || 0).toLocaleString("tr-TR")}</b></span>` +
+    `<span class="stat-label">Düşmüş</span>` +
+    `<span><b>${(spaceStats.decayed || 0).toLocaleString("tr-TR")}</b></span></div>` +
+    `<div class="stat-row"><span class="stat-label">Yörünge rejimi</span>${regimeHtml}</div>` +
+    `<div class="stat-row"><span class="stat-label">Nesne türü</span>${typeHtml}</div>`;
+  box.classList.remove("hidden");
+}
+
+async function ensureCountryTable() {
+  if (countryTable) return;
+  dataError = "";
+  try {
+    const res = await fetch(`${API_BASE}/table`);
+    if (res.ok) {
+      countryTable = await res.json();
+      return;
+    }
+    dataError = `/api/table yanit vermedi (HTTP ${res.status}) — yedek kaynaktan kuruluyor.`;
+  } catch (err) {
+    dataError = `/api/table okunamadi (${err.message}) — yedek kaynaktan kuruluyor.`;
+  }
+  // Yedek: eski backend surumlerinde /api/table yok; listeden + metriklerden kur.
+  try {
+    const [listRes, metRes] = await Promise.all([
+      fetch(`${API_BASE}/countries`),
+      fetch(`${API_BASE}/metrics`),
+    ]);
+    const list = listRes.ok ? await listRes.json() : [];
+    const met = metRes.ok ? await metRes.json() : {};
+    countryTable = list.map((c) => {
+      const m = met[c.code] || {};
+      const pop = m.population || null;
+      const area = m.area_km2 || null;
+      const gdp = m.gdp || null;
+      const mil = m.military || null;
+      return {
+        code: c.code,
+        name: c.name,
+        name_en: c.name_en,
+        region: "",
+        capital: null,
+        population: pop,
+        area_km2: area,
+        density: pop && area ? pop / area : null,
+        gdp,
+        gdp_per_capita: gdp && pop ? gdp / pop : null,
+        inflation: null,
+        military: mil,
+        military_pct_gdp: mil && gdp ? (mil / gdp) * 100 : null,
+        military_per_capita: mil && pop ? mil / pop : null,
+        satellites: null,
+        satellites_active: null,
+        latlng: c.latlng,
+      };
+    });
+    if (countryTable.length) {
+      dataError +=
+        " Sunucuyu yeniden baslatinca tam tablo (baskent, enflasyon, uydu sayilari) gelir.";
+    }
+  } catch (err) {
+    countryTable = [];
+    dataError += ` Yedek kaynak da okunamadi (${err.message}).`;
+  }
+}
+
+function currentRows() {
+  const rows =
+    dataView === "countries"
+      ? countryTable || []
+      : dataView === "sites"
+      ? (spaceStats && spaceStats.sites) || []
+      : satTableRows();
+  const q = dataFilter.trim().toLocaleLowerCase("tr");
+  const filtered = q
+    ? rows.filter((r) =>
+        Object.values(r).some(
+          (v) => v != null && String(v).toLocaleLowerCase("tr").includes(q)
+        )
+      )
+    : rows.slice();
+  const col = DATA_COLUMNS[dataView].find((c) => c.key === dataSort.key);
+  filtered.sort((a, b) => {
+    const x = a[dataSort.key];
+    const y = b[dataSort.key];
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    if (col && col.type !== "text") return (x - y) * dataSort.dir;
+    return String(x).localeCompare(String(y), "tr") * dataSort.dir;
+  });
+  return filtered;
+}
+
+function renderDataTable() {
+  const cols = DATA_COLUMNS[dataView];
+  let rows;
+  try {
+    rows = currentRows();
+  } catch (err) {
+    document.getElementById("data-count").textContent = `Hata: ${err.message}`;
+    console.error("Veri tablosu hatasi:", err);
+    return;
+  }
+  const table = document.getElementById("data-table");
+  const thead = table.querySelector("thead");
+  const tbody = table.querySelector("tbody");
+
+  thead.innerHTML = "";
+  const tr = document.createElement("tr");
+  for (const c of cols) {
+    const th = document.createElement("th");
+    th.textContent =
+      c.label + (dataSort.key === c.key ? (dataSort.dir === 1 ? " ▲" : " ▼") : "");
+    th.addEventListener("click", () => {
+      if (dataSort.key === c.key) dataSort.dir *= -1;
+      else dataSort = { key: c.key, dir: c.type === "text" ? 1 : -1 };
+      renderDataTable();
+    });
+    tr.appendChild(th);
+  }
+  thead.appendChild(tr);
+
+  tbody.innerHTML = "";
+  for (const r of rows.slice(0, 400)) {
+    const rowEl = document.createElement("tr");
+    for (const c of cols) {
+      const td = document.createElement("td");
+      td.textContent = fmtCell(r[c.key], c.type);
+      if (c.type !== "text") td.className = "num";
+      rowEl.appendChild(td);
+    }
+    if (dataView === "sites") {
+      rowEl.classList.add("clickable");
+      rowEl.addEventListener("click", () => {
+        closeDataWindow();
+        setStation(r.lat, r.lng);
+        globe.pointOfView({ lat: r.lat, lng: r.lng, altitude: 1.4 }, 900);
+      });
+    } else if (dataView === "countries") {
+      rowEl.classList.add("clickable");
+      rowEl.addEventListener("click", () => {
+        closeDataWindow();
+        showCountry(r.code);
+      });
+    } else {
+      const sat = satData.find((s) => s.name === r.name);
+      if (sat) {
+        rowEl.classList.add("clickable");
+        rowEl.addEventListener("click", () => {
+          closeDataWindow();
+          showSatellite(sat);
+        });
+      }
+    }
+    tbody.appendChild(rowEl);
+  }
+
+  renderStatsSummary();
+  const note =
+    dataView === "countries" && dataError ? ` · ${dataError}` : "";
+  document.getElementById("data-count").textContent =
+    `${rows.length} satır${rows.length > 400 ? " (ilk 400 gösteriliyor)" : ""}${note}`;
+}
+
+function downloadCsv() {
+  const cols = DATA_COLUMNS[dataView];
+  const rows = currentRows();
+  const esc = (v) => {
+    if (v == null) return "";
+    const s = String(v).replace(/"/g, '""');
+    return /[";\n]/.test(s) ? `"${s}"` : s;
+  };
+  const lines = [cols.map((c) => esc(c.label)).join(";")];
+  for (const r of rows) lines.push(cols.map((c) => esc(r[c.key])).join(";"));
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], {
+    type: "text/csv;charset=utf-8;",
+  });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${dataView === "countries" ? "ulkeler" : "uydular"}-${new Date()
+    .toISOString()
+    .slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function openDataWindow() {
+  document.getElementById("data-window").classList.remove("hidden");
+  document.getElementById("data-count").textContent = "yükleniyor…";
+  try {
+    if (dataView === "countries") await ensureCountryTable();
+  } catch (err) {
+    console.error("Veri penceresi:", err);
+  }
+  renderDataTable();
+}
+
+function closeDataWindow() {
+  document.getElementById("data-window").classList.add("hidden");
+}
+
+// Olay baglama: delegasyon kullanilir, boylece yukleme sirasindan bagimsiz calisir.
+document.addEventListener("click", async (ev) => {
+  const el = ev.target.closest(
+    "#data-btn, #data-close, #data-csv, .data-tab"
+  );
+  if (!el) return;
+  try {
+    if (el.id === "data-btn") return openDataWindow();
+    if (el.id === "data-close") return closeDataWindow();
+    if (el.id === "data-csv") return downloadCsv();
+    if (el.classList.contains("data-tab")) {
+      dataView = el.dataset.view;
+      dataSort = { key: dataView === "sites" ? "count" : "name", dir: dataView === "sites" ? -1 : 1 };
+      document
+        .querySelectorAll(".data-tab")
+        .forEach((b) => b.classList.toggle("active", b === el));
+      if (dataView === "countries") await ensureCountryTable();
+      if (dataView === "sites") await ensureSpaceStats();
+      renderDataTable();
+    }
+  } catch (err) {
+    console.error("Veri penceresi hatasi:", err);
+    const c = document.getElementById("data-count");
+    if (c) c.textContent = `Hata: ${err.message}`;
+  }
+});
+
+document.addEventListener("click", (ev) => {
+  const el = ev.target.closest("#measure-clear, #measure-undo, #station-set");
+  if (!el) return;
+  if (el.id === "measure-clear") clearMeasure();
+  if (el.id === "measure-undo") {
+    measurePoints.pop();
+    renderMeasure();
+    refreshPaths();
+  }
+  if (el.id === "station-set") {
+    const raw = document.getElementById("station-input").value.trim();
+    const m = raw.match(/(-?\d+(?:[.,]\d+)?)[\s,;]+(-?\d+(?:[.,]\d+)?)/);
+    if (!m) {
+      document.getElementById("station-input").value = "";
+      document.getElementById("station-input").placeholder = "örn: 39.93, 32.86";
+      return;
+    }
+    const lat = parseFloat(m[1].replace(",", "."));
+    const lng = parseFloat(m[2].replace(",", "."));
+    if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
+    setStation(lat, lng);
+    globe.pointOfView({ lat, lng, altitude: 1.5 }, 800);
+  }
+});
+
+document.addEventListener("change", async (ev) => {
+  const id = ev.target.id;
+  if (id === "measure-toggle") {
+    measureMode = ev.target.checked;
+    document.getElementById("measure-box").classList.toggle("hidden", !measureMode);
+    if (measureMode) renderMeasure();
+    else clearMeasure();
+    return;
+  }
+  if (id === "plates-toggle") {
+    showPlates = ev.target.checked;
+    if (showPlates) await loadPlateBoundaries();
+    refreshPaths();
+  } else if (id === "sites-toggle") {
+    showSites = ev.target.checked;
+    if (showSites) await loadLaunchSites();
+    globe.htmlElementsData(visibleSats());
+  } else if (id === "plate-frame") {
+    plateFrame = ev.target.value;
+    renderStationBox();
+  }
+});
+
+document.addEventListener("input", (ev) => {
+  if (ev.target.id !== "data-filter") return;
+  dataFilter = ev.target.value;
+  renderDataTable();
+});
+
+document.addEventListener("keydown", (ev) => {
+  if (ev.target.tagName === "INPUT") return;
+  const win = document.getElementById("data-window");
+  if (!win) return;
+  if (ev.key === "d" || ev.key === "D") {
+    win.classList.contains("hidden") ? openDataWindow() : closeDataWindow();
+  }
+  if (ev.key === "Escape") closeDataWindow();
+});

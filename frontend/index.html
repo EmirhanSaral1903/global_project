@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Globe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="globe"></div>
+
+  <header class="hud-title">
+    <span class="hud-dot"></span>
+    <h1>ADMIN-0 / GLOBE VIEWER</h1>
+    <span id="status" class="hud-status">loading boundaries…</span>
+  </header>
+
+  <button id="data-btn" class="data-btn" title="Veri penceresi (D)">Veriler</button>
+
+  <div class="search-box">
+    <input id="country-search" type="text" placeholder="Ülke ara…" autocomplete="off" spellcheck="false" />
+    <div id="search-results" class="search-results hidden"></div>
+  </div>
+
+  <div class="layer-box">
+    <p class="layer-title">Katmanlar</p>
+    <div class="layer-group">
+      <label><input type="radio" name="choropleth" value="none" checked /> Yok</label>
+      <label><input type="radio" name="choropleth" value="density" /> Nüfus yoğunluğu</label>
+      <label><input type="radio" name="choropleth" value="gdp" /> GSYH</label>
+      <label><input type="radio" name="choropleth" value="military" /> Askeri harcama</label>
+    </div>
+    <p id="layer-status" class="layer-status"></p>
+    <label class="layer-check"><input type="checkbox" id="plates-toggle" /><span>Tektonik levha sınırları</span></label>
+    <label class="layer-check no-border"><input type="checkbox" id="sites-toggle" /><span>Fırlatma sahaları</span></label>
+    <label class="layer-check no-border"><input type="checkbox" id="measure-toggle" /><span>Ölçüm aracı</span></label>
+    <div id="choropleth-legend" class="choropleth-legend hidden">
+      <div class="legend-gradient"></div>
+      <div class="legend-labels"><span id="legend-min"></span><span id="legend-max"></span></div>
+    </div>
+  </div>
+
+  <div id="time-control" class="time-control">
+    <span id="sim-clock" class="sim-clock"></span>
+    <div class="time-buttons">
+      <button class="time-btn active" data-scale="1">1×</button>
+      <button class="time-btn" data-scale="60">60×</button>
+      <button class="time-btn" data-scale="600">600×</button>
+      <button id="time-reset" class="time-btn time-reset">Şimdi</button>
+    </div>
+  </div>
+
+  <div id="sat-legend" class="sat-legend hidden">
+    <p class="sat-legend-title">Canlı Uydular</p>
+    <ul id="sat-legend-list"></ul>
+    <div id="constellation-toggles" class="constellation-toggles"></div>
+    <div id="eo-toggles" class="constellation-toggles"></div>
+    <div class="display-box">
+      <p class="sat-legend-title">Görünüm</p>
+      <label class="sat-legend-gnss"><input type="checkbox" id="toggle-tracks" checked /><span>Yer izleri</span></label>
+      <label class="sat-legend-gnss"><input type="checkbox" id="toggle-footprints" checked /><span>Kapsama daireleri</span></label>
+      <label class="sat-legend-gnss"><input type="checkbox" id="toggle-terminator" checked /><span>Gündüz/gece sınırı</span></label>
+      <button id="hide-all-sats" class="coverage-reset">Tümünü kapat</button>
+    </div>
+
+    <div class="coverage-box">
+      <label class="sat-legend-gnss">
+        <input type="checkbox" id="coverage-toggle" />
+        <span>Kapsama birikimi</span>
+      </label>
+      <p id="coverage-stat" class="coverage-stat"></p>
+      <button id="coverage-reset" class="coverage-reset">Sıfırla</button>
+    </div>
+    <p class="sat-legend-note">TLE: CelesTrak · SGP4 · Sağ tık: yer istasyonu</p>
+  </div>
+
+  <div id="measure-box" class="measure-box hidden">
+    <p class="sat-legend-title">Ölçüm (WGS84 / Vincenty)</p>
+    <div id="measure-readout"></div>
+    <div class="measure-actions">
+      <button id="measure-undo" class="coverage-reset">Son noktayı sil</button>
+      <button id="measure-clear" class="coverage-reset">Temizle</button>
+    </div>
+  </div>
+
+  <div id="station-box" class="station-box hidden">
+    <p class="station-title">
+      Yer istasyonu <span id="station-coords"></span>
+      <button id="station-clear" class="station-clear" title="Kaldır">×</button>
+    </p>
+    <div id="station-coord-detail" class="station-coord-detail"></div>
+    <div class="station-entry">
+      <input id="station-input" type="text" placeholder="enlem, boylam" autocomplete="off" />
+      <button id="station-set" class="coverage-reset">Kur</button>
+    </div>
+    <label class="mask-row">
+      <span>Elevation maskesi: <b id="mask-value">10°</b></span>
+      <input type="range" id="mask-slider" min="0" max="30" step="1" value="10" />
+    </label>
+    <div id="plate-info" class="plate-info"></div>
+    <div id="dop-row" class="dop-row"></div>
+    <div id="sky-plot" class="sky-plot"></div>
+    <div id="station-list" class="station-list"></div>
+  </div>
+
+  <aside id="panel" class="panel hidden" aria-live="polite">
+    <div class="panel-accent"></div>
+    <button id="panel-close" class="panel-close" aria-label="Paneli kapat">×</button>
+    <div id="panel-body">
+      <div class="panel-flag-wrap">
+        <img id="panel-flag" alt="" />
+      </div>
+      <p class="panel-eyebrow" id="panel-region"></p>
+      <h2 id="panel-name"></h2>
+      <p class="panel-official" id="panel-official"></p>
+      <div id="panel-tabs" class="panel-tabs"></div>
+      <div id="panel-tab-content"></div>
+    </div>
+    <div id="sat-body" class="hidden">
+      <p class="panel-eyebrow" id="sat-group"></p>
+      <h2 id="sat-name"></h2>
+      <dl class="panel-grid" id="sat-grid"></dl>
+      <button id="sat-track" class="track-btn">Kamerayla takip et</button>
+      <div class="panel-borders">
+        <dt id="passes-title">Geçişler (24 sa)</dt>
+        <dd id="sat-passes"></dd>
+      </div>
+    </div>
+    <div id="panel-error" class="panel-error hidden"></div>
+  </aside>
+
+  <div id="data-window" class="data-window hidden">
+    <div class="data-head">
+      <div class="data-tabs">
+        <button class="data-tab active" data-view="countries">Ülkeler</button>
+        <button class="data-tab" data-view="satellites">Uydular</button>
+        <button class="data-tab" data-view="sites">Fırlatma sahaları</button>
+      </div>
+      <input id="data-filter" type="text" placeholder="Filtrele…" autocomplete="off" />
+      <span id="data-count" class="data-count"></span>
+      <button id="data-csv" class="data-action">CSV indir</button>
+      <button id="data-close" class="data-action">Kapat</button>
+    </div>
+    <div id="data-summary" class="data-summary hidden"></div>
+    <div class="data-body">
+      <table id="data-table"><thead></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <script src="vendor/globe.gl.min.js"></script>
+  <script src="vendor/satellite.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
