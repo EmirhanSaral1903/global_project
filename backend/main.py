@@ -277,6 +277,33 @@ def country_series(iso_code: str) -> dict:
     return data
 
 
+@app.get("/api/gapminder")
+def gapminder() -> dict:
+    """Balon grafigi icin tum ulkelerin kisi basi GSYH (PPP), yasam beklentisi
+    ve nufus serileri. Seriler [[yil, deger], ...] bicimindedir."""
+    series = load_json(SERIES_FILE, required=False)
+    countries = load_json(COUNTRIES_FILE, required=True)
+    extra = load_json(EXTRA_FILE, required=False)
+    rows, years = [], set()
+    for code, s in series.items():
+        if not (s.get("gdp_pc_ppp") and s.get("life_expectancy") and s.get("population")):
+            continue
+        c = countries.get(code, {})
+        row = {
+            "code": code,
+            "name": extra.get(code, {}).get("overrides", {}).get("name_tr") or c.get("name", code),
+            "region": REGION_OVERRIDES.get(code, c.get("region", "")),
+            "gdp": s["gdp_pc_ppp"],
+            "life": s["life_expectancy"],
+            "pop": s["population"],
+        }
+        years.update(y for y, _ in row["gdp"])
+        rows.append(row)
+    if not rows:
+        raise HTTPException(503, "Gapminder serileri yok — `py seed_extra.py` calistir.")
+    return {"min_year": min(years), "max_year": max(years), "countries": rows}
+
+
 def _point_in_ring(lat: float, lng: float, ring: list) -> bool:
     inside = False
     n = len(ring)

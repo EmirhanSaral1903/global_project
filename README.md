@@ -45,6 +45,7 @@ Backend **FastAPI**, frontend ise build adımı gerektirmeyen saf JavaScript + [
 - **Filtreler:** bölge ve sayısal koşullar (örn. nüfus ≥ 10 mn, yaşam beklentisi ≤ 80); `10 mn`, `1,5 mr`, `2.500` gibi Türkçe yazımlar
 - **Sütun seçimi** (tarayıcıda hatırlanır), her sütun başlığından tek tıkla haritada gösterme
 - Her değerin yılı ipucu olarak gösterilir; en güncel yıldan 3+ yıl eski değerler soluk renkte
+- **Gelir & yaşam grafiği (Gapminder tarzı):** kişi başı GSYH (PPP, sabit 2021 $, logaritmik) – yaşam beklentisi, balon alanı nüfus, renk bölge. 1990'dan bugüne oynatma ve yıl kaydırıcısı, ülkelerin yıllar içindeki izi, bölge filtresi, aramayla vurgulama
 - **Deprem istatistikleri:** büyüklük ve derinlik dağılımı, **Gutenberg–Richter** grafiği ve b değeri (Aki en büyük olabilirlik kestirimi)
 - Kısayol: `D` aç/kapat, `Esc` kapat
 
@@ -116,6 +117,7 @@ frontend/
 | `GET /api/countries` | Ülke listesi |
 | `GET /api/countries/{iso3}` | Ülke detayı |
 | `GET /api/series/{iso3}` | Zaman serileri |
+| `GET /api/gapminder` | Tüm ülkeler için kişi başı GSYH (PPP), yaşam beklentisi ve nüfus serileri |
 | `GET /api/table` | Ülke tablosu: tüm sayısal göstergeler ve her birinin yılı |
 | `GET /api/satellites` | TLE listesi |
 | `GET /api/space-stats` | Uzay istatistikleri ve fırlatma sahaları |

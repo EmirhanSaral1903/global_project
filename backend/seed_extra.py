@@ -44,6 +44,10 @@ SERIES_INDICATORS = {
     "NY.GDP.MKTP.CD": "gdp",
     "FP.CPI.TOTL.ZG": "inflation",
     "MS.MIL.XPND.CD": "military",
+    "SP.DYN.LE00.IN": "life_expectancy",
+    # Satin alma gucu paritesine gore, sabit 2021 uluslararasi $: yillar ve
+    # ulkeler arasi karsilastirilabilir (Gapminder grafigi icin). 1990'dan itibaren.
+    "NY.GDP.PCAP.PP.KD": "gdp_pc_ppp",
 }
 SERIES_RANGE = "1985:2035"
 

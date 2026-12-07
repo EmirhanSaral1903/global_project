@@ -2705,6 +2705,15 @@ const DATA_COLUMNS = {
     { key: "lng", label: "Boylam", type: "num2" },
     { key: "tsunamiText", label: "Tsunami", type: "text" },
   ],
+  // Gelir & yasam grafigi: CSV, gosterilen yilin verisini indirir
+  gapminder: [
+    { key: "name", label: "Ülke", type: "text" },
+    { key: "region", label: "Bölge", type: "text" },
+    { key: "year", label: "Yıl", type: "int" },
+    { key: "gdp", label: "Kişi başı GSYH (PPP, 2021 $)", type: "int" },
+    { key: "life", label: "Yaşam beklentisi (yıl)", type: "num1" },
+    { key: "pop", label: "Nüfus", type: "int" },
+  ],
 };
 
 const DATA_DEFAULT_SORT = {
@@ -2712,6 +2721,7 @@ const DATA_DEFAULT_SORT = {
   satellites: { key: "name", dir: 1 },
   sites: { key: "count", dir: -1 },
   quakes: { key: "time", dir: -1 },
+  gapminder: { key: "name", dir: 1 },
 };
 
 let spaceStats = null;
@@ -3145,6 +3155,388 @@ function renderQuakeSummary(box) {
     `</div><div class="gr-wrap"><span class="stat-label">log N(≥M) – M</span>${grPlotSvg(gr)}</div></div>`;
 }
 
+// ---- Gelir & yasam (Gapminder tarzi balon grafik) ----
+// X: kisi basi GSYH (PPP, sabit 2021 $, log), Y: yasam beklentisi, boyut: nufus,
+// renk: bolge. Yillar arasi degerler dogrusal (GSYH icin log) enterpolasyonla
+// hesaplanir; boylece oynatma akici olur.
+const GAP_REGION_COLORS = {
+  Afrika: "#3bc9db",
+  Amerikalar: "#69db7c",
+  Asya: "#ff6b6b",
+  Avrupa: "#ffd43b",
+  Okyanusya: "#b197fc",
+};
+const GAP_X_TICKS = [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
+// Veri uclari: Mozambik 1992 (~510 $), Makao 2013 (~175.000 $), Ruanda 1994 (12 yil)
+const GAP_X_RANGE = [400, 200000];
+const GAP_Y_RANGE = [10, 90];
+const GAP_YEARS_PER_SEC = 2;
+
+const gap = {
+  data: null,
+  loading: null,
+  year: null,
+  playing: false,
+  raf: null,
+  lastFrame: 0,
+  pinned: new Set(),
+  hiddenRegions: new Set(),
+  built: false,
+  els: new Map(),
+};
+
+function ensureGapminder() {
+  if (gap.data) return Promise.resolve();
+  gap.loading ??= (async () => {
+    try {
+      const res = await fetch(`${API_BASE}/gapminder`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const d = await res.json();
+      for (const c of d.countries) {
+        c.region = REGION_TR[c.region] || c.region;
+        c.name = TR_NAMES[c.code] || c.name;
+      }
+      gap.data = d;
+      // Yasam beklentisi GSYH'den bir yil once biter; bos yillara oynatilmasin
+      gap.lastYear = gapDefaultYear(d);
+      gap.year = gap.lastYear;
+    } catch (err) {
+      gap.error = err.message;
+      gap.loading = null;
+    }
+  })();
+  return gap.loading;
+}
+
+// Varsayilan yil: en az 150 ulkenin uc degeri de bulunan en son yil
+function gapDefaultYear(d) {
+  for (let y = d.max_year; y >= d.min_year; y--) {
+    let n = 0;
+    for (const c of d.countries) {
+      if (gapValue(c.gdp, y, true) != null && gapValue(c.life, y) != null && gapValue(c.pop, y) != null) n++;
+    }
+    if (n >= 150) return y;
+  }
+  return d.max_year;
+}
+
+// Seri [[yil, deger]...] icinde t (kesirli olabilir) icin enterpolasyon.
+// Serinin disinda kalan yillar icin null (balon gizlenir); 8 yildan uzun
+// bosluklar uydurulmaz.
+function gapValue(series, t, logInterp = false) {
+  if (!series || !series.length) return null;
+  if (t < series[0][0] || t > series[series.length - 1][0]) return null;
+  for (let i = 0; i < series.length; i++) {
+    const [y, v] = series[i];
+    if (y === t) return v;
+    if (y > t) {
+      const [y0, v0] = series[i - 1];
+      if (y - y0 > 8) return null;
+      const f = (t - y0) / (y - y0);
+      if (logInterp && v0 > 0 && v > 0) return Math.exp(Math.log(v0) + f * (Math.log(v) - Math.log(v0)));
+      return v0 + f * (v - v0);
+    }
+  }
+  return null;
+}
+
+function gapRows(t) {
+  if (!gap.data) return [];
+  const out = [];
+  for (const c of gap.data.countries) {
+    const gdp = gapValue(c.gdp, t, true);
+    const life = gapValue(c.life, t);
+    const pop = gapValue(c.pop, t, true);
+    if (gdp == null || life == null || pop == null) continue;
+    out.push({ code: c.code, name: c.name, region: c.region, year: Math.round(t), gdp, life, pop });
+  }
+  return out;
+}
+
+function gapScales(w, h) {
+  const m = { l: 58, r: 16, t: 14, b: 40 };
+  const [x0, x1] = GAP_X_RANGE.map(Math.log);
+  const [y0, y1] = GAP_Y_RANGE;
+  return {
+    m,
+    x: (v) => m.l + ((Math.log(Math.max(v, GAP_X_RANGE[0])) - x0) / (x1 - x0)) * (w - m.l - m.r),
+    y: (v) => m.t + (1 - (v - y0) / (y1 - y0)) * (h - m.t - m.b),
+    // Alan nufusla orantili; en buyuk ulke (~1,4 mr) yaklasik 42 px yaricap
+    r: (p) => Math.max(2, Math.sqrt(p / 1.45e9) * 42),
+  };
+}
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function buildGapChart() {
+  const box = document.getElementById("gap-chart");
+  box.innerHTML = "";
+  gap.els = new Map();
+
+  const controls = document.createElement("div");
+  controls.className = "gap-controls";
+  const play = document.createElement("button");
+  play.id = "gap-play";
+  play.className = "data-action";
+  play.addEventListener("click", () => (gap.playing ? gapPause() : gapPlay()));
+  const slider = document.createElement("input");
+  slider.type = "range";
+  slider.id = "gap-slider";
+  slider.min = gap.data.min_year;
+  slider.max = gap.lastYear;
+  slider.step = 1;
+  slider.addEventListener("input", () => {
+    gapPause();
+    gap.year = Number(slider.value);
+    renderGapFrame();
+  });
+  const legend = document.createElement("div");
+  legend.className = "gap-legend";
+  for (const [region, color] of Object.entries(GAP_REGION_COLORS)) {
+    const b = document.createElement("button");
+    b.className = "gap-legend-item";
+    b.dataset.region = region;
+    b.innerHTML = `<i style="background:${color}"></i>`;
+    b.appendChild(document.createTextNode(region));
+    b.title = "Bölgeyi göster / gizle";
+    b.addEventListener("click", () => {
+      if (gap.hiddenRegions.has(region)) gap.hiddenRegions.delete(region);
+      else gap.hiddenRegions.add(region);
+      b.classList.toggle("off", gap.hiddenRegions.has(region));
+      renderGapFrame();
+    });
+    legend.appendChild(b);
+  }
+  const clear = document.createElement("button");
+  clear.className = "data-action";
+  clear.textContent = "İzleri temizle";
+  clear.addEventListener("click", () => {
+    gap.pinned.clear();
+    renderGapFrame();
+  });
+  controls.append(play, slider, legend, clear);
+
+  const svg = svgEl("svg", { id: "gap-svg", class: "gap-svg" });
+  const tip = document.createElement("div");
+  tip.className = "gap-tip hidden";
+  tip.id = "gap-tip";
+  const hint = document.createElement("p");
+  hint.className = "gap-hint";
+  hint.textContent =
+    "Tıkla: ülkenin yıllar içindeki izini göster · Çift tıkla: ülke paneli · " +
+    "Kişi başı GSYH satın alma gücü paritesine göre, sabit 2021 doları (World Bank). Balon alanı nüfusla orantılı.";
+  box.append(controls, svg, tip, hint);
+  gap.built = true;
+  new ResizeObserver(() => gap.built && layoutGapAxes()).observe(svg);
+  layoutGapAxes();
+}
+
+// Eksenler ve sabit katmanlar (boyut degisince yeniden kurulur)
+function layoutGapAxes() {
+  const svg = document.getElementById("gap-svg");
+  if (!svg) return;
+  const w = svg.clientWidth || 800;
+  const h = svg.clientHeight || 450;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.innerHTML = "";
+  gap.els = new Map();
+  const sc = gapScales(w, h);
+  gap.size = { w, h, sc };
+
+  const axes = svgEl("g", { class: "gap-axes" });
+  for (const v of GAP_X_TICKS) {
+    const x = sc.x(v);
+    axes.appendChild(svgEl("line", { x1: x, x2: x, y1: sc.m.t, y2: h - sc.m.b, class: "gap-grid" }));
+    const t = svgEl("text", { x, y: h - sc.m.b + 14, class: "gap-tick", "text-anchor": "middle" });
+    t.textContent = `${v.toLocaleString("tr-TR")} $`;
+    axes.appendChild(t);
+  }
+  for (let v = 10; v <= 90; v += 10) {
+    const y = sc.y(v);
+    axes.appendChild(svgEl("line", { x1: sc.m.l, x2: w - sc.m.r, y1: y, y2: y, class: "gap-grid" }));
+    const t = svgEl("text", { x: sc.m.l - 6, y: y + 3, class: "gap-tick", "text-anchor": "end" });
+    t.textContent = v;
+    axes.appendChild(t);
+  }
+  const xl = svgEl("text", { x: (sc.m.l + w - sc.m.r) / 2, y: h - 6, class: "gap-axis-label", "text-anchor": "middle" });
+  xl.textContent = "Kişi başı GSYH (PPP, sabit 2021 $, logaritmik)";
+  const yl = svgEl("text", {
+    x: -(sc.m.t + h - sc.m.b) / 2, y: 14, class: "gap-axis-label",
+    "text-anchor": "middle", transform: "rotate(-90)",
+  });
+  yl.textContent = "Yaşam beklentisi (yıl)";
+  const yearBg = svgEl("text", {
+    id: "gap-year-bg", x: w - sc.m.r - 10, y: h - sc.m.b - 14,
+    class: "gap-year-bg", "text-anchor": "end",
+  });
+  axes.append(xl, yl, yearBg);
+  svg.appendChild(axes);
+  svg.appendChild(svgEl("g", { id: "gap-trails" }));
+  svg.appendChild(svgEl("g", { id: "gap-bubbles" }));
+  svg.appendChild(svgEl("g", { id: "gap-labels" }));
+  renderGapFrame();
+}
+
+function gapBubble(c) {
+  let el = gap.els.get(c.code);
+  if (el) return el;
+  el = svgEl("circle", { class: "gap-bubble" });
+  el.style.fill = GAP_REGION_COLORS[c.region] || "#adb5bd";
+  el.addEventListener("mouseenter", (ev) => showGapTip(c.code, ev));
+  el.addEventListener("mousemove", (ev) => moveGapTip(ev));
+  el.addEventListener("mouseleave", () => document.getElementById("gap-tip").classList.add("hidden"));
+  el.addEventListener("click", () => {
+    if (gap.pinned.has(c.code)) gap.pinned.delete(c.code);
+    else gap.pinned.add(c.code);
+    renderGapFrame();
+  });
+  el.addEventListener("dblclick", () => {
+    closeDataWindow();
+    showCountry(c.code);
+  });
+  document.getElementById("gap-bubbles").appendChild(el);
+  gap.els.set(c.code, el);
+  return el;
+}
+
+function gapHighlightQuery() {
+  return dataFilter.trim().toLocaleLowerCase("tr");
+}
+
+function renderGapFrame() {
+  if (!gap.size || !gap.data) return;
+  const { sc } = gap.size;
+  const t = gap.year;
+  const rows = gapRows(t).filter((r) => !gap.hiddenRegions.has(r.region));
+  const visible = new Set(rows.map((r) => r.code));
+  const q = gapHighlightQuery();
+  const matches = (r) => q && r.name.toLocaleLowerCase("tr").includes(q);
+
+  // Buyuk balonlar arkada kalsin
+  rows.sort((a, b) => b.pop - a.pop);
+  const bubbles = document.getElementById("gap-bubbles");
+  for (const r of rows) {
+    const el = gapBubble(r);
+    el.setAttribute("cx", sc.x(r.gdp).toFixed(1));
+    el.setAttribute("cy", sc.y(r.life).toFixed(1));
+    el.setAttribute("r", sc.r(r.pop).toFixed(1));
+    el.style.display = "";
+    const focus = gap.pinned.has(r.code) || matches(r);
+    el.classList.toggle("focus", focus);
+    el.classList.toggle("dim", (q || gap.pinned.size > 0) && !focus);
+    bubbles.appendChild(el); // siralamayi uygula
+  }
+  for (const [code, el] of gap.els) if (!visible.has(code)) el.style.display = "none";
+
+  // Etiketler: sabitlenenler + aramayla eslesenler + en kalabalik 8 ulke
+  const labels = document.getElementById("gap-labels");
+  labels.innerHTML = "";
+  const labeled = new Set(rows.slice(0, 8).map((r) => r.code));
+  for (const r of rows) {
+    if (!labeled.has(r.code) && !gap.pinned.has(r.code) && !matches(r)) continue;
+    const tx = svgEl("text", {
+      x: (sc.x(r.gdp) + sc.r(r.pop) + 3).toFixed(1),
+      y: (sc.y(r.life) + 3).toFixed(1),
+      class: "gap-label" + (gap.pinned.has(r.code) || matches(r) ? " strong" : ""),
+    });
+    tx.textContent = r.name;
+    labels.appendChild(tx);
+  }
+
+  // Izler: sabitlenen ulkelerin baslangictan bu yila kadar yolu
+  const trails = document.getElementById("gap-trails");
+  trails.innerHTML = "";
+  for (const code of gap.pinned) {
+    const c = gap.data.countries.find((x) => x.code === code);
+    if (!c || gap.hiddenRegions.has(c.region)) continue;
+    const pts = [];
+    for (let y = gap.data.min_year; y <= Math.floor(t); y++) {
+      const g = gapValue(c.gdp, y, true);
+      const l = gapValue(c.life, y);
+      if (g != null && l != null) pts.push(`${sc.x(g).toFixed(1)},${sc.y(l).toFixed(1)}`);
+    }
+    if (pts.length < 2) continue;
+    trails.appendChild(
+      svgEl("polyline", {
+        points: pts.join(" "),
+        class: "gap-trail",
+        stroke: GAP_REGION_COLORS[c.region] || "#adb5bd",
+      })
+    );
+  }
+
+  const yr = Math.floor(t);
+  document.getElementById("gap-year-bg").textContent = yr;
+  const slider = document.getElementById("gap-slider");
+  if (slider && Number(slider.value) !== yr) slider.value = yr;
+  const play = document.getElementById("gap-play");
+  if (play) play.textContent = gap.playing ? "❚❚ Durdur" : "▶ Oynat";
+  document.getElementById("data-count").textContent =
+    `${yr} · ${rows.length} ülke · ${gap.data.min_year}–${gap.lastYear}`;
+}
+
+function showGapTip(code, ev) {
+  const r = gapRows(gap.year).find((x) => x.code === code);
+  if (!r) return;
+  const tip = document.getElementById("gap-tip");
+  tip.innerHTML = "";
+  const title = document.createElement("b");
+  title.textContent = `${r.name} · ${Math.floor(gap.year)}`;
+  const body = document.createElement("div");
+  body.textContent =
+    `Kişi başı GSYH ${fmtNum(r.gdp, 0)} $ · Yaşam ${fmtNum(r.life, 1)} yıl · Nüfus ${fmtCompactCount(r.pop)}`;
+  tip.append(title, body);
+  tip.classList.remove("hidden");
+  moveGapTip(ev);
+}
+
+function moveGapTip(ev) {
+  const tip = document.getElementById("gap-tip");
+  const box = document.getElementById("gap-chart").getBoundingClientRect();
+  tip.style.left = `${ev.clientX - box.left + 14}px`;
+  tip.style.top = `${ev.clientY - box.top + 10}px`;
+}
+
+function gapPlay() {
+  if (!gap.data) return;
+  if (gap.year >= gap.lastYear) gap.year = gap.data.min_year;
+  gap.playing = true;
+  gap.lastFrame = performance.now();
+  const step = (now) => {
+    if (!gap.playing) return;
+    gap.year = Math.min(gap.lastYear, gap.year + ((now - gap.lastFrame) / 1000) * GAP_YEARS_PER_SEC);
+    gap.lastFrame = now;
+    if (gap.year >= gap.lastYear) gap.playing = false;
+    renderGapFrame();
+    if (gap.playing) gap.raf = requestAnimationFrame(step);
+  };
+  gap.raf = requestAnimationFrame(step);
+  renderGapFrame();
+}
+
+function gapPause() {
+  gap.playing = false;
+  if (gap.raf) cancelAnimationFrame(gap.raf);
+  gap.raf = null;
+  if (gap.data) gap.year = Math.round(gap.year);
+}
+
+async function renderGapminderView() {
+  await ensureGapminder();
+  const box = document.getElementById("gap-chart");
+  if (!gap.data) {
+    box.textContent = `Grafik verisi alınamadı (${gap.error || "bilinmeyen hata"}).`;
+    return;
+  }
+  if (!gap.built) buildGapChart();
+  else renderGapFrame();
+}
+
 // ---- Tablo ----
 function quakeTableRows() {
   return quakes.map((q) => ({ ...q, tsunamiText: q.tsunami ? "uyarı" : "" }));
@@ -3154,6 +3546,7 @@ function baseRows() {
   if (dataView === "countries") return countryTable || [];
   if (dataView === "sites") return (spaceStats && spaceStats.sites) || [];
   if (dataView === "quakes") return quakeTableRows();
+  if (dataView === "gapminder") return gap.data ? gapRows(Math.round(gap.year)) : [];
   return satTableRows();
 }
 
@@ -3192,6 +3585,17 @@ function currentRows() {
 }
 
 function renderDataTable() {
+  const isGap = dataView === "gapminder";
+  document.getElementById("data-table").classList.toggle("hidden", isGap);
+  document.getElementById("gap-chart").classList.toggle("hidden", !isGap);
+  document.getElementById("data-tools-btn").classList.toggle("hidden", isGap);
+  if (isGap) {
+    document.getElementById("data-tools").classList.add("hidden");
+    document.getElementById("data-summary").classList.add("hidden");
+    renderGapminderView();
+    return;
+  }
+  gapPause();
   const cols = visibleColumns();
   let rows, total;
   try {
@@ -3325,6 +3729,7 @@ function downloadCsv() {
     satellites: "uydular",
     sites: "firlatma-sahalari",
     quakes: "depremler",
+    gapminder: `gelir-yasam-${Math.round(gap.year || 0)}`,
   };
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -3338,6 +3743,7 @@ async function ensureViewData() {
   if (dataView === "sites") await ensureSpaceStats();
   if (dataView === "quakes" && !quakeFeedLoaded)
     await loadQuakes(document.getElementById("quake-feed").value);
+  if (dataView === "gapminder") await ensureGapminder();
 }
 
 async function openDataWindow() {
@@ -3353,6 +3759,7 @@ async function openDataWindow() {
 }
 
 function closeDataWindow() {
+  gapPause();
   document.getElementById("data-window").classList.add("hidden");
 }
 

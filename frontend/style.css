@@ -1442,3 +1442,166 @@ body:has(#panel:not(.hidden)) .station-box {
 .rank-foot b {
   color: var(--accent);
 }
+
+/* ---- Gelir & yasam (balon grafik) ---- */
+#data-table.hidden {
+  display: none;
+}
+
+.gap-chart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px 14px;
+  box-sizing: border-box;
+}
+
+.gap-chart.hidden {
+  display: none;
+}
+
+.gap-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#gap-play {
+  min-width: 96px;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+#gap-slider {
+  flex: 1;
+  min-width: 200px;
+  accent-color: var(--accent);
+}
+
+.gap-legend {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.gap-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+
+.gap-legend-item i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.gap-legend-item.off {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+
+.gap-svg {
+  flex: 1;
+  width: 100%;
+  min-height: 300px;
+  margin-top: 8px;
+}
+
+.gap-grid {
+  stroke: var(--line);
+  stroke-width: 0.6;
+}
+
+.gap-tick {
+  font-family: var(--mono);
+  font-size: 10px;
+  fill: var(--text-dim);
+}
+
+.gap-axis-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  fill: var(--text-dim);
+}
+
+.gap-year-bg {
+  font-family: var(--mono);
+  font-size: 96px;
+  font-weight: 700;
+  fill: rgba(140, 175, 230, 0.12);
+  pointer-events: none;
+}
+
+.gap-bubble {
+  fill-opacity: 0.75;
+  stroke: rgba(5, 8, 16, 0.8);
+  stroke-width: 0.8;
+  cursor: pointer;
+}
+
+.gap-bubble:hover,
+.gap-bubble.focus {
+  fill-opacity: 1;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.gap-bubble.dim {
+  fill-opacity: 0.18;
+}
+
+.gap-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  fill: var(--text-dim);
+  pointer-events: none;
+}
+
+.gap-label.strong {
+  fill: var(--text);
+  font-weight: 700;
+}
+
+.gap-trail {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-opacity: 0.8;
+}
+
+.gap-tip {
+  position: absolute;
+  pointer-events: none;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--panel-bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 5px 8px;
+  z-index: 2;
+}
+
+.gap-tip.hidden {
+  display: none;
+}
+
+.gap-hint {
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+#data-tools-btn.hidden {
+  display: none;
+}
