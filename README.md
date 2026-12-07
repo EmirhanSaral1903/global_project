@@ -30,9 +30,11 @@ Backend **FastAPI**, frontend ise build adımı gerektirmeyen saf JavaScript + [
 - Sağ tıkla ya da koordinat girerek istasyon kurma
 - 24 saatlik geçiş tahmini, elevation maskesi, **sky plot**
 - GNSS için **DOP** (GDOP/PDOP/HDOP/VDOP) hesabı
+- **ISS'i çıplak gözle görme:** 5 günlük görünür geçişler. Uydu güneş ışığında, gözlemci karanlıktayken; yön, en yüksek açı, süre ve gölgeden çıkış/giriş bilgisiyle
 - Koordinatların UTM ve MGRS karşılıkları
 
 ### 🌋 Yer bilimi ve ölçüm
+- **Canlı depremler (USGS):** son 24 saat, 7 gün veya 30 gün; büyüklüğe göre boyut, derinliğe göre renk, son 24 saatteki M4.5+ depremler için halka animasyonu
 - Tektonik levha sınırları (PB2002) ve seçilen noktada **NNR-MORVEL56** Euler kutbuyla levha hızı
 - Fırlatma sahaları
 - WGS84 elipsoidi üzerinde **Vincenty** mesafe ve alan ölçümü
@@ -129,6 +131,7 @@ Etkileşimli dokümantasyon: <http://localhost:8000/docs>
 | TLE ve uydu kataloğu (SATCAT) | [CelesTrak](https://celestrak.org/) | Kaynağın koşulları |
 | Tektonik levhalar | Bird, P. (2003), *An updated digital model of plate boundaries* (PB2002) | Atıfla serbest |
 | Levha dönme kutupları | Argus, Gordon & DeMets (2011), NNR-MORVEL56 | Akademik atıf |
+| Depremler | [USGS Earthquake Hazards Program](https://earthquake.usgs.gov/earthquakes/feed/) | Kamu malı |
 | Dünya dokusu | NASA Blue Marble | Kamu malı |
 | 3D küre | [globe.gl](https://github.com/vasturiano/globe.gl) | MIT |
 | Yörünge yayılımı | [satellite.js](https://github.com/shashwatak/satellite-js) | MIT |

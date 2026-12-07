@@ -1113,3 +1113,93 @@ body:has(#panel:not(.hidden)) .station-box {
 #station-input:focus {
   border-color: var(--accent);
 }
+
+/* ---- Deprem katmani ---- */
+.quake-options {
+  margin: 4px 0 2px 20px;
+}
+
+.quake-options select {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 2px 4px;
+}
+
+.quake-legend {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 9px;
+  color: var(--text-dim);
+}
+
+.quake-legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 3px;
+}
+
+.quake-tooltip {
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+.quake-hint {
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+/* ---- ISS gorunur gecisleri ---- */
+.station-box {
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.iss-visible {
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.iss-visible summary {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.vis-pass {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 2px;
+  text-align: left;
+}
+
+.vis-pass .vis-meta {
+  grid-column: 1 / -1;
+  color: var(--text-dim);
+}
+
+.vis-path {
+  color: var(--text-dim);
+}
+
+.q-great {
+  color: #69db7c;
+}
+
+.q-good {
+  color: var(--accent);
+}
+
+.q-low {
+  color: var(--text-dim);
+}

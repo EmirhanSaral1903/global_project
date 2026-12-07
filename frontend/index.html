@@ -33,6 +33,20 @@
     <p id="layer-status" class="layer-status"></p>
     <label class="layer-check"><input type="checkbox" id="plates-toggle" /><span>Tektonik levha sınırları</span></label>
     <label class="layer-check no-border"><input type="checkbox" id="sites-toggle" /><span>Fırlatma sahaları</span></label>
+    <label class="layer-check no-border"><input type="checkbox" id="quakes-toggle" /><span>Depremler (USGS)</span></label>
+    <div id="quake-options" class="quake-options hidden">
+      <select id="quake-feed" aria-label="Deprem veri aralığı">
+        <option value="2.5_day">Son 24 saat · M2.5+</option>
+        <option value="2.5_week" selected>Son 7 gün · M2.5+</option>
+        <option value="4.5_month">Son 30 gün · M4.5+</option>
+        <option value="significant_month">Son 30 gün · önemli</option>
+      </select>
+      <div class="quake-legend">
+        <span><i style="background:#ff4d4d"></i>&lt;70 km</span>
+        <span><i style="background:#ffb020"></i>70–300</span>
+        <span><i style="background:#4dabf7"></i>&gt;300</span>
+      </div>
+    </div>
     <label class="layer-check no-border"><input type="checkbox" id="measure-toggle" /><span>Ölçüm aracı</span></label>
     <div id="choropleth-legend" class="choropleth-legend hidden">
       <div class="legend-gradient"></div>
@@ -100,6 +114,10 @@
     <div id="plate-info" class="plate-info"></div>
     <div id="dop-row" class="dop-row"></div>
     <div id="sky-plot" class="sky-plot"></div>
+    <details id="iss-visible" class="iss-visible" open>
+      <summary>🔭 ISS'i çıplak gözle gör (5 gün)</summary>
+      <div id="iss-visible-list"></div>
+    </details>
     <div id="station-list" class="station-list"></div>
   </div>
 

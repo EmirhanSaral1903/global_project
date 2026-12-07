@@ -363,6 +363,93 @@ async function loadLaunchSites() {
   }
 }
 
+// ---- Depremler (USGS canli GeoJSON; CORS acik, tarayicidan dogrudan cekilir) ----
+const USGS_FEED = (feed) =>
+  `https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/${feed}.geojson`;
+const QUAKE_RING_MAX_AGE_MS = 24 * 3600 * 1000;
+let showQuakes = false;
+let quakes = [];
+let quakeFeedLoaded = null;
+
+function quakeColor(depthKm) {
+  if (depthKm < 70) return "#ff4d4d"; // sig
+  if (depthKm < 300) return "#ffb020"; // orta
+  return "#4dabf7"; // derin
+}
+
+function fmtAgo(ms) {
+  const min = Math.round(ms / 60000);
+  if (min < 60) return `${min} dk önce`;
+  const h = Math.round(min / 60);
+  if (h < 48) return `${h} sa önce`;
+  return `${Math.round(h / 24)} gün önce`;
+}
+
+async function loadQuakes(feed) {
+  if (quakeFeedLoaded === feed) return;
+  layerStatus("Depremler yükleniyor…");
+  try {
+    const res = await fetch(USGS_FEED(feed));
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const gj = await res.json();
+    quakes = gj.features
+      .filter((f) => f.geometry && f.properties.mag != null)
+      .map((f) => {
+        const [lng, lat, depth] = f.geometry.coordinates;
+        const p = f.properties;
+        return {
+          lat,
+          lng,
+          depthKm: depth,
+          mag: p.mag,
+          place: p.place || "—",
+          time: p.time,
+          url: p.url,
+          tsunami: p.tsunami === 1,
+          color: quakeColor(depth),
+        };
+      })
+      .sort((a, b) => a.mag - b.mag); // buyukler en ustte cizilsin
+    quakeFeedLoaded = feed;
+    const biggest = quakes[quakes.length - 1];
+    layerStatus(
+      `${quakes.length} deprem` +
+        (biggest ? ` · en büyük M${biggest.mag.toFixed(1)} ${biggest.place}` : "")
+    );
+  } catch (err) {
+    quakes = [];
+    quakeFeedLoaded = null;
+    layerStatus(`Deprem verisi alınamadı: ${err.message}`);
+  }
+}
+
+function renderQuakes() {
+  const list = showQuakes ? quakes : [];
+  globe.pointsData(list);
+  // Son 24 saatteki M4.5+ depremler etrafinda yayilan halkalar
+  const now = Date.now();
+  globe.ringsData(
+    list.filter((q) => q.mag >= 4.5 && now - q.time < QUAKE_RING_MAX_AGE_MS)
+  );
+}
+
+function quakeTooltip(q) {
+  const when = new Date(q.time).toLocaleString("tr-TR", {
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  return (
+    `<div class="globe-tooltip quake-tooltip">` +
+    `<b>M${q.mag.toFixed(1)}</b> · ${esc(q.place)}<br>` +
+    `Derinlik ${fmtNum(q.depthKm, 0)} km · ${when} (${fmtAgo(Date.now() - q.time)})` +
+    (q.tsunami ? `<br>⚠ Tsunami uyarısı` : "") +
+    `<br><span class="quake-hint">tıkla: USGS sayfası</span></div>`
+  );
+}
+
 async function fetchPlateAt(lat, lng) {
   try {
     const res = await fetch(`${API_BASE}/plate?lat=${lat}&lng=${lng}`);
@@ -652,6 +739,25 @@ const globe = Globe()(document.getElementById("globe"))
   .hexSideColor((d) => d.points[0].color + "55")
   .hexBinMerge(false)
   .hexTransitionDuration(0)
+  .pointLat("lat")
+  .pointLng("lng")
+  .pointColor("color")
+  .pointAltitude((q) => 0.004 + Math.max(0, q.mag - 2) * 0.006)
+  .pointRadius((q) => 0.12 + Math.max(0, q.mag - 2) * 0.12)
+  .pointResolution(8)
+  .pointsMerge(false)
+  .pointsTransitionDuration(0)
+  .pointLabel(quakeTooltip)
+  .onPointClick((q) => {
+    if (measureMode) return addMeasurePoint(q.lat, q.lng);
+    if (q.url) window.open(q.url, "_blank", "noopener");
+  })
+  .ringLat("lat")
+  .ringLng("lng")
+  .ringColor((q) => (t) => `rgba(255, 77, 77, ${1 - t})`)
+  .ringMaxRadius((q) => q.mag * 1.2)
+  .ringPropagationSpeed(2)
+  .ringRepeatPeriod(1400)
   .pathDashLength((d) => (d.dash ? 0.012 : 1))
   .pathDashGap((d) => (d.dash ? 0.008 : 0))
   .pathTransitionDuration(0);
@@ -661,8 +767,20 @@ globe.controls().autoRotateSpeed = 0.35;
 globe.controls().minDistance = 140;
 globe.controls().maxDistance = 1600;
 
+// Sol alttaki uydu listesi, katman kutusu uzadikca (durum metni, deprem secenekleri)
+// onun altina binmesin: yuksekligini katman kutusunun alt kenarina gore ayarla.
+function fitSatLegend() {
+  const layer = document.querySelector(".layer-box");
+  const legend = document.getElementById("sat-legend");
+  if (!layer || !legend) return;
+  const free = window.innerHeight - layer.getBoundingClientRect().bottom - 10 - 16;
+  legend.style.maxHeight = `${Math.max(120, free)}px`;
+}
+new ResizeObserver(fitSatLegend).observe(document.querySelector(".layer-box"));
+
 function resize() {
   globe.width(window.innerWidth).height(window.innerHeight);
+  fitSatLegend();
 }
 window.addEventListener("resize", resize);
 resize();
@@ -1886,6 +2004,149 @@ function computePasses(sat) {
   return passes;
 }
 
+// ---- ISS gorunur gecisleri ----
+// Ciplak gozle gorunurluk: uydu ufkun >=10 derece ustunde, uydu gunes isiginda
+// ve gozlemci karanlikta (gunes ufkun 6 dereceden fazla altinda, sivil alacakaranlik).
+const ISS_NORAD = "25544";
+const VIS_MIN_EL = 10;
+const VIS_SUN_MAX_EL = -6;
+const VIS_HORIZON_DAYS = 5;
+let issVisCache = null;
+
+const COMPASS_TR = [
+  "K", "KKD", "KD", "DKD", "D", "DGD", "GD", "GGD",
+  "G", "GGB", "GB", "BGB", "B", "BKB", "KB", "KKB",
+];
+function compassTr(azDeg) {
+  return COMPASS_TR[Math.round((((azDeg % 360) + 360) % 360) / 22.5) % 16];
+}
+
+function issSat() {
+  return satData.find((s) => String(s.rec.satnum).trim() === ISS_NORAD) || null;
+}
+
+function lookAt(rec, observerGd, date) {
+  const pv = satellite.propagate(rec, date);
+  if (!pv.position) return null;
+  const ecf = satellite.eciToEcf(pv.position, satellite.gstime(date));
+  const la = satellite.ecfToLookAngles(observerGd, ecf);
+  return {
+    el: la.elevation / DEG,
+    az: la.azimuth / DEG,
+    rangeKm: la.rangeSat,
+    eci: pv.position,
+  };
+}
+
+function computeVisiblePasses(sat, observerGd, fromMs) {
+  const end = fromMs + VIS_HORIZON_DAYS * 86400000;
+  const passes = [];
+  let cur = null;
+  let prevAboveEclipsed = false;
+  let t = fromMs;
+  while (t <= end) {
+    const date = new Date(t);
+    const la = lookAt(sat.rec, observerGd, date);
+    if (!la) break;
+    let visible = false;
+    let eclipsed = false;
+    if (la.el >= VIS_MIN_EL) {
+      const sun = sunState(date);
+      const dark = sunElevationAt(observerGd, sun) < VIS_SUN_MAX_EL;
+      eclipsed = satEclipsed(la.eci, sun);
+      visible = dark && !eclipsed;
+    }
+    if (visible) {
+      if (!cur) {
+        cur = { start: t, startAz: la.az, startEl: la.el, maxEl: la.el, maxT: t, maxAz: la.az, minRange: la.rangeKm };
+        // Ufuktan dogmuyor, gokyuzunun ortasinda golgeden cikarak beliriyor
+        cur.fadesIn = prevAboveEclipsed;
+      } else if (la.el > cur.maxEl) {
+        Object.assign(cur, { maxEl: la.el, maxT: t, maxAz: la.az });
+      }
+      cur.end = t;
+      cur.endAz = la.az;
+      cur.minRange = Math.min(cur.minRange, la.rangeKm);
+    } else if (cur) {
+      // Ufka inmeden kayboluyorsa uydu Dunya'nin golgesine girmistir
+      cur.fadesOut = eclipsed && la.el >= VIS_MIN_EL;
+      passes.push(cur);
+      cur = null;
+    }
+    prevAboveEclipsed = eclipsed && la.el >= VIS_MIN_EL;
+    // Ufkun cok altindayken buyuk adim; yaklasirken 10 sn hassasiyet
+    t += la.el < -10 ? 60000 : 10000;
+  }
+  if (cur) passes.push(cur);
+  // Cok kisa (<1 dk) parlamalari ele
+  return passes.filter((p) => p.end - p.start >= 60000);
+}
+
+function passQuality(maxEl) {
+  if (maxEl >= 50) return { label: "mükemmel", cls: "q-great" };
+  if (maxEl >= 30) return { label: "iyi", cls: "q-good" };
+  return { label: "alçak", cls: "q-low" };
+}
+
+function renderIssVisible() {
+  const box = document.getElementById("iss-visible-list");
+  if (!box || !station) return;
+  const iss = issSat();
+  const key = iss
+    ? `${stationKey()}|${Math.floor(simTime / 3600000)}`
+    : "no-iss";
+  if (issVisCache && issVisCache.key === key) return; // her tick'te yeniden cizme
+  if (!iss) {
+    box.innerHTML = `<p class="pass-hint">Uydu verisi bekleniyor…</p>`;
+    issVisCache = { key };
+    return;
+  }
+  const passes = computeVisiblePasses(iss, station.observerGd, simTime);
+  issVisCache = { key, passes };
+  if (!passes.length) {
+    box.innerHTML =
+      `<p class="pass-hint">5 gün içinde görünür geçiş yok. ` +
+      `(ISS yalnızca alacakaranlıkta, güneş ışığı ona vururken görülebilir.)</p>`;
+    return;
+  }
+  box.innerHTML = "";
+  if (passes.some((p) => p.fadesIn || p.fadesOut)) {
+    const hint = document.createElement("p");
+    hint.className = "pass-hint";
+    hint.textContent = "◐ Dünya'nın gölgesinden çıkar / gölgeye girer (ufukta değil, gökyüzünde)";
+    box.appendChild(hint);
+  }
+  for (const p of passes) {
+    const q = passQuality(p.maxEl);
+    const d = new Date(p.start);
+    const day = d.toLocaleDateString("tr-TR", { weekday: "short", day: "2-digit", month: "2-digit" });
+    const mins = Math.max(1, Math.round((p.end - p.start) / 60000));
+    const btn = document.createElement("button");
+    btn.className = "pass-item vis-pass";
+    btn.title =
+      `Başlangıç ${fmtClock(p.start)} ${compassTr(p.startAz)} yönünde` +
+      (p.fadesIn ? ` (${fmtNum(p.startEl, 0)}° yükseklikte gölgeden çıkarak belirir), ` : ", ") +
+      `en yüksek ${fmtNum(p.maxEl, 0)}° (${fmtClock(p.maxT)}, ${compassTr(p.maxAz)}), ` +
+      `bitiş ${fmtClock(p.end)} ${compassTr(p.endAz)}` +
+      (p.fadesOut ? " — Dünya'nın gölgesine girerek kaybolur" : "") +
+      `. En yakın mesafe ${fmtNum(p.minRange, 0)} km. Tıkla: o ana git.`;
+    btn.innerHTML =
+      `<span class="vis-when">${day} ${fmtClock(p.start)}</span>` +
+      `<span class="vis-path">${p.fadesIn ? "◐" : ""}${compassTr(p.startAz)} → ` +
+      `${compassTr(p.endAz)}${p.fadesOut ? "◐" : ""}</span>` +
+      `<span class="vis-meta">${fmtNum(p.maxEl, 0)}° · ${mins} dk · ` +
+      `<b class="${q.cls}">${q.label}</b></span>`;
+    btn.addEventListener("click", () => {
+      showSatellite(iss);
+      simTime = p.start - 60000;
+      lastTick = Date.now();
+      setTimeScale(1);
+      buildGroundTracks();
+    });
+    box.appendChild(btn);
+  }
+}
+
 function stationInSwath(sat, t) {
   const p0 = satPosition(sat.rec, new Date(t));
   const p1 = satPosition(sat.rec, new Date(t + 3000));
@@ -2031,6 +2292,7 @@ function setStation(lat, lng) {
   };
   document.getElementById("station-box").classList.remove("hidden");
   passCache = null;
+  issVisCache = null;
   plateInfo = null;
   renderStationBox();
   fetchPlateAt(lat, lng);
@@ -2147,6 +2409,7 @@ function skyPlotSvg(sats) {
 
 function renderStationBox() {
   if (!station) return;
+  renderIssVisible();
   document.getElementById("station-coords").textContent =
     `${fmtNum(station.lat, 2)}°, ${fmtNum(station.lng, 2)}°`;
 
@@ -2686,11 +2949,24 @@ document.addEventListener("change", async (ev) => {
     showSites = ev.target.checked;
     if (showSites) await loadLaunchSites();
     globe.htmlElementsData(visibleSats());
+  } else if (id === "quakes-toggle" || id === "quake-feed") {
+    showQuakes = document.getElementById("quakes-toggle").checked;
+    document.getElementById("quake-options").classList.toggle("hidden", !showQuakes);
+    if (showQuakes) await loadQuakes(document.getElementById("quake-feed").value);
+    renderQuakes();
   } else if (id === "plate-frame") {
     plateFrame = ev.target.value;
     renderStationBox();
   }
 });
+
+// USGS feed'i dakikada bir guncellenir; katman aciksa 5 dk'da bir tazele
+setInterval(async () => {
+  if (!showQuakes) return;
+  quakeFeedLoaded = null;
+  await loadQuakes(document.getElementById("quake-feed").value);
+  renderQuakes();
+}, 5 * 60000);
 
 document.addEventListener("input", (ev) => {
   if (ev.target.id !== "data-filter") return;
