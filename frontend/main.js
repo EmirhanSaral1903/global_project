@@ -1456,23 +1456,26 @@ async function fetchTlesFromBrowser() {
     /* bozuk cache: yok say */
   }
   const sources = await (await fetch(`${API_BASE}/tle-sources`)).json();
+  satStatus("uydular CelesTrak'ten yükleniyor…");
+  // Sorgular paralel gider; Promise.all sirayi korur, tekrar eden adlar elenir.
+  const results = await Promise.all(
+    sources.map(async ({ query, group }) => {
+      try {
+        const res = await fetch(
+          `https://celestrak.org/NORAD/elements/gp.php?${query}&FORMAT=TLE`
+        );
+        return res.ok ? parseTleText(await res.text(), group) : [];
+      } catch (_) {
+        return []; // tek sorgu basarisiz: digerleriyle devam
+      }
+    })
+  );
   const sats = [];
   const seen = new Set();
-  for (const { query, group } of sources) {
-    satStatus(`uydular CelesTrak'ten yükleniyor… (${sats.length})`);
-    try {
-      const res = await fetch(
-        `https://celestrak.org/NORAD/elements/gp.php?${query}&FORMAT=TLE`
-      );
-      if (!res.ok) continue;
-      for (const s of parseTleText(await res.text(), group)) {
-        if (!seen.has(s.name)) {
-          seen.add(s.name);
-          sats.push(s);
-        }
-      }
-    } catch (_) {
-      /* tek sorgu basarisiz: digerleriyle devam */
+  for (const s of results.flat()) {
+    if (!seen.has(s.name)) {
+      seen.add(s.name);
+      sats.push(s);
     }
   }
   if (sats.length) {
