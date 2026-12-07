@@ -407,7 +407,8 @@ body {
 
 .panel-tabs {
   display: flex;
-  gap: 4px;
+  flex-wrap: wrap;
+  gap: 0 2px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 4px;
 }
@@ -420,7 +421,7 @@ body {
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
-  padding: 6px 10px;
+  padding: 6px 8px;
   cursor: pointer;
 }
 
@@ -1202,4 +1203,242 @@ body:has(#panel:not(.hidden)) .station-box {
 
 .q-low {
   color: var(--text-dim);
+}
+
+/* ---- Harita boyama secimi ---- */
+.choro-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+.choro-row select,
+.data-tools select,
+.data-tools input[type="text"] {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 3px 5px;
+}
+
+.legend-note {
+  margin-top: 3px;
+  font-size: 9px;
+  color: var(--text-dim);
+}
+
+/* ---- Veri penceresi: filtre ve sutunlar ---- */
+.data-tools {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.data-tools.hidden {
+  display: none;
+}
+
+.tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.tools-label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  min-width: 70px;
+}
+
+.tools-cond {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.tools-cond input {
+  width: 90px;
+}
+
+.tools-cond input.invalid {
+  border-color: #ff6b6b;
+}
+
+.tools-del {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.tools-del:hover {
+  color: #ff6b6b;
+}
+
+.tools-col {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.tools-col input {
+  accent-color: var(--accent);
+}
+
+.th-map {
+  margin-left: 5px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0 3px;
+}
+
+.th-map:hover,
+.th-map.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+#data-table td.stale {
+  opacity: 0.45;
+}
+
+/* ---- Deprem ozeti ve Gutenberg–Richter ---- */
+.quake-summary {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.quake-summary > div:first-child {
+  flex: 1;
+}
+
+.stat-hint {
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.gr-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gr-plot {
+  width: 260px;
+  height: 150px;
+}
+
+.gr-grid {
+  stroke: var(--line);
+  stroke-width: 0.5;
+}
+
+.gr-tick {
+  font-family: var(--mono);
+  font-size: 8px;
+  fill: var(--text-dim);
+}
+
+.gr-pt {
+  fill: #ff4d4d;
+}
+
+.gr-fit {
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.gr-mc {
+  stroke: var(--text-dim);
+  stroke-width: 0.7;
+  stroke-dasharray: 3 3;
+}
+
+/* ---- Ulke paneli: siralama ---- */
+.rank-intro {
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+
+.rank-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: var(--mono);
+  color: var(--text);
+  background: rgba(140, 175, 230, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 7px 9px;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+.rank-item:hover,
+.rank-item.active {
+  border-color: var(--accent);
+}
+
+.rank-head,
+.rank-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.rank-label {
+  color: var(--text-dim);
+}
+
+.rank-value {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.rank-bar {
+  height: 4px;
+  margin: 5px 0;
+  background: rgba(140, 175, 230, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.rank-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(to right, rgb(18, 49, 79), var(--accent));
+}
+
+.rank-foot {
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.rank-foot b {
+  color: var(--accent);
 }

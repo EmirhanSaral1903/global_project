@@ -481,7 +481,7 @@ function eoInfo(name) {
 
 let choroplethMode = "none";
 let choroColors = null;
-let metricsData = null;
+let choroValues = null; // ulke -> ham deger (hover etiketi icin)
 
 function polyIso(feature) {
   const iso = isoOf(feature);
@@ -502,20 +502,23 @@ function fmtCompactCount(v) {
   return Math.round(v).toString();
 }
 
-function fmtMetricVal(unit, v) {
-  if (unit === "money") return fmtCompactMoney(v);
-  if (unit === "percent") return "%" + v.toFixed(1).replace(".", ",");
-  if (unit === "density") return fmtNum(v, 0) + " kişi/km²";
-  return fmtCompactCount(v);
+// Bir tablo sutunundaki degeri sutunun birimine gore kisa yazar
+function fmtColVal(col, v) {
+  if (v == null || Number.isNaN(v)) return "—";
+  switch (col.fmt) {
+    case "money":
+      return fmtCompactMoney(v);
+    case "count":
+      return fmtCompactCount(v);
+    case "pct":
+      return "%" + fmtNum(v, 1);
+    default:
+      return fmtNum(v, col.digits ?? 1) + (col.unit ? ` ${col.unit}` : "");
+  }
 }
 
-function metricValue(m, mode) {
-  if (!m) return null;
-  if (mode === "density")
-    return m.area_km2 > 0 && m.population > 0 ? m.population / m.area_km2 : null;
-  if (mode === "gdp") return m.gdp > 0 ? m.gdp : null;
-  if (mode === "military") return m.military > 0 ? m.military : null;
-  return null;
+function mapColumns() {
+  return DATA_COLUMNS.countries.filter((c) => c.scale);
 }
 
 function rampColor(t) {
@@ -525,63 +528,78 @@ function rampColor(t) {
   return `rgba(${c[0]}, ${c[1]}, ${c[2]}, 0.85)`;
 }
 
-async function applyChoropleth(mode) {
-  choroplethMode = mode;
+function setupChoroplethSelect() {
+  const sel = document.getElementById("choropleth-select");
+  for (const c of mapColumns()) {
+    const opt = document.createElement("option");
+    opt.value = c.key;
+    opt.textContent = c.label;
+    sel.appendChild(opt);
+  }
+  sel.addEventListener("change", () => applyChoropleth(sel.value));
+}
+
+async function applyChoropleth(key) {
+  choroplethMode = key;
+  const sel = document.getElementById("choropleth-select");
+  if (sel.value !== key) sel.value = key;
   const legend = document.getElementById("choropleth-legend");
-  if (mode === "none") {
-    choroColors = null;
-    legend.classList.add("hidden");
-    document.getElementById("layer-status").textContent = "";
-    globe.polygonCapColor(globe.polygonCapColor());
-    return;
-  }
   const status = document.getElementById("layer-status");
-  if (!metricsData) {
-    try {
-      const res = await fetch(`${API_BASE}/metrics`);
-      metricsData = res.ok ? await res.json() : null;
-    } catch {
-      metricsData = null;
-    }
-  }
-  if (!metricsData) {
-    status.textContent = "Metrik verisi alınamadı (backend çalışıyor mu?)";
-    return;
-  }
-  const values = [];
-  for (const m of Object.values(metricsData)) {
-    const v = metricValue(m, mode);
-    if (v != null) values.push(v);
-  }
-  if (values.length === 0) {
-    choroColors = null;
+  const col = mapColumns().find((c) => c.key === key);
+  if (!col) {
+    choroColors = choroValues = null;
     legend.classList.add("hidden");
-    status.textContent =
-      "Bu katman için veri yok — `py seed_extra.py` çalıştırıldı mı?";
+    status.textContent = "";
     globe.polygonCapColor(globe.polygonCapColor());
     return;
   }
-  values.sort((a, b) => a - b);
-  const lo = values[Math.floor(0.02 * (values.length - 1))];
-  const hi = values[Math.ceil(0.98 * (values.length - 1))];
-  const logLo = Math.log(lo);
-  const logHi = Math.log(hi);
-  choroColors = {};
-  for (const [code, m] of Object.entries(metricsData)) {
-    const v = metricValue(m, mode);
-    if (v == null) continue;
-    let t = logHi > logLo ? (Math.log(v) - logLo) / (logHi - logLo) : 0.5;
-    t = Math.min(1, Math.max(0, t));
-    choroColors[code] = rampColor(t);
+  await ensureCountryTable();
+  const log = col.scale === "log";
+  const entries = (countryTable || [])
+    .map((r) => [r.code, r[key]])
+    .filter(([, v]) => v != null && (!log || v > 0));
+  if (entries.length === 0) {
+    choroColors = choroValues = null;
+    legend.classList.add("hidden");
+    status.textContent = "Bu gösterge için veri yok.";
+    globe.polygonCapColor(globe.polygonCapColor());
+    return;
   }
-  const unit = mode === "density" ? "density" : "money";
-  document.getElementById("legend-min").textContent =
-    "≤ " + fmtMetricVal(unit, lo);
-  document.getElementById("legend-max").textContent =
-    "≥ " + fmtMetricVal(unit, hi);
+  // Uc degerler rengi bozmasin: %2–%98 araligina kirp
+  const sorted = entries.map(([, v]) => v).sort((a, b) => a - b);
+  const lo = sorted[Math.floor(0.02 * (sorted.length - 1))];
+  const hi = sorted[Math.ceil(0.98 * (sorted.length - 1))];
+  const f = log ? Math.log : (x) => x;
+  const fLo = f(lo);
+  const fHi = f(hi);
+  choroColors = {};
+  choroValues = {};
+  for (const [code, v] of entries) {
+    const t = fHi > fLo ? Math.min(1, Math.max(0, (f(v) - fLo) / (fHi - fLo))) : 0.5;
+    choroColors[code] = rampColor(t);
+    choroValues[code] = v;
+  }
+  document.getElementById("legend-min").textContent = "≤ " + fmtColVal(col, lo);
+  document.getElementById("legend-max").textContent = "≥ " + fmtColVal(col, hi);
+  document.getElementById("legend-note").textContent =
+    `${col.label} · ${log ? "logaritmik" : "doğrusal"} ölçek`;
   legend.classList.remove("hidden");
-  status.textContent = `${Object.keys(choroColors).length} ülke boyandı`;
+  status.textContent = `${entries.length} ülke boyandı`;
   globe.polygonCapColor(globe.polygonCapColor());
+}
+
+function countryTooltip(d) {
+  const name = d.properties.NAME;
+  const col = mapColumns().find((c) => c.key === choroplethMode);
+  if (!col || !choroValues) return `<span class="globe-tooltip">${name}</span>`;
+  const code = polyIso(d);
+  const row = countryRowByCode(code);
+  const year = row && row.years && row.years[col.key];
+  const v = choroValues[code];
+  return (
+    `<span class="globe-tooltip">${name}<br><b>${col.label}:</b> ` +
+    `${fmtColVal(col, v)}${year ? ` (${year})` : ""}</span>`
+  );
 }
 
 const REGION_TR = {
@@ -664,7 +682,7 @@ const globe = Globe()(document.getElementById("globe"))
   .polygonSideColor(() => "rgba(120, 170, 255, 0.08)")
   .polygonStrokeColor(() => "rgba(180, 210, 255, 0.6)")
   .polygonsTransitionDuration(200)
-  .polygonLabel((d) => `<span class="globe-tooltip">${d.properties.NAME}</span>`)
+  .polygonLabel(countryTooltip)
   .onPolygonHover((d) => {
     hoverD = d;
     document.body.style.cursor = d ? "pointer" : "default";
@@ -1331,25 +1349,7 @@ function tick() {
   if (Math.abs(simTime - lastTrackSim) > 5 * 60000) buildGroundTracks();
   globe.htmlElementsData(visibleSats());
   refreshPaths();
-  for (const radio of document.querySelectorAll('input[name="choropleth"]')) {
-  radio.addEventListener("change", () => applyChoropleth(radio.value));
-}
-document.getElementById("station-clear").addEventListener("click", clearStation);
-document.getElementById("mask-slider").addEventListener("input", (ev) => {
-  elevationMask = Number(ev.target.value);
-  document.getElementById("mask-value").textContent = `${elevationMask}°`;
-  passCache = null;
-  if (station) renderStationBox();
-  if (selectedSat) renderPasses();
-  refreshPaths();
-});
-
-document.getElementById("sat-track").addEventListener("click", () => {
-  trackSat = !trackSat;
-  document.getElementById("sat-track").classList.toggle("active", trackSat);
-  if (trackSat) globe.controls().autoRotate = false;
-});
-updateClock();
+  updateClock();
   if (selectedSat) renderSatelliteLive();
   if (station) renderStationBox();
 }
@@ -1667,6 +1667,7 @@ async function showCountry(iso) {
       return;
     }
     const data = await res.json();
+    const tableReady = ensureCountryTable(); // siralama sekmesi icin, paralel
     let seriesData = null;
     try {
       const sres = await fetch(`${API_BASE}/series/${data.iso_code}`);
@@ -1674,6 +1675,7 @@ async function showCountry(iso) {
     } catch {
       seriesData = null;
     }
+    await tableReady;
     renderCountry(data, seriesData);
   } catch (err) {
     showError(`Backend'e ulaşılamadı: ${err.message}`);
@@ -1792,6 +1794,11 @@ function renderCountry(c, series) {
     });
   }
 
+  const row = countryRowByCode(c.iso_code);
+  if (row) {
+    tabs.push({ label: "Sıralama", render: (el) => renderRankings(el, row) });
+  }
+
   const tabBar = document.getElementById("panel-tabs");
   const content = document.getElementById("panel-tab-content");
   tabBar.innerHTML = "";
@@ -1816,6 +1823,88 @@ function renderCountry(c, series) {
   }
 }
 
+// ---- Ulke siralamasi: dunyadaki sira, yuzdelik ve bolge medyanina gore ----
+function median(arr) {
+  const a = [...arr].sort((x, y) => x - y);
+  const m = a.length >> 1;
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+
+function rankInfo(row, col) {
+  const v = row[col.key];
+  if (v == null) return null;
+  const vals = countryTable.map((r) => r[col.key]).filter((x) => x != null);
+  const rank = 1 + vals.filter((x) => x > v).length;
+  const regionVals = countryTable
+    .filter((r) => r.region === row.region && r[col.key] != null)
+    .map((r) => r[col.key]);
+  return {
+    v,
+    rank,
+    total: vals.length,
+    pct: vals.length > 1 ? 1 - (rank - 1) / (vals.length - 1) : 1,
+    regionMedian: regionVals.length >= 3 ? median(regionVals) : null,
+    year: row.years && row.years[col.key],
+  };
+}
+
+function regionCompare(col, v, med) {
+  if (med == null) return "";
+  if (col.scale === "log") {
+    if (med <= 0) return "";
+    const r = v / med;
+    if (r >= 0.9 && r <= 1.1) return "≈ bölge medyanı";
+    return `bölge medyanının ×${fmtNum(r, r >= 1 ? 1 : 2)}`;
+  }
+  const d = v - med;
+  const unit = col.fmt === "pct" ? " puan" : col.unit ? ` ${col.unit}` : "";
+  if (Math.abs(d) < 0.05 * Math.max(Math.abs(med), 1)) return "≈ bölge medyanı";
+  return `bölge medyanından ${d > 0 ? "+" : "−"}${fmtNum(Math.abs(d), 1)}${unit}`;
+}
+
+function renderRankings(el, row) {
+  const intro = document.createElement("p");
+  intro.className = "rank-intro";
+  intro.textContent =
+    `Dünyadaki sırası (büyükten küçüğe) ve ${row.region || "bölge"} medyanıyla karşılaştırma. ` +
+    "Bir göstergeye tıkla: haritada göster.";
+  el.appendChild(intro);
+  for (const col of mapColumns()) {
+    const info = rankInfo(row, col);
+    if (!info) continue;
+    const item = document.createElement("button");
+    item.className = "rank-item" + (choroplethMode === col.key ? " active" : "");
+    item.title = "Haritada göster";
+    const head = document.createElement("div");
+    head.className = "rank-head";
+    const name = document.createElement("span");
+    name.className = "rank-label";
+    name.textContent = col.label.replace(/\s*\([^)]*\)$/, "");
+    const val = document.createElement("span");
+    val.className = "rank-value";
+    val.textContent = fmtColVal(col, info.v) + (info.year ? ` · ${info.year}` : "");
+    head.append(name, val);
+    const bar = document.createElement("div");
+    bar.className = "rank-bar";
+    const fill = document.createElement("i");
+    fill.style.width = `${Math.round(info.pct * 100)}%`;
+    bar.appendChild(fill);
+    const foot = document.createElement("div");
+    foot.className = "rank-foot";
+    const pos = document.createElement("b");
+    pos.textContent = `${info.rank}. / ${info.total}`;
+    const cmp = document.createElement("span");
+    cmp.textContent = regionCompare(col, info.v, info.regionMedian);
+    foot.append(pos, cmp);
+    item.append(head, bar, foot);
+    item.addEventListener("click", () => {
+      applyChoropleth(col.key);
+      el.querySelectorAll(".rank-item").forEach((b) => b.classList.toggle("active", b === item));
+    });
+    el.appendChild(item);
+  }
+}
+
 function chartBlock(title, series, unit) {
   if (!series || series.length < 2) return null;
   const w = 300;
@@ -1837,7 +1926,7 @@ function chartBlock(title, series, unit) {
   el.className = "chart";
   el.innerHTML =
     `<div class="chart-head"><span>${title} · ${first[0]}–${last[0]}</span>` +
-    `<span class="chart-latest">${fmtMetricVal(unit, last[1])}</span></div>` +
+    `<span class="chart-latest">${fmtColVal({ fmt: unit === "percent" ? "pct" : unit }, last[1])}</span></div>` +
     `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">` +
     `<polyline points="${pts}" class="chart-line"/></svg>`;
   return el;
@@ -2530,9 +2619,6 @@ document.getElementById("coverage-toggle").addEventListener("change", (ev) => {
 });
 
 document.getElementById("coverage-reset").addEventListener("click", resetCoverage);
-for (const radio of document.querySelectorAll('input[name="choropleth"]')) {
-  radio.addEventListener("change", () => applyChoropleth(radio.value));
-}
 document.getElementById("station-clear").addEventListener("click", clearStation);
 document.getElementById("mask-slider").addEventListener("input", (ev) => {
   elevationMask = Number(ev.target.value);
@@ -2557,23 +2643,32 @@ setupSearch();
 
 // ---------- Veri penceresi ----------
 
+// scale: harita boyamada kullanilabilir sayisal sutun (log / lin olcek)
+// fmt: money | count | pct | (bos: sayi + unit); hidden: varsayilan olarak gizli
 const DATA_COLUMNS = {
   countries: [
     { key: "code", label: "ISO", type: "text" },
     { key: "name", label: "Ülke", type: "text" },
     { key: "region", label: "Bölge", type: "text" },
-    { key: "capital", label: "Başkent", type: "text" },
-    { key: "population", label: "Nüfus", type: "int" },
-    { key: "area_km2", label: "Yüzölçümü (km²)", type: "int" },
-    { key: "density", label: "Yoğunluk (kişi/km²)", type: "num1" },
-    { key: "gdp", label: "GSYH ($)", type: "int" },
-    { key: "gdp_per_capita", label: "Kişi başı GSYH ($)", type: "int" },
-    { key: "inflation", label: "Enflasyon (%)", type: "num1" },
-    { key: "military", label: "Askeri harcama ($)", type: "int" },
-    { key: "military_pct_gdp", label: "Askeri/GSYH (%)", type: "num1" },
-    { key: "military_per_capita", label: "Kişi başı askeri ($)", type: "int" },
-    { key: "satellites", label: "Yörüngedeki yük", type: "int" },
-    { key: "satellites_active", label: "Aktif uydu", type: "int" },
+    { key: "capital", label: "Başkent", type: "text", hidden: true },
+    { key: "population", label: "Nüfus", type: "int", scale: "log", fmt: "count" },
+    { key: "area_km2", label: "Yüzölçümü (km²)", type: "int", scale: "log", fmt: "count", hidden: true },
+    { key: "density", label: "Nüfus yoğunluğu (kişi/km²)", type: "num1", scale: "log", unit: "kişi/km²", digits: 0 },
+    { key: "gdp", label: "GSYH ($)", type: "int", scale: "log", fmt: "money" },
+    { key: "gdp_per_capita", label: "Kişi başı GSYH ($)", type: "int", scale: "log", fmt: "money" },
+    { key: "inflation", label: "Enflasyon (%)", type: "num1", scale: "lin", fmt: "pct" },
+    { key: "unemployment", label: "İşsizlik (%)", type: "num1", scale: "lin", fmt: "pct", hidden: true },
+    { key: "life_expectancy", label: "Yaşam beklentisi (yıl)", type: "num1", scale: "lin", unit: "yıl" },
+    { key: "urbanization", label: "Kentleşme (%)", type: "num1", scale: "lin", fmt: "pct", hidden: true },
+    { key: "internet", label: "İnternet kullanımı (%)", type: "num1", scale: "lin", fmt: "pct" },
+    { key: "literacy", label: "Okuryazarlık (%)", type: "num1", scale: "lin", fmt: "pct", hidden: true },
+    { key: "co2_per_capita", label: "CO₂ / kişi (t)", type: "num1", scale: "log", unit: "t", hidden: true },
+    { key: "military", label: "Askeri harcama ($)", type: "int", scale: "log", fmt: "money" },
+    { key: "military_pct_gdp", label: "Askeri / GSYH (%)", type: "num1", scale: "lin", fmt: "pct", hidden: true },
+    { key: "military_per_capita", label: "Kişi başı askeri ($)", type: "int", scale: "log", fmt: "money", hidden: true },
+    { key: "armed_forces", label: "Silahlı kuvvet personeli", type: "int", scale: "log", fmt: "count", hidden: true },
+    { key: "satellites", label: "Yörüngedeki yük", type: "int", scale: "log", fmt: "count" },
+    { key: "satellites_active", label: "Aktif uydu", type: "int", scale: "log", fmt: "count", hidden: true },
   ],
   sites: [
     { key: "name", label: "Fırlatma sahası", type: "text" },
@@ -2592,15 +2687,31 @@ const DATA_COLUMNS = {
     { key: "period", label: "Periyot (dk)", type: "num1" },
     { key: "altKm", label: "Yükseklik (km)", type: "int" },
     { key: "speedKmS", label: "Hız (km/s)", type: "num2" },
-    { key: "lat", label: "Enlem", type: "num2" },
-    { key: "lng", label: "Boylam", type: "num2" },
+    { key: "lat", label: "Enlem", type: "num2", hidden: true },
+    { key: "lng", label: "Boylam", type: "num2", hidden: true },
     { key: "swathKm", label: "Şerit (km)", type: "int" },
     { key: "elevation", label: "İst. yükseliş (°)", type: "num1" },
-    { key: "azimuth", label: "İst. azimut (°)", type: "num1" },
-    { key: "rangeKm", label: "Menzil (km)", type: "int" },
+    { key: "azimuth", label: "İst. azimut (°)", type: "num1", hidden: true },
+    { key: "rangeKm", label: "Menzil (km)", type: "int", hidden: true },
     { key: "sunlit", label: "Aydınlanma", type: "text" },
     { key: "tleAge", label: "TLE yaşı (gün)", type: "num1" },
   ],
+  quakes: [
+    { key: "time", label: "Zaman", type: "datetime" },
+    { key: "mag", label: "Büyüklük", type: "num1" },
+    { key: "place", label: "Yer", type: "text" },
+    { key: "depthKm", label: "Derinlik (km)", type: "num1" },
+    { key: "lat", label: "Enlem", type: "num2" },
+    { key: "lng", label: "Boylam", type: "num2" },
+    { key: "tsunamiText", label: "Tsunami", type: "text" },
+  ],
+};
+
+const DATA_DEFAULT_SORT = {
+  countries: { key: "name", dir: 1 },
+  satellites: { key: "name", dir: 1 },
+  sites: { key: "count", dir: -1 },
+  quakes: { key: "time", dir: -1 },
 };
 
 let spaceStats = null;
@@ -2639,6 +2750,13 @@ function fmtCell(v, type) {
   if (type === "int") return Math.round(v).toLocaleString("tr-TR");
   if (type === "num1") return fmtNum(v, 1);
   if (type === "num2") return fmtNum(v, 2);
+  if (type === "datetime")
+    return new Date(v).toLocaleString("tr-TR", {
+      day: "2-digit",
+      month: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
   return String(v);
 }
 
@@ -2654,14 +2772,234 @@ async function ensureSpaceStats() {
   }
 }
 
+let countryTableByCode = null;
+let countryTablePromise = null;
+
+function ensureCountryTable() {
+  if (countryTable) return Promise.resolve();
+  // Ayni anda gelen cagrilar tek istegi paylassin
+  countryTablePromise ??= (async () => {
+    dataError = "";
+    try {
+      const res = await fetch(`${API_BASE}/table`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rows = await res.json();
+      for (const r of rows) {
+        r.region = REGION_TR[r.region] || r.region;
+        r.name = TR_NAMES[r.code] || r.name;
+      }
+      countryTable = rows;
+      countryTableByCode = new Map(rows.map((r) => [r.code, r]));
+    } catch (err) {
+      dataError = `Ülke tablosu alınamadı (${err.message}).`;
+      countryTablePromise = null; // sonra tekrar denensin
+    }
+  })();
+  return countryTablePromise;
+}
+
+function countryRowByCode(code) {
+  return countryTableByCode ? countryTableByCode.get(code) || null : null;
+}
+
+// ---- Filtre ve sutun secimi ----
+const HIDDEN_COLS_KEY = "data-hidden-cols-v1";
+const dataTools = {};
+function toolsFor(view) {
+  if (!dataTools[view]) {
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(HIDDEN_COLS_KEY) || "{}")[view];
+    } catch (_) {
+      /* bozuk kayit */
+    }
+    dataTools[view] = {
+      conds: [],
+      region: "",
+      hidden: new Set(
+        saved || DATA_COLUMNS[view].filter((c) => c.hidden).map((c) => c.key)
+      ),
+    };
+  }
+  return dataTools[view];
+}
+
+function saveHiddenCols() {
+  const out = {};
+  for (const [view, t] of Object.entries(dataTools)) out[view] = [...t.hidden];
+  try {
+    localStorage.setItem(HIDDEN_COLS_KEY, JSON.stringify(out));
+  } catch (_) {
+    /* kota */
+  }
+}
+
+function visibleColumns() {
+  const hidden = toolsFor(dataView).hidden;
+  return DATA_COLUMNS[dataView].filter((c) => !hidden.has(c.key));
+}
+
+// "10 mn", "1,5 mr", "2500", "%3" gibi girdileri sayiya cevirir
+function parseUserNumber(raw) {
+  const m = String(raw)
+    .trim()
+    .toLocaleLowerCase("tr")
+    .replace(/^%/, "")
+    .match(/^(-?[\d.,]+)\s*(bin|b|k|milyon|mn|m|milyar|mr|trilyon|tn)?$/);
+  if (!m) return null;
+  let num = m[1];
+  // Turkce bicim: 1.234,5 -> 1234.5 ; 2.500 -> 2500 (binlik ayirici) ; 1.5 -> 1.5
+  if (num.includes(",")) num = num.replace(/\./g, "").replace(",", ".");
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(num)) num = num.replace(/\./g, "");
+  const v = parseFloat(num);
+  if (Number.isNaN(v)) return null;
+  const mult = {
+    bin: 1e3, b: 1e3, k: 1e3, milyon: 1e6, mn: 1e6, m: 1e6,
+    milyar: 1e9, mr: 1e9, trilyon: 1e12, tn: 1e12,
+  };
+  return v * (mult[m[2]] || 1);
+}
+
+function renderDataTools() {
+  const box = document.getElementById("data-tools");
+  if (box.classList.contains("hidden")) return;
+  const t = toolsFor(dataView);
+  const cols = DATA_COLUMNS[dataView];
+  const numCols = cols.filter((c) => c.type !== "text" && c.type !== "datetime");
+  box.innerHTML = "";
+
+  const condRow = document.createElement("div");
+  condRow.className = "tools-row";
+  const condLabel = document.createElement("span");
+  condLabel.className = "tools-label";
+  condLabel.textContent = "Koşullar";
+  condRow.appendChild(condLabel);
+
+  if (dataView === "countries" && countryTable) {
+    const regSel = document.createElement("select");
+    const regions = [...new Set(countryTable.map((r) => r.region).filter(Boolean))].sort(
+      (a, b) => a.localeCompare(b, "tr")
+    );
+    const all = document.createElement("option");
+    all.value = "";
+    all.textContent = "Tüm bölgeler";
+    regSel.appendChild(all);
+    for (const r of regions) {
+      const o = document.createElement("option");
+      o.value = o.textContent = r;
+      regSel.appendChild(o);
+    }
+    regSel.value = t.region;
+    regSel.addEventListener("change", () => {
+      t.region = regSel.value;
+      renderDataTable();
+    });
+    condRow.appendChild(regSel);
+  }
+
+  t.conds.forEach((cond, i) => {
+    const wrap = document.createElement("span");
+    wrap.className = "tools-cond";
+    const colSel = document.createElement("select");
+    for (const c of numCols) {
+      const o = document.createElement("option");
+      o.value = c.key;
+      o.textContent = c.label;
+      colSel.appendChild(o);
+    }
+    colSel.value = cond.key;
+    const opSel = document.createElement("select");
+    for (const [v, label] of [[">=", "≥"], ["<=", "≤"]]) {
+      const o = document.createElement("option");
+      o.value = v;
+      o.textContent = label;
+      opSel.appendChild(o);
+    }
+    opSel.value = cond.op;
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.placeholder = "örn. 10 mn";
+    inp.value = cond.raw || "";
+    const del = document.createElement("button");
+    del.className = "tools-del";
+    del.textContent = "×";
+    del.title = "Koşulu kaldır";
+    colSel.addEventListener("change", () => {
+      cond.key = colSel.value;
+      renderDataTable();
+    });
+    opSel.addEventListener("change", () => {
+      cond.op = opSel.value;
+      renderDataTable();
+    });
+    inp.addEventListener("input", () => {
+      cond.raw = inp.value;
+      cond.value = parseUserNumber(inp.value);
+      inp.classList.toggle("invalid", inp.value.trim() !== "" && cond.value == null);
+      renderDataTable();
+    });
+    del.addEventListener("click", () => {
+      t.conds.splice(i, 1);
+      renderDataTools();
+      renderDataTable();
+    });
+    wrap.append(colSel, opSel, inp, del);
+    condRow.appendChild(wrap);
+  });
+
+  if (numCols.length) {
+    const add = document.createElement("button");
+    add.className = "data-action";
+    add.textContent = "+ koşul";
+    add.addEventListener("click", () => {
+      t.conds.push({ key: numCols[0].key, op: ">=", raw: "", value: null });
+      renderDataTools();
+    });
+    condRow.appendChild(add);
+  }
+  box.appendChild(condRow);
+
+  const colRow = document.createElement("div");
+  colRow.className = "tools-row";
+  const colLabel = document.createElement("span");
+  colLabel.className = "tools-label";
+  colLabel.textContent = "Sütunlar";
+  colRow.appendChild(colLabel);
+  for (const c of cols) {
+    const lab = document.createElement("label");
+    lab.className = "tools-col";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !t.hidden.has(c.key);
+    cb.addEventListener("change", () => {
+      if (cb.checked) t.hidden.delete(c.key);
+      else t.hidden.add(c.key);
+      saveHiddenCols();
+      renderDataTable();
+    });
+    lab.append(cb, document.createTextNode(c.label));
+    colRow.appendChild(lab);
+  }
+  box.appendChild(colRow);
+}
+
+// ---- Ozet kutulari ----
 function renderStatsSummary() {
   const box = document.getElementById("data-summary");
   if (!box) return;
-  if (dataView !== "sites" || !spaceStats) {
+  if (dataView === "sites" && spaceStats) {
+    renderSpaceSummary(box);
+  } else if (dataView === "quakes" && quakes.length) {
+    renderQuakeSummary(box);
+  } else {
     box.innerHTML = "";
     box.classList.add("hidden");
     return;
   }
+  box.classList.remove("hidden");
+}
+
+function renderSpaceSummary(box) {
   const r = spaceStats.regimes || {};
   const t = spaceStats.types || {};
   const order = ["LEO", "MEO", "GEO", "HEO", "yüksek", "bilinmiyor"];
@@ -2684,81 +3022,162 @@ function renderStatsSummary() {
     `<span><b>${(spaceStats.decayed || 0).toLocaleString("tr-TR")}</b></span></div>` +
     `<div class="stat-row"><span class="stat-label">Yörünge rejimi</span>${regimeHtml}</div>` +
     `<div class="stat-row"><span class="stat-label">Nesne türü</span>${typeHtml}</div>`;
-  box.classList.remove("hidden");
 }
 
-async function ensureCountryTable() {
-  if (countryTable) return;
-  dataError = "";
-  try {
-    const res = await fetch(`${API_BASE}/table`);
-    if (res.ok) {
-      countryTable = await res.json();
-      return;
-    }
-    dataError = `/api/table yanit vermedi (HTTP ${res.status}) — yedek kaynaktan kuruluyor.`;
-  } catch (err) {
-    dataError = `/api/table okunamadi (${err.message}) — yedek kaynaktan kuruluyor.`;
+// Gutenberg–Richter: log10 N(>=M) = a - bM. b, Aki (1965) en buyuk olabilirlik
+// kestirimiyle. Tamamlilik buyuklugu Mc: maksimum egrilik (en sik 0,1'lik sinif)
+// + 0,2 duzeltmesi (Woessner & Wiemer 2005). USGS kuresel katalogu M4.5 altinda
+// eksik (M2.5'e kadar yalnizca ABD kayitli), bu yuzden Mc en az 4,5 alinir; aksi
+// halde b ~0,5 gibi yapay olarak dusuk cikar.
+const GR_GLOBAL_MIN_MC = 4.5;
+function gutenbergRichter(mags) {
+  const dM = 0.1;
+  const bins = new Map();
+  for (const m of mags) {
+    const k = Math.round(m / dM);
+    bins.set(k, (bins.get(k) || 0) + 1);
   }
-  // Yedek: eski backend surumlerinde /api/table yok; listeden + metriklerden kur.
-  try {
-    const [listRes, metRes] = await Promise.all([
-      fetch(`${API_BASE}/countries`),
-      fetch(`${API_BASE}/metrics`),
-    ]);
-    const list = listRes.ok ? await listRes.json() : [];
-    const met = metRes.ok ? await metRes.json() : {};
-    countryTable = list.map((c) => {
-      const m = met[c.code] || {};
-      const pop = m.population || null;
-      const area = m.area_km2 || null;
-      const gdp = m.gdp || null;
-      const mil = m.military || null;
-      return {
-        code: c.code,
-        name: c.name,
-        name_en: c.name_en,
-        region: "",
-        capital: null,
-        population: pop,
-        area_km2: area,
-        density: pop && area ? pop / area : null,
-        gdp,
-        gdp_per_capita: gdp && pop ? gdp / pop : null,
-        inflation: null,
-        military: mil,
-        military_pct_gdp: mil && gdp ? (mil / gdp) * 100 : null,
-        military_per_capita: mil && pop ? mil / pop : null,
-        satellites: null,
-        satellites_active: null,
-        latlng: c.latlng,
-      };
-    });
-    if (countryTable.length) {
-      dataError +=
-        " Sunucuyu yeniden baslatinca tam tablo (baskent, enflasyon, uydu sayilari) gelir.";
+  let mcBin = null;
+  let best = -1;
+  for (const [k, n] of bins) {
+    if (n > best || (n === best && k < mcBin)) {
+      mcBin = k;
+      best = n;
     }
-  } catch (err) {
-    countryTable = [];
-    dataError += ` Yedek kaynak da okunamadi (${err.message}).`;
   }
+  const mc = Math.max(mcBin * dM + 0.2, GR_GLOBAL_MIN_MC);
+  const above = mags.filter((m) => m >= mc - 1e-9);
+  const mean = above.reduce((a, b) => a + b, 0) / above.length;
+  const b = above.length >= 50 ? Math.LOG10E / (mean - (mc - dM / 2)) : null;
+  const a = b != null ? Math.log10(above.length) + b * mc : null;
+  // Kumulatif egri: her M icin N(>=M)
+  const keys = [...bins.keys()].sort((x, y) => x - y);
+  let cum = mags.length;
+  const curve = [];
+  for (const k of keys) {
+    curve.push([k * dM, cum]);
+    cum -= bins.get(k);
+  }
+  return { mc, b, a, n: above.length, curve };
+}
+
+function grPlotSvg(gr) {
+  const W = 260, H = 150, L = 34, R = 8, T = 8, B = 24;
+  const xs = gr.curve.map((p) => p[0]);
+  const x0 = Math.floor(Math.min(...xs));
+  const x1 = Math.ceil(Math.max(...xs));
+  const yMax = Math.max(1, Math.ceil(Math.log10(gr.curve[0][1])));
+  const px = (m) => L + ((m - x0) / (x1 - x0 || 1)) * (W - L - R);
+  const py = (logN) => T + (1 - logN / yMax) * (H - T - B);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" class="gr-plot" role="img" aria-label="Gutenberg-Richter grafiği">`;
+  for (let y = 0; y <= yMax; y++) {
+    svg += `<line x1="${L}" x2="${W - R}" y1="${py(y)}" y2="${py(y)}" class="gr-grid"/>`;
+    svg += `<text x="${L - 4}" y="${py(y) + 3}" class="gr-tick" text-anchor="end">${10 ** y}</text>`;
+  }
+  for (let x = x0; x <= x1; x++) {
+    svg += `<text x="${px(x)}" y="${H - 8}" class="gr-tick" text-anchor="middle">${x}</text>`;
+  }
+  if (gr.b != null) {
+    const xe = Math.max(...xs);
+    svg +=
+      `<line x1="${px(gr.mc)}" y1="${py(gr.a - gr.b * gr.mc)}" x2="${px(xe)}" ` +
+      `y2="${py(Math.max(0, gr.a - gr.b * xe))}" class="gr-fit"/>`;
+    svg += `<line x1="${px(gr.mc)}" x2="${px(gr.mc)}" y1="${T}" y2="${H - B}" class="gr-mc"/>`;
+  }
+  for (const [m, n] of gr.curve) {
+    svg +=
+      `<circle cx="${px(m).toFixed(1)}" cy="${py(Math.log10(n)).toFixed(1)}" r="2" class="gr-pt">` +
+      `<title>M≥${m.toFixed(1)}: ${n}</title></circle>`;
+  }
+  return svg + `</svg>`;
+}
+
+function escHtml(s) {
+  return String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
+function renderQuakeSummary(box) {
+  const mags = quakes.map((q) => q.mag);
+  const buckets = [
+    ["<4", (m) => m < 4],
+    ["4–5", (m) => m >= 4 && m < 5],
+    ["5–6", (m) => m >= 5 && m < 6],
+    ["6–7", (m) => m >= 6 && m < 7],
+    ["7+", (m) => m >= 7],
+  ]
+    .map(([label, fn]) => [label, mags.filter(fn).length])
+    .filter(([, n]) => n > 0)
+    .map(([label, n]) => `<span><b>M${label}</b> ${n}</span>`)
+    .join("");
+  const depth = [
+    ["sığ <70 km", (d) => d < 70],
+    ["orta 70–300", (d) => d >= 70 && d < 300],
+    ["derin >300", (d) => d >= 300],
+  ]
+    .map(
+      ([label, fn]) =>
+        `<span><b>${label}</b> ${quakes.filter((q) => fn(q.depthKm)).length}</span>`
+    )
+    .join("");
+  const biggest = quakes[quakes.length - 1];
+  const feedLabel = document.getElementById("quake-feed").selectedOptions[0].textContent;
+  const gr = gutenbergRichter(mags);
+  const grText =
+    gr.b != null
+      ? `b = <b>${fmtNum(gr.b, 2)}</b> · Mc = ${fmtNum(gr.mc, 1)} · n = ${gr.n}` +
+        `<br><span class="stat-hint">Küresel ortalama b ≈ 1. b &lt; 1 büyük depremlerin görece ` +
+        `fazla, b &gt; 1 küçüklerin fazla olduğunu gösterir. Küresel katalog M4,5 altında eksik ` +
+        `olduğundan yalnızca Mc üstü (kesikli çizginin sağı) kullanılır.</span>`
+      : `<span class="stat-hint">b değeri için yeterli veri yok ` +
+        `(Mc = ${fmtNum(gr.mc, 1)} üstünde en az 50 deprem gerekir; ` +
+        `"Son 30 gün · M4.5+" seçeneğini dene).</span>`;
+  box.innerHTML =
+    `<div class="quake-summary"><div>` +
+    `<div class="stat-row"><span class="stat-label">Kaynak</span>` +
+    `<span>${escHtml(feedLabel)} · <b>${quakes.length}</b> deprem</span></div>` +
+    (biggest
+      ? `<div class="stat-row"><span class="stat-label">En büyük</span>` +
+        `<span><b>M${fmtNum(biggest.mag, 1)}</b> ${escHtml(biggest.place)}</span></div>`
+      : "") +
+    `<div class="stat-row"><span class="stat-label">Büyüklük</span>${buckets}</div>` +
+    `<div class="stat-row"><span class="stat-label">Derinlik</span>${depth}</div>` +
+    `<div class="stat-row"><span class="stat-label">Gutenberg–Richter</span><span>${grText}</span></div>` +
+    `</div><div class="gr-wrap"><span class="stat-label">log N(≥M) – M</span>${grPlotSvg(gr)}</div></div>`;
+}
+
+// ---- Tablo ----
+function quakeTableRows() {
+  return quakes.map((q) => ({ ...q, tsunamiText: q.tsunami ? "uyarı" : "" }));
+}
+
+function baseRows() {
+  if (dataView === "countries") return countryTable || [];
+  if (dataView === "sites") return (spaceStats && spaceStats.sites) || [];
+  if (dataView === "quakes") return quakeTableRows();
+  return satTableRows();
 }
 
 function currentRows() {
-  const rows =
-    dataView === "countries"
-      ? countryTable || []
-      : dataView === "sites"
-      ? (spaceStats && spaceStats.sites) || []
-      : satTableRows();
+  const all = baseRows();
+  const t = toolsFor(dataView);
   const q = dataFilter.trim().toLocaleLowerCase("tr");
-  const filtered = q
-    ? rows.filter((r) =>
-        Object.values(r).some(
-          (v) => v != null && String(v).toLocaleLowerCase("tr").includes(q)
-        )
-      )
-    : rows.slice();
+  const conds = t.conds.filter((c) => c.value != null);
+  const filtered = all.filter((r) => {
+    if (t.region && r.region !== t.region) return false;
+    for (const c of conds) {
+      const v = r[c.key];
+      if (v == null) return false;
+      if (c.op === ">=" ? v < c.value : v > c.value) return false;
+    }
+    if (!q) return true;
+    return Object.entries(r).some(
+      ([k, v]) =>
+        k !== "years" &&
+        v != null &&
+        typeof v !== "object" &&
+        String(v).toLocaleLowerCase("tr").includes(q)
+    );
+  });
   const col = DATA_COLUMNS[dataView].find((c) => c.key === dataSort.key);
   filtered.sort((a, b) => {
     const x = a[dataSort.key];
@@ -2769,14 +3188,14 @@ function currentRows() {
     if (col && col.type !== "text") return (x - y) * dataSort.dir;
     return String(x).localeCompare(String(y), "tr") * dataSort.dir;
   });
-  return filtered;
+  return { rows: filtered, total: all.length };
 }
 
 function renderDataTable() {
-  const cols = DATA_COLUMNS[dataView];
-  let rows;
+  const cols = visibleColumns();
+  let rows, total;
   try {
-    rows = currentRows();
+    ({ rows, total } = currentRows());
   } catch (err) {
     document.getElementById("data-count").textContent = `Hata: ${err.message}`;
     console.error("Veri tablosu hatasi:", err);
@@ -2797,82 +3216,139 @@ function renderDataTable() {
       else dataSort = { key: c.key, dir: c.type === "text" ? 1 : -1 };
       renderDataTable();
     });
+    if (dataView === "countries" && c.scale) {
+      const mapBtn = document.createElement("button");
+      mapBtn.className = "th-map" + (choroplethMode === c.key ? " active" : "");
+      mapBtn.textContent = "◐";
+      mapBtn.title = "Haritada göster";
+      mapBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        closeDataWindow();
+        applyChoropleth(c.key);
+      });
+      th.appendChild(mapBtn);
+    }
     tr.appendChild(th);
   }
   thead.appendChild(tr);
 
   tbody.innerHTML = "";
+  // Her sutunun en guncel yili: bundan 3+ yil eski degerler soluk gosterilir,
+  // farkli yillarin degerleri yan yana karsilastirmayi yaniltmasin.
+  const newestYear = {};
+  if (dataView === "countries") {
+    for (const r of rows)
+      for (const [k, y] of Object.entries(r.years || {}))
+        newestYear[k] = Math.max(newestYear[k] || 0, y);
+  }
   for (const r of rows.slice(0, 400)) {
     const rowEl = document.createElement("tr");
     for (const c of cols) {
       const td = document.createElement("td");
       td.textContent = fmtCell(r[c.key], c.type);
       if (c.type !== "text") td.className = "num";
+      const year = r.years && r.years[c.key];
+      if (year && r[c.key] != null) {
+        td.title = `${year} verisi`;
+        if (newestYear[c.key] - year >= 3) td.classList.add("stale");
+      }
       rowEl.appendChild(td);
     }
+    rowEl.classList.add("clickable");
     if (dataView === "sites") {
-      rowEl.classList.add("clickable");
       rowEl.addEventListener("click", () => {
         closeDataWindow();
         setStation(r.lat, r.lng);
         globe.pointOfView({ lat: r.lat, lng: r.lng, altitude: 1.4 }, 900);
       });
     } else if (dataView === "countries") {
-      rowEl.classList.add("clickable");
       rowEl.addEventListener("click", () => {
         closeDataWindow();
         showCountry(r.code);
       });
+    } else if (dataView === "quakes") {
+      rowEl.addEventListener("click", () => {
+        closeDataWindow();
+        const cb = document.getElementById("quakes-toggle");
+        if (!cb.checked) {
+          cb.checked = true;
+          showQuakes = true;
+          document.getElementById("quake-options").classList.remove("hidden");
+          renderQuakes();
+        }
+        globe.controls().autoRotate = false;
+        globe.pointOfView({ lat: r.lat, lng: r.lng, altitude: 1.2 }, 900);
+      });
     } else {
       const sat = satData.find((s) => s.name === r.name);
       if (sat) {
-        rowEl.classList.add("clickable");
         rowEl.addEventListener("click", () => {
           closeDataWindow();
           showSatellite(sat);
         });
+      } else {
+        rowEl.classList.remove("clickable");
       }
     }
     tbody.appendChild(rowEl);
   }
 
   renderStatsSummary();
-  const note =
-    dataView === "countries" && dataError ? ` · ${dataError}` : "";
+  const note = dataView === "countries" && dataError ? ` · ${dataError}` : "";
+  const shown = rows.length === total ? `${total}` : `${rows.length} / ${total}`;
   document.getElementById("data-count").textContent =
-    `${rows.length} satır${rows.length > 400 ? " (ilk 400 gösteriliyor)" : ""}${note}`;
+    `${shown} satır${rows.length > 400 ? " (ilk 400 gösteriliyor)" : ""}${note}`;
+  const t = toolsFor(dataView);
+  const nActive = t.conds.filter((c) => c.value != null).length + (t.region ? 1 : 0);
+  document.getElementById("data-tools-btn").textContent =
+    `⚙ Filtre & sütunlar${nActive ? ` (${nActive})` : ""}`;
 }
 
 function downloadCsv() {
-  const cols = DATA_COLUMNS[dataView];
-  const rows = currentRows();
+  const cols = visibleColumns();
+  const { rows } = currentRows();
   const esc = (v) => {
     if (v == null) return "";
     const s = String(v).replace(/"/g, '""');
     return /[";\n]/.test(s) ? `"${s}"` : s;
   };
+  const cell = (r, c) =>
+    c.type === "datetime" && r[c.key] != null ? new Date(r[c.key]).toISOString() : r[c.key];
   const lines = [cols.map((c) => esc(c.label)).join(";")];
-  for (const r of rows) lines.push(cols.map((c) => esc(r[c.key])).join(";"));
-  const blob = new Blob(["\ufeff" + lines.join("\r\n")], {
+  for (const r of rows) lines.push(cols.map((c) => esc(cell(r, c))).join(";"));
+  // Basa BOM: Excel Turkce karakterleri dogru acsin
+  const blob = new Blob(["﻿" + lines.join("\r\n")], {
     type: "text/csv;charset=utf-8;",
   });
+  const names = {
+    countries: "ulkeler",
+    satellites: "uydular",
+    sites: "firlatma-sahalari",
+    quakes: "depremler",
+  };
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `${dataView === "countries" ? "ulkeler" : "uydular"}-${new Date()
-    .toISOString()
-    .slice(0, 10)}.csv`;
+  a.download = `${names[dataView]}-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
   URL.revokeObjectURL(a.href);
+}
+
+async function ensureViewData() {
+  if (dataView === "countries") await ensureCountryTable();
+  if (dataView === "sites") await ensureSpaceStats();
+  if (dataView === "quakes" && !quakeFeedLoaded)
+    await loadQuakes(document.getElementById("quake-feed").value);
 }
 
 async function openDataWindow() {
   document.getElementById("data-window").classList.remove("hidden");
   document.getElementById("data-count").textContent = "yükleniyor…";
   try {
-    if (dataView === "countries") await ensureCountryTable();
+    await ensureViewData();
   } catch (err) {
     console.error("Veri penceresi:", err);
   }
+  renderDataTools();
   renderDataTable();
 }
 
@@ -2883,21 +3359,29 @@ function closeDataWindow() {
 // Olay baglama: delegasyon kullanilir, boylece yukleme sirasindan bagimsiz calisir.
 document.addEventListener("click", async (ev) => {
   const el = ev.target.closest(
-    "#data-btn, #data-close, #data-csv, .data-tab"
+    "#data-btn, #data-close, #data-csv, #data-tools-btn, .data-tab"
   );
   if (!el) return;
   try {
     if (el.id === "data-btn") return openDataWindow();
     if (el.id === "data-close") return closeDataWindow();
     if (el.id === "data-csv") return downloadCsv();
+    if (el.id === "data-tools-btn") {
+      const box = document.getElementById("data-tools");
+      const open = !box.classList.toggle("hidden");
+      el.setAttribute("aria-expanded", String(open));
+      renderDataTools();
+      return;
+    }
     if (el.classList.contains("data-tab")) {
       dataView = el.dataset.view;
-      dataSort = { key: dataView === "sites" ? "count" : "name", dir: dataView === "sites" ? -1 : 1 };
+      dataSort = { ...DATA_DEFAULT_SORT[dataView] };
       document
         .querySelectorAll(".data-tab")
         .forEach((b) => b.classList.toggle("active", b === el));
-      if (dataView === "countries") await ensureCountryTable();
-      if (dataView === "sites") await ensureSpaceStats();
+      document.getElementById("data-count").textContent = "yükleniyor…";
+      await ensureViewData();
+      renderDataTools();
       renderDataTable();
     }
   } catch (err) {
@@ -2983,3 +3467,6 @@ document.addEventListener("keydown", (ev) => {
   }
   if (ev.key === "Escape") closeDataWindow();
 });
+
+// DATA_COLUMNS tanimlandiktan sonra calismali
+setupChoroplethSelect();

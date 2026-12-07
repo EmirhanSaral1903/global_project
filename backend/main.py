@@ -342,79 +342,64 @@ def space_stats() -> dict:
     return stats
 
 
+INDICATORS_FILE = DATA_DIR / "indicators.json"
+
+# indicators.json'dan tabloya giden sayisal sutunlar
+TABLE_INDICATORS = (
+    "population", "gdp", "gdp_per_capita", "inflation", "unemployment",
+    "military", "military_pct_gdp", "armed_forces", "life_expectancy",
+    "urbanization", "internet", "literacy", "co2_per_capita",
+)
+
+
 @app.get("/api/table")
 def country_table() -> list[dict]:
-    """Ulke bazli sayisal tablo — veri penceresi ve disa aktarim icin."""
+    """Ulke bazli sayisal tablo — veri penceresi, harita boyama ve siralama icin.
+
+    Her satirda `years` alani, degerin hangi yila ait oldugunu verir
+    (World Bank'ta son yil ulkeden ulkeye degisir).
+    """
     countries = load_json(COUNTRIES_FILE, required=True)
-    series = load_json(SERIES_FILE, required=False)
+    indicators = load_json(INDICATORS_FILE, required=False)
     extra = load_json(EXTRA_FILE, required=False)
-
-    def latest(code: str, key: str):
-        vals = series.get(code, {}).get(key)
-        return vals[-1][1] if vals else None
-
-    def latest_year(code: str, key: str):
-        vals = series.get(code, {}).get(key)
-        return vals[-1][0] if vals else None
 
     rows = []
     for code, d in countries.items():
         ex = extra.get(code, {})
-        pop = latest(code, "population") or d.get("population") or None
-        area = d.get("area_km2") or None
-        gdp = latest(code, "gdp")
-        mil = latest(code, "military")
+        ind = indicators.get(code, {})
+        row = {
+            "code": code,
+            "name": ex.get("overrides", {}).get("name_tr") or d.get("name", ""),
+            "name_en": d.get("name", ""),
+            "region": REGION_OVERRIDES.get(code, d.get("region", "")),
+            "capital": (d.get("capital") or [None])[0],
+            "area_km2": d.get("area_km2") or None,
+            "latlng": d.get("latlng"),
+        }
+        years = {}
+        for key in TABLE_INDICATORS:
+            value, year = ind.get(key, (None, None))
+            row[key] = value
+            if year:
+                years[key] = year
+        if not row["population"] and d.get("population"):
+            row["population"] = d["population"]
 
-        sat_payloads = sat_active = None
-        space = ex.get("space", {})
-        m = re.match(r"(\d+)\s*\(aktif:\s*(\d+)\)", space.get("Yörüngedeki yükler", ""))
+        pop, area, gdp, mil = row["population"], row["area_km2"], row["gdp"], row["military"]
+        row["density"] = pop / area if pop and area else None
+        row["military_per_capita"] = mil / pop if mil and pop else None
+        if "military" in years:
+            years["military_per_capita"] = years["military"]
+
+        row["satellites"] = row["satellites_active"] = None
+        m = re.match(r"(\d+)\s*\(aktif:\s*(\d+)\)", ex.get("space", {}).get("Yörüngedeki yükler", ""))
         if m:
-            sat_payloads, sat_active = int(m.group(1)), int(m.group(2))
+            row["satellites"], row["satellites_active"] = int(m.group(1)), int(m.group(2))
 
-        rows.append(
-            {
-                "code": code,
-                "name": ex.get("overrides", {}).get("name_tr") or d.get("name", ""),
-                "name_en": d.get("name", ""),
-                "region": d.get("region", ""),
-                "capital": (d.get("capital") or [None])[0],
-                "population": pop,
-                "population_year": latest_year(code, "population"),
-                "area_km2": area,
-                "density": (pop / area) if pop and area else None,
-                "gdp": gdp,
-                "gdp_per_capita": (gdp / pop) if gdp and pop else None,
-                "inflation": latest(code, "inflation"),
-                "military": mil,
-                "military_pct_gdp": (mil / gdp * 100) if mil and gdp else None,
-                "military_per_capita": (mil / pop) if mil and pop else None,
-                "satellites": sat_payloads,
-                "satellites_active": sat_active,
-                "latlng": d.get("latlng"),
-            }
-        )
+        row["years"] = years
+        rows.append(row)
     rows.sort(key=lambda r: r["name"])
     return rows
-
-
-@app.get("/api/metrics")
-def metrics() -> dict:
-    countries = load_json(COUNTRIES_FILE, required=True)
-    series = load_json(SERIES_FILE, required=False)
-
-    def latest(code: str, key: str):
-        vals = series.get(code, {}).get(key)
-        return vals[-1][1] if vals else None
-
-    out = {}
-    for code, d in countries.items():
-        out[code] = {
-            "area_km2": d.get("area_km2") or 0,
-            "population": latest(code, "population") or d.get("population") or 0,
-            "gdp": latest(code, "gdp") or 0,
-            "military": latest(code, "military") or 0,
-        }
-    return out
 
 
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

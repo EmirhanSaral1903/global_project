@@ -46,6 +46,24 @@ SERIES_INDICATORS = {
     "MS.MIL.XPND.CD": "military",
 }
 SERIES_RANGE = "1985:2035"
+
+# Ham (sayisal) gosterge degerleri: tablo, harita boyama ve siralama icin.
+INDICATORS_OUT = DATA_DIR / "indicators.json"
+INDICATOR_KEYS = {
+    "SP.POP.TOTL": "population",
+    "NY.GDP.MKTP.CD": "gdp",
+    "NY.GDP.PCAP.CD": "gdp_per_capita",
+    "FP.CPI.TOTL.ZG": "inflation",
+    "SL.UEM.TOTL.ZS": "unemployment",
+    "MS.MIL.XPND.CD": "military",
+    "MS.MIL.XPND.GD.ZS": "military_pct_gdp",
+    "MS.MIL.TOTL.P1": "armed_forces",
+    "SP.DYN.LE00.IN": "life_expectancy",
+    "SP.URB.TOTL.IN.ZS": "urbanization",
+    "IT.NET.USER.ZS": "internet",
+    "SE.ADT.LITR.ZS": "literacy",
+    "EN.GHG.CO2.PC.CE.AR5": "co2_per_capita",
+}
 SERIES_OUT = DATA_DIR / "series.json"
 
 SATCAT_URL = "https://celestrak.org/pub/satcat.csv"
@@ -252,7 +270,17 @@ def fetch_indicator_range(indicator: str, valid_codes: set) -> dict:
     return best
 
 
-def fetch_wb_sections(valid_codes: set) -> dict:
+def build_indicators(raw: dict) -> dict:
+    """{ulke: {anahtar: [deger, yil]}} — World Bank ham verisinden."""
+    out = {}
+    for indicator, key in INDICATOR_KEYS.items():
+        for code, (value, year) in raw.get(indicator, {}).items():
+            yr = int(year) if str(year).isdigit() else None
+            out.setdefault(code, {})[key] = [value, yr]
+    return out
+
+
+def fetch_wb_sections(valid_codes: set) -> tuple[dict, dict]:
     result = {}
     raw = {}
     for section, indicators in (
@@ -291,7 +319,7 @@ def fetch_wb_sections(valid_codes: set) -> dict:
             result[code]["military"]["Kişi başına harcama"] = (
                 f"{fmt_int(s_val / p_val)} $ ({s_year})"
             )
-    return result
+    return result, raw
 
 
 def fetch_satcat(valid_codes: set) -> dict:
@@ -541,7 +569,12 @@ def main() -> None:
     valid_codes = set(json.loads(COUNTRIES_FILE.read_text(encoding="utf-8")))
 
     result = {}
-    merge(result, fetch_wb_sections(valid_codes))
+    wb_sections, wb_raw = fetch_wb_sections(valid_codes)
+    merge(result, wb_sections)
+    indicators = build_indicators(wb_raw)
+    if indicators:
+        INDICATORS_OUT.write_text(json.dumps(indicators), encoding="utf-8")
+        print(f"Wrote indicators for {len(indicators)} countries -> {INDICATORS_OUT}")
     merge(result, fetch_space_agencies(valid_codes))
     merge(result, fetch_satcat(valid_codes))
     merge(result, fetch_wiki_links(valid_codes))

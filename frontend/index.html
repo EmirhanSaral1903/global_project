@@ -24,12 +24,12 @@
 
   <div class="layer-box">
     <p class="layer-title">Katmanlar</p>
-    <div class="layer-group">
-      <label><input type="radio" name="choropleth" value="none" checked /> Yok</label>
-      <label><input type="radio" name="choropleth" value="density" /> Nüfus yoğunluğu</label>
-      <label><input type="radio" name="choropleth" value="gdp" /> GSYH</label>
-      <label><input type="radio" name="choropleth" value="military" /> Askeri harcama</label>
-    </div>
+    <label class="choro-row">
+      <span>Harita boyama</span>
+      <select id="choropleth-select" aria-label="Haritada gösterilecek gösterge">
+        <option value="none">Yok</option>
+      </select>
+    </label>
     <p id="layer-status" class="layer-status"></p>
     <label class="layer-check"><input type="checkbox" id="plates-toggle" /><span>Tektonik levha sınırları</span></label>
     <label class="layer-check no-border"><input type="checkbox" id="sites-toggle" /><span>Fırlatma sahaları</span></label>
@@ -51,6 +51,7 @@
     <div id="choropleth-legend" class="choropleth-legend hidden">
       <div class="legend-gradient"></div>
       <div class="legend-labels"><span id="legend-min"></span><span id="legend-max"></span></div>
+      <p id="legend-note" class="legend-note"></p>
     </div>
   </div>
 
@@ -153,12 +154,15 @@
         <button class="data-tab active" data-view="countries">Ülkeler</button>
         <button class="data-tab" data-view="satellites">Uydular</button>
         <button class="data-tab" data-view="sites">Fırlatma sahaları</button>
+        <button class="data-tab" data-view="quakes">Depremler</button>
       </div>
-      <input id="data-filter" type="text" placeholder="Filtrele…" autocomplete="off" />
+      <input id="data-filter" type="text" placeholder="Ara…" autocomplete="off" />
+      <button id="data-tools-btn" class="data-action" aria-expanded="false">⚙ Filtre &amp; sütunlar</button>
       <span id="data-count" class="data-count"></span>
       <button id="data-csv" class="data-action">CSV indir</button>
       <button id="data-close" class="data-action">Kapat</button>
     </div>
+    <div id="data-tools" class="data-tools hidden"></div>
     <div id="data-summary" class="data-summary hidden"></div>
     <div class="data-body">
       <table id="data-table"><thead></thead><tbody></tbody></table>

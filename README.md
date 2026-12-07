@@ -17,7 +17,8 @@ Backend **FastAPI**, frontend ise build adımı gerektirmeyen saf JavaScript + [
 - Ülkeye tıklayınca bayrak, başkent, nüfus, yüzölçümü, para birimi, diller, saat dilimi ve yerel saat
 - **Toplum / Ekonomi / Askeri / Uzay** sekmeleri ve 1985'ten bugüne zaman serisi grafikleri (nüfus, GSYH, enflasyon, askeri harcama)
 - Komşu ülkeler arasında tek tıkla geçiş, Türkçe ülke adlarıyla arama
-- Choropleth katmanları: nüfus yoğunluğu, GSYH, askeri harcama
+- **Harita boyama:** 18 göstergeden herhangi biri (nüfus, GSYH, enflasyon, işsizlik, yaşam beklentisi, internet kullanımı, CO₂, askeri harcama, uydu sayısı…); üzerine gelince değer ve yılı
+- **Sıralama sekmesi:** ülkenin her göstergede dünyadaki sırası, yüzdelik çubuğu ve bölge medyanıyla karşılaştırma
 
 ### 🛰️ Uydular
 - CelesTrak TLE verisiyle **SGP4** yörünge yayılımı ve gerçek zamanlı konum
@@ -40,7 +41,11 @@ Backend **FastAPI**, frontend ise build adımı gerektirmeyen saf JavaScript + [
 - WGS84 elipsoidi üzerinde **Vincenty** mesafe ve alan ölçümü
 
 ### 📊 Veri penceresi
-- Ülke, uydu ve fırlatma sahası tabloları; filtreleme ve **CSV dışa aktarma**
+- Ülke, uydu, fırlatma sahası ve **deprem** tabloları; sıralama, arama ve **CSV dışa aktarma**
+- **Filtreler:** bölge ve sayısal koşullar (örn. nüfus ≥ 10 mn, yaşam beklentisi ≤ 80); `10 mn`, `1,5 mr`, `2.500` gibi Türkçe yazımlar
+- **Sütun seçimi** (tarayıcıda hatırlanır), her sütun başlığından tek tıkla haritada gösterme
+- Her değerin yılı ipucu olarak gösterilir; en güncel yıldan 3+ yıl eski değerler soluk renkte
+- **Deprem istatistikleri:** büyüklük ve derinlik dağılımı, **Gutenberg–Richter** grafiği ve b değeri (Aki en büyük olabilirlik kestirimi)
 - Kısayol: `D` aç/kapat, `Esc` kapat
 
 ## Kurulum
@@ -75,7 +80,7 @@ Statik veriler repoda hazır gelir. Güncellemek istersen:
 ```bash
 cd backend
 python seed_data.py    # ülke temel bilgileri -> data/countries.json
-python seed_extra.py   # World Bank + Wikidata + CelesTrak SATCAT -> extra_info.json, series.json, space_stats.json
+python seed_extra.py   # World Bank + Wikidata + CelesTrak SATCAT -> extra_info.json, indicators.json, series.json, space_stats.json
 ```
 
 Sunucuyu yeniden başlatmaya gerek yoktur; değişen dosyalar otomatik olarak yeniden okunur.
@@ -111,8 +116,7 @@ frontend/
 | `GET /api/countries` | Ülke listesi |
 | `GET /api/countries/{iso3}` | Ülke detayı |
 | `GET /api/series/{iso3}` | Zaman serileri |
-| `GET /api/metrics` | Choropleth için ülke metrikleri |
-| `GET /api/table` | Veri penceresi tablosu |
+| `GET /api/table` | Ülke tablosu: tüm sayısal göstergeler ve her birinin yılı |
 | `GET /api/satellites` | TLE listesi |
 | `GET /api/space-stats` | Uzay istatistikleri ve fırlatma sahaları |
 | `GET /api/plate-boundaries` | Levha sınırları (GeoJSON) |
