@@ -60,7 +60,7 @@ python -m uvicorn main:app --host 127.0.0.1 --port 8000
 
 Ardından tarayıcıda <http://localhost:8000> adresini aç.
 
-> İlk açılışta uydu verisi CelesTrak'ten çekilir; bu 20–30 saniye sürebilir. Sonrasında veri 6 saat boyunca önbellekten (`backend/data/tle_cache.json`) okunur.
+> Sunucu açılır açılmaz uydu verisi arka planda CelesTrak'ten çekilir (20–30 sn). Veri önbellekte (`backend/data/tle_cache.json`) tutulur ve 6 saatte bir arka planda yenilenir.
 
 ### Veriyi güncellemek (isteğe bağlı)
 
@@ -73,6 +73,16 @@ python seed_extra.py   # World Bank + Wikidata + CelesTrak SATCAT -> extra_info.
 ```
 
 Sunucuyu yeniden başlatmaya gerek yoktur; değişen dosyalar otomatik olarak yeniden okunur.
+
+## Yayına alma (Render)
+
+Repoda hazır bir [`render.yaml`](render.yaml) bulunur.
+
+1. [render.com](https://render.com) üzerinde GitHub hesabınla giriş yap.
+2. **New → Blueprint** seç ve bu repoyu bağla.
+3. Ayarlar dosyadan okunur; **Apply** de.
+
+Her `main` push'unda otomatik olarak yeniden yayınlanır. Ücretsiz planda servis 15 dakika kullanılmazsa uyur; ilk istek 30–60 saniye sürebilir.
 
 ## Proje yapısı
 

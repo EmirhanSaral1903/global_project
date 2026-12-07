@@ -1,7 +1,9 @@
 import json
 import re
+import threading
 import time
 import urllib.request
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -47,7 +49,51 @@ REGION_OVERRIDES = {
     "TUR": "Avrupa",
 }
 
-app = FastAPI(title="Interactive Globe API")
+_tle_lock = threading.Lock()
+
+
+def tle_cache_fresh() -> bool:
+    return TLE_CACHE.exists() and time.time() - TLE_CACHE.stat().st_mtime < TLE_MAX_AGE_S
+
+
+def refresh_tle_cache() -> None:
+    """CelesTrak'ten TLE ceker ve cache'e yazar. Kilit sayesinde ayni anda tek indirme yapilir."""
+    with _tle_lock:
+        if tle_cache_fresh():
+            return
+        try:
+            sats = fetch_tles_from_celestrak()
+            if not sats:
+                return
+            merged = sats
+            if TLE_CACHE.exists():
+                try:
+                    old_sats = json.loads(TLE_CACHE.read_text(encoding="utf-8"))
+                    names = {s["name"] for s in sats}
+                    merged = sats + [s for s in old_sats if s["name"] not in names]
+                except json.JSONDecodeError:
+                    pass
+            tmp = TLE_CACHE.with_suffix(".tmp")
+            tmp.write_text(json.dumps(merged), encoding="utf-8")
+            tmp.replace(TLE_CACHE)
+        except Exception as e:
+            print(f"UYARI: TLE guncellemesi basarisiz: {e}")
+
+
+def refresh_tle_in_background() -> None:
+    if not _tle_lock.locked():
+        threading.Thread(target=refresh_tle_cache, daemon=True).start()
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Sunucu acilir acilmaz TLE'leri arka planda cek; ilk ziyaretci beklemesin.
+    if not tle_cache_fresh():
+        refresh_tle_in_background()
+    yield
+
+
+app = FastAPI(title="Interactive Globe API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -190,27 +236,10 @@ def fetch_tles_from_celestrak() -> list[dict]:
 
 @app.get("/api/satellites")
 def satellites() -> list[dict]:
-    cache_fresh = (
-        TLE_CACHE.exists()
-        and time.time() - TLE_CACHE.stat().st_mtime < TLE_MAX_AGE_S
-    )
-    if not cache_fresh:
-        try:
-            sats = fetch_tles_from_celestrak()
-            if sats:
-                merged = sats
-                if TLE_CACHE.exists():
-                    try:
-                        old_sats = json.loads(TLE_CACHE.read_text(encoding="utf-8"))
-                        names = {s["name"] for s in sats}
-                        merged = sats + [s for s in old_sats if s["name"] not in names]
-                    except json.JSONDecodeError:
-                        pass
-                tmp = TLE_CACHE.with_suffix(".tmp")
-                tmp.write_text(json.dumps(merged), encoding="utf-8")
-                tmp.replace(TLE_CACHE)
-        except Exception as e:
-            print(f"UYARI: TLE guncellemesi basarisiz: {e}")
+    if not TLE_CACHE.exists():
+        refresh_tle_cache()  # cache hic yoksa beklemek zorunda (arka plan indirmesi suruyorsa onu bekler)
+    elif not tle_cache_fresh():
+        refresh_tle_in_background()  # eski cache'i hemen don, arka planda yenile
     if not TLE_CACHE.exists():
         raise HTTPException(
             503,
