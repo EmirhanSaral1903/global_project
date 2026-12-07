@@ -4,6 +4,10 @@
 
 Backend **FastAPI**, frontend ise build adımı gerektirmeyen saf JavaScript + [globe.gl](https://github.com/vasturiano/globe.gl) ile yazılmıştır.
 
+**🔗 Canlı demo: <https://global-project-xe8r.onrender.com/>**
+
+> Ücretsiz sunucuda çalışır; bir süre ziyaret edilmediyse ilk açılış 30–60 saniye sürebilir.
+
 <!-- Ekran görüntüsü: docs/screenshot.png ekleyip aşağıdaki satırın yorumunu kaldır -->
 <!-- ![Ekran görüntüsü](docs/screenshot.png) -->
 
