@@ -1,2 +1,122 @@
-# global_project
+# 🌍 Interactive Globe
 
+Ülke verileri, canlı uydu takibi ve yer bilimi katmanlarını tek bir 3D dünya küresinde birleştiren, tarayıcıda çalışan bir görselleştirme uygulaması.
+
+Backend **FastAPI**, frontend ise build adımı gerektirmeyen saf JavaScript + [globe.gl](https://github.com/vasturiano/globe.gl) ile yazılmıştır.
+
+<!-- Ekran görüntüsü: docs/screenshot.png ekleyip aşağıdaki satırın yorumunu kaldır -->
+<!-- ![Ekran görüntüsü](docs/screenshot.png) -->
+
+## Özellikler
+
+### 🗺️ Ülkeler
+- Ülkeye tıklayınca bayrak, başkent, nüfus, yüzölçümü, para birimi, diller, saat dilimi ve yerel saat
+- **Toplum / Ekonomi / Askeri / Uzay** sekmeleri ve 1985'ten bugüne zaman serisi grafikleri (nüfus, GSYH, enflasyon, askeri harcama)
+- Komşu ülkeler arasında tek tıkla geçiş, Türkçe ülke adlarıyla arama
+- Choropleth katmanları: nüfus yoğunluğu, GSYH, askeri harcama
+
+### 🛰️ Uydular
+- CelesTrak TLE verisiyle **SGP4** yörünge yayılımı ve gerçek zamanlı konum
+- ISS, Türksat, Göktürk, İMECE, GNSS takımyıldızları (GPS, GLONASS, Galileo, BeiDou) ve yer gözlem uyduları (Sentinel, Landsat, SPOT…)
+- Yer izleri, kapsama daireleri, EO tarama şeritleri, gündüz/gece sınırı, uydunun gölgede olup olmadığı
+- Kapsama birikimi haritası ve zaman hızlandırma (1×, 60×, 600×)
+- Kamerayla uydu takibi
+
+### 📡 Yer istasyonu
+- Sağ tıkla ya da koordinat girerek istasyon kurma
+- 24 saatlik geçiş tahmini, elevation maskesi, **sky plot**
+- GNSS için **DOP** (GDOP/PDOP/HDOP/VDOP) hesabı
+- Koordinatların UTM ve MGRS karşılıkları
+
+### 🌋 Yer bilimi ve ölçüm
+- Tektonik levha sınırları (PB2002) ve seçilen noktada **NNR-MORVEL56** Euler kutbuyla levha hızı
+- Fırlatma sahaları
+- WGS84 elipsoidi üzerinde **Vincenty** mesafe ve alan ölçümü
+
+### 📊 Veri penceresi
+- Ülke, uydu ve fırlatma sahası tabloları; filtreleme ve **CSV dışa aktarma**
+- Kısayol: `D` aç/kapat, `Esc` kapat
+
+## Kurulum
+
+Gereksinimler: **Python 3.10+** ve modern bir tarayıcı.
+
+```bash
+git clone https://github.com/EmirhanSaral1903/global_project.git
+cd global_project
+pip install -r backend/requirements.txt
+```
+
+### Çalıştırma
+
+**Windows:** `baslat.bat` dosyasına çift tıkla. Pencere açmadan çalıştırmak için `baslat-sessiz.vbs` kullanabilirsin.
+
+**Diğer sistemler / elle çalıştırma:**
+
+```bash
+cd backend
+python -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+Ardından tarayıcıda <http://localhost:8000> adresini aç.
+
+> İlk açılışta uydu verisi CelesTrak'ten çekilir; bu 20–30 saniye sürebilir. Sonrasında veri 6 saat boyunca önbellekten (`backend/data/tle_cache.json`) okunur.
+
+### Veriyi güncellemek (isteğe bağlı)
+
+Statik veriler repoda hazır gelir. Güncellemek istersen:
+
+```bash
+cd backend
+python seed_data.py    # ülke temel bilgileri -> data/countries.json
+python seed_extra.py   # World Bank + Wikidata + CelesTrak SATCAT -> extra_info.json, series.json, space_stats.json
+```
+
+Sunucuyu yeniden başlatmaya gerek yoktur; değişen dosyalar otomatik olarak yeniden okunur.
+
+## Proje yapısı
+
+```
+backend/
+  main.py            FastAPI uygulaması ve API uç noktaları
+  seed_data.py       Ülke verisini indirir
+  seed_extra.py      Ekonomi, askeri, toplum, uzay verilerini ve zaman serilerini üretir
+  data/              GeoJSON ve JSON veri dosyaları
+frontend/
+  index.html, main.js, style.css
+  vendor/            globe.gl, satellite.js ve doku görselleri
+```
+
+## API
+
+| Uç nokta | Açıklama |
+|---|---|
+| `GET /api/boundaries` | Ülke sınırları (GeoJSON) |
+| `GET /api/countries` | Ülke listesi |
+| `GET /api/countries/{iso3}` | Ülke detayı |
+| `GET /api/series/{iso3}` | Zaman serileri |
+| `GET /api/metrics` | Choropleth için ülke metrikleri |
+| `GET /api/table` | Veri penceresi tablosu |
+| `GET /api/satellites` | TLE listesi |
+| `GET /api/space-stats` | Uzay istatistikleri ve fırlatma sahaları |
+| `GET /api/plate-boundaries` | Levha sınırları (GeoJSON) |
+| `GET /api/plate?lat=&lng=` | Noktadaki tektonik levha |
+
+Etkileşimli dokümantasyon: <http://localhost:8000/docs>
+
+## Veri kaynakları ve atıflar
+
+| Veri | Kaynak | Lisans |
+|---|---|---|
+| Ülke sınırları | [Natural Earth](https://www.naturalearthdata.com/) (1:110m Admin-0) | Kamu malı |
+| Ülke temel bilgileri | [countries.dev](https://countries.dev/) | Kaynağın koşulları |
+| Ekonomi, askeri, toplum göstergeleri | [World Bank Open Data](https://data.worldbank.org/) | CC BY 4.0 |
+| Türkçe ülke adları, uzay verileri | [Wikidata](https://www.wikidata.org/) | CC0 |
+| TLE ve uydu kataloğu (SATCAT) | [CelesTrak](https://celestrak.org/) | Kaynağın koşulları |
+| Tektonik levhalar | Bird, P. (2003), *An updated digital model of plate boundaries* (PB2002) | Atıfla serbest |
+| Levha dönme kutupları | Argus, Gordon & DeMets (2011), NNR-MORVEL56 | Akademik atıf |
+| Dünya dokusu | NASA Blue Marble | Kamu malı |
+| 3D küre | [globe.gl](https://github.com/vasturiano/globe.gl) | MIT |
+| Yörünge yayılımı | [satellite.js](https://github.com/shashwatak/satellite-js) | MIT |
+
+Göstergeler kaynakların yayımladığı son yıla aittir; bazı ülkelerde veri eksik ya da eski olabilir.
