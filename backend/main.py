@@ -50,6 +50,8 @@ REGION_OVERRIDES = {
 }
 
 _tle_lock = threading.Lock()
+_tle_last_fail = 0.0
+TLE_RETRY_AFTER_S = 10 * 60
 
 
 def tle_cache_fresh() -> bool:
@@ -58,12 +60,14 @@ def tle_cache_fresh() -> bool:
 
 def refresh_tle_cache() -> None:
     """CelesTrak'ten TLE ceker ve cache'e yazar. Kilit sayesinde ayni anda tek indirme yapilir."""
+    global _tle_last_fail
     with _tle_lock:
-        if tle_cache_fresh():
+        if tle_cache_fresh() or time.time() - _tle_last_fail < TLE_RETRY_AFTER_S:
             return
         try:
             sats = fetch_tles_from_celestrak()
             if not sats:
+                _tle_last_fail = time.time()
                 return
             merged = sats
             if TLE_CACHE.exists():
@@ -77,6 +81,7 @@ def refresh_tle_cache() -> None:
             tmp.write_text(json.dumps(merged), encoding="utf-8")
             tmp.replace(TLE_CACHE)
         except Exception as e:
+            _tle_last_fail = time.time()
             print(f"UYARI: TLE guncellemesi basarisiz: {e}")
 
 
@@ -217,10 +222,14 @@ def fetch_tles_from_celestrak() -> list[dict]:
         url = f"https://celestrak.org/NORAD/elements/gp.php?{query}&FORMAT=TLE"
         req = urllib.request.Request(url, headers={"User-Agent": "globe-app/1.0"})
         try:
-            with urllib.request.urlopen(req, timeout=45) as resp:
+            with urllib.request.urlopen(req, timeout=15) as resp:
                 text = resp.read().decode("utf-8", errors="replace")
         except Exception as e:
             print(f"UYARI: CelesTrak {query} alinamadi: {e}")
+            if not sats:
+                # Ilk sorgu bile basarisizsa sunucu CelesTrak'e ulasamiyor
+                # (bazi bulut IP'leri engelli); digerlerini deneyip beklemeyelim.
+                break
             continue
         parsed = parse_tle_text(text, group)
         if not parsed:
@@ -232,6 +241,12 @@ def fetch_tles_from_celestrak() -> list[dict]:
                 seen.add(sat["name"])
         print(f"CelesTrak {query}: {len(parsed)} uydu")
     return sats
+
+
+@app.get("/api/tle-sources")
+def tle_sources() -> list[dict]:
+    """Sunucu CelesTrak'e ulasamazsa tarayicinin dogrudan cekecegi sorgular."""
+    return [{"query": q, "group": g} for q, g in CELESTRAK_QUERIES]
 
 
 @app.get("/api/satellites")

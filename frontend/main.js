@@ -1415,11 +1415,90 @@ function renderLegend() {
   box.classList.remove("hidden");
 }
 
+const BROWSER_TLE_CACHE_KEY = "tle-cache-v1";
+const BROWSER_TLE_MAX_AGE_MS = 2 * 3600 * 1000; // CelesTrak veriyi ~2 saatte bir gunceller
+
+function parseTleText(text, group) {
+  const lines = text.split(/\r?\n/).map((l) => l.trimEnd()).filter((l) => l.trim());
+  const out = [];
+  for (let i = 0; i + 2 < lines.length; ) {
+    const [name, l1, l2] = [lines[i], lines[i + 1], lines[i + 2]];
+    if (l1.startsWith("1 ") && l2.startsWith("2 ")) {
+      out.push({ name: name.trim(), line1: l1, line2: l2, group });
+      i += 3;
+    } else {
+      i += 1;
+    }
+  }
+  return out;
+}
+
+// Sunucu CelesTrak'e ulasamazsa (bazi bulut IP'leri engelli) TLE'leri tarayicidan
+// dogrudan ceker. Sonuc localStorage'da tutulur, CelesTrak'e gereksiz yuk binmez.
+function satStatus(msg) {
+  let el = document.getElementById("sat-status");
+  if (!el) {
+    el = document.createElement("span");
+    el.id = "sat-status";
+    el.className = "hud-status";
+    statusEl.after(el);
+  }
+  el.textContent = msg ? ` · ${msg}` : "";
+}
+
+async function fetchTlesFromBrowser() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(BROWSER_TLE_CACHE_KEY) || "null");
+    if (cached && Date.now() - cached.ts < BROWSER_TLE_MAX_AGE_MS && cached.sats.length) {
+      return cached.sats;
+    }
+  } catch (_) {
+    /* bozuk cache: yok say */
+  }
+  const sources = await (await fetch(`${API_BASE}/tle-sources`)).json();
+  const sats = [];
+  const seen = new Set();
+  for (const { query, group } of sources) {
+    satStatus(`uydular CelesTrak'ten yükleniyor… (${sats.length})`);
+    try {
+      const res = await fetch(
+        `https://celestrak.org/NORAD/elements/gp.php?${query}&FORMAT=TLE`
+      );
+      if (!res.ok) continue;
+      for (const s of parseTleText(await res.text(), group)) {
+        if (!seen.has(s.name)) {
+          seen.add(s.name);
+          sats.push(s);
+        }
+      }
+    } catch (_) {
+      /* tek sorgu basarisiz: digerleriyle devam */
+    }
+  }
+  if (sats.length) {
+    try {
+      localStorage.setItem(BROWSER_TLE_CACHE_KEY, JSON.stringify({ ts: Date.now(), sats }));
+    } catch (_) {
+      /* kota dolu: cache'siz devam */
+    }
+  }
+  return sats;
+}
+
 async function loadSatellites() {
   try {
-    const res = await fetch(`${API_BASE}/satellites`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const tles = await res.json();
+    let tles = null;
+    try {
+      const res = await fetch(`${API_BASE}/satellites`);
+      if (res.ok) tles = await res.json();
+    } catch (_) {
+      /* asagida tarayici yedegine dus */
+    }
+    if (!tles || !tles.length) {
+      tles = await fetchTlesFromBrowser();
+      satStatus("");
+    }
+    if (!tles.length) throw new Error("CelesTrak'e ulaşılamadı");
     satData = tles
       .filter((t) => !EXCLUDED_SATS.has(t.name.toUpperCase()))
       .map((t) => ({
@@ -1442,7 +1521,7 @@ async function loadSatellites() {
     setupDisplayToggles();
     setInterval(tick, SAT_UPDATE_MS);
   } catch (err) {
-    statusEl.textContent += ` · uydu verisi yok (${err.message})`;
+    satStatus(`uydu verisi yok (${err.message})`);
   }
 }
 
