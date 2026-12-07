@@ -120,3 +120,7 @@ Etkileşimli dokümantasyon: <http://localhost:8000/docs>
 | Yörünge yayılımı | [satellite.js](https://github.com/shashwatak/satellite-js) | MIT |
 
 Göstergeler kaynakların yayımladığı son yıla aittir; bazı ülkelerde veri eksik ya da eski olabilir.
+
+## Lisans
+
+Kod [MIT](LICENSE) lisansıyla dağıtılır. Veri dosyaları kendi kaynaklarının lisanslarına tabidir (yukarıdaki tabloya bak).
