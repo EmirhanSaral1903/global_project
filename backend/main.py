@@ -1,6 +1,6 @@
 import json
+import re
 import time
-import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -17,8 +17,6 @@ COUNTRIES_FILE = DATA_DIR / "countries.json"
 EXTRA_FILE = DATA_DIR / "extra_info.json"
 TLE_CACHE = DATA_DIR / "tle_cache.json"
 TLE_MAX_AGE_S = 6 * 3600
-WIKI_CACHE = DATA_DIR / "wiki_cache.json"
-WIKI_MAX_AGE_S = 7 * 86400
 SERIES_FILE = DATA_DIR / "series.json"
 PLATES_FILE = DATA_DIR / "plates.geojson"
 PLATE_BOUNDARIES_FILE = DATA_DIR / "plate_boundaries.geojson"
@@ -60,12 +58,22 @@ app.add_middleware(
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 
+_json_cache: dict[Path, tuple[float, object]] = {}
+
+
 def load_json(path: Path, required: bool):
+    """Dosyayi bir kez parse edip bellekte tutar; dosya degisirse (mtime) yeniden okur."""
     if not path.exists():
         if required:
             raise HTTPException(503, f"{path.name} not found. Run seed_data.py first.")
         return {}
-    return json.loads(path.read_text(encoding="utf-8"))
+    mtime = path.stat().st_mtime
+    cached = _json_cache.get(path)
+    if cached and cached[0] == mtime:
+        return cached[1]
+    data = json.loads(path.read_text(encoding="utf-8"))
+    _json_cache[path] = (mtime, data)
+    return data
 
 
 @app.get("/api/boundaries")
@@ -142,9 +150,7 @@ def parse_tle_text(text: str, group: str) -> list[dict]:
     lines = [ln.rstrip() for ln in text.splitlines() if ln.strip()]
     sats = []
     i = 0
-    while i + 2 < len(lines) + 1:
-        if i + 2 >= len(lines):
-            break
+    while i + 2 < len(lines):
         name, l1, l2 = lines[i], lines[i + 1], lines[i + 2]
         if l1.startswith("1 ") and l2.startswith("2 "):
             sats.append(
@@ -200,7 +206,9 @@ def satellites() -> list[dict]:
                         merged = sats + [s for s in old_sats if s["name"] not in names]
                     except json.JSONDecodeError:
                         pass
-                TLE_CACHE.write_text(json.dumps(merged), encoding="utf-8")
+                tmp = TLE_CACHE.with_suffix(".tmp")
+                tmp.write_text(json.dumps(merged), encoding="utf-8")
+                tmp.replace(TLE_CACHE)
         except Exception as e:
             print(f"UYARI: TLE guncellemesi basarisiz: {e}")
     if not TLE_CACHE.exists():
@@ -293,8 +301,6 @@ def space_stats() -> dict:
 @app.get("/api/table")
 def country_table() -> list[dict]:
     """Ulke bazli sayisal tablo — veri penceresi ve disa aktarim icin."""
-    import re
-
     countries = load_json(COUNTRIES_FILE, required=True)
     series = load_json(SERIES_FILE, required=False)
     extra = load_json(EXTRA_FILE, required=False)
@@ -365,61 +371,6 @@ def metrics() -> dict:
             "military": latest(code, "military") or 0,
         }
     return out
-
-
-@app.get("/api/wiki/{iso_code}")
-def wiki_summary(iso_code: str) -> dict:
-    countries = load_json(COUNTRIES_FILE, required=True)
-    extra = load_json(EXTRA_FILE, required=False)
-    code = ISO_ALIASES.get(iso_code.strip().upper(), iso_code.strip().upper())
-    data = countries.get(code)
-    if data is None:
-        raise HTTPException(404, f"No data for ISO code '{code}'.")
-    title = extra.get(code, {}).get("overrides", {}).get("name_tr") or data["name"]
-
-    cache = {}
-    if WIKI_CACHE.exists():
-        try:
-            cache = json.loads(WIKI_CACHE.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            cache = {}
-    entry = cache.get(code)
-    if entry and time.time() - entry.get("ts", 0) < WIKI_MAX_AGE_S:
-        return {k: entry[k] for k in ("title", "extract", "url")}
-
-    api_url = (
-        "https://tr.wikipedia.org/api/rest_v1/page/summary/"
-        + urllib.parse.quote(title.replace(" ", "_"))
-    )
-    try:
-        req = urllib.request.Request(
-            api_url, headers={"User-Agent": "globe-app/1.0", "Accept": "application/json"}
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            j = json.loads(resp.read().decode("utf-8"))
-        extract = j.get("extract", "")
-        page_url = (
-            j.get("content_urls", {}).get("desktop", {}).get("page")
-            or f"https://tr.wikipedia.org/wiki/{urllib.parse.quote(title)}"
-        )
-        if not extract:
-            raise ValueError("empty extract")
-    except Exception:
-        if entry:
-            return {k: entry[k] for k in ("title", "extract", "url")}
-        raise HTTPException(404, "Wikipedia ozeti bulunamadi.")
-
-    cache[code] = {
-        "title": j.get("title", title),
-        "extract": extract,
-        "url": page_url,
-        "ts": time.time(),
-    }
-    try:
-        WIKI_CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
-    except OSError:
-        pass
-    return {k: cache[code][k] for k in ("title", "extract", "url")}
 
 
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

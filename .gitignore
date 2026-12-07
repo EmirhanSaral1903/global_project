@@ -179,3 +179,7 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# Runtime caches (sunucu calisirken yeniden uretilir)
+backend/data/tle_cache.json
+backend/data/*_cache.json
+backend/data/*.tmp
