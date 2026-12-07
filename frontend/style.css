@@ -1605,3 +1605,30 @@ body:has(#panel:not(.hidden)) .station-box {
 #data-tools-btn.hidden {
   display: none;
 }
+
+.chart-dot {
+  fill: var(--accent);
+}
+
+/* ---- Harita yil kaydiricisi ---- */
+.choro-time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.choro-time.hidden {
+  display: none;
+}
+
+.choro-time input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.choro-time .time-btn {
+  padding: 2px 7px;
+  font-size: 10px;
+}

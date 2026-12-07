@@ -277,6 +277,48 @@ def country_series(iso_code: str) -> dict:
     return data
 
 
+# Turetilmis seriler: (pay, payda) — yuzolcumu sabit kabul edilir
+DERIVED_SERIES = {
+    "density": ("population", "area_km2"),
+    "military_per_capita": ("military", "population"),
+}
+
+
+def _series_for(key: str, code: str, s: dict, countries: dict) -> list:
+    if key in DERIVED_SERIES:
+        num_key, den_key = DERIVED_SERIES[key]
+        num = s.get(num_key) or []
+        if den_key == "area_km2":
+            area = countries.get(code, {}).get("area_km2")
+            return [[y, v / area] for y, v in num if area] if area else []
+        den = dict(s.get(den_key) or [])
+        return [[y, v / den[y]] for y, v in num if den.get(y)]
+    return s.get(key) or []
+
+
+@app.get("/api/indicator-series/{key}")
+def indicator_series(key: str) -> dict:
+    """Bir gostergenin tum ulkelerdeki yillik serisi (harita yil kaydiricisi icin).
+
+    min_year/max_year: en kalabalik yilin en az %40'i kadar ulkenin verisi olan
+    ilk ve son yil — kenarlardaki seyrek yillar kaydiriciya alinmaz.
+    """
+    series = load_json(SERIES_FILE, required=False)
+    countries = load_json(COUNTRIES_FILE, required=True)
+    data, counts = {}, {}
+    for code, s in series.items():
+        rows = _series_for(key, code, s, countries)
+        if rows:
+            data[code] = rows
+            for y, _ in rows:
+                counts[y] = counts.get(y, 0) + 1
+    if not data:
+        raise HTTPException(404, f"'{key}' icin seri yok.")
+    peak = max(counts.values())
+    dense = sorted(y for y, n in counts.items() if n >= 0.4 * peak)
+    return {"key": key, "min_year": dense[0], "max_year": dense[-1], "data": data}
+
+
 @app.get("/api/gapminder")
 def gapminder() -> dict:
     """Balon grafigi icin tum ulkelerin kisi basi GSYH (PPP), yasam beklentisi

@@ -528,6 +528,63 @@ function rampColor(t) {
   return `rgba(${c[0]}, ${c[1]}, ${c[2]}, 0.85)`;
 }
 
+// Yillik serisi olan gostergeler (yuzolcumu ve uydu sayilari icin seri yok)
+const CHORO_SERIES_KEYS = new Set([
+  "population", "density", "gdp", "gdp_per_capita", "inflation", "unemployment",
+  "life_expectancy", "urbanization", "internet", "literacy", "co2_per_capita",
+  "military", "military_pct_gdp", "military_per_capita", "armed_forces",
+]);
+// Secilen yilda deger yoksa en fazla bu kadar yil onceki deger kullanilir
+// (okuryazarlik gibi seyrek olculen gostergeler icin); ipucunda gercek yil yazar.
+const CHORO_LOOKBACK_YEARS = 5;
+const CHORO_PLAY_MS = 700;
+
+let choroYear = null; // null: her ulkenin en son degeri
+let choroYears = null; // ulke -> degerin yili
+const choroSeriesCache = new Map(); // key -> Promise<{min_year,max_year,data,scale}>
+let choroPlayTimer = null;
+
+function seriesValueAt(rows, year) {
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const [y, v] = rows[i];
+    if (y <= year) return year - y <= CHORO_LOOKBACK_YEARS ? [v, y] : null;
+  }
+  return null;
+}
+
+// Renk araligi tum yillarin degerlerinden: yil degisince renkler karsilastirilabilir kalir
+function scaleFromValues(values, log) {
+  const vals = values.filter((v) => v != null && (!log || v > 0)).sort((a, b) => a - b);
+  if (!vals.length) return null;
+  return {
+    lo: vals[Math.floor(0.02 * (vals.length - 1))],
+    hi: vals[Math.ceil(0.98 * (vals.length - 1))],
+  };
+}
+
+function ensureIndicatorSeries(col) {
+  if (!choroSeriesCache.has(col.key)) {
+    const p = (async () => {
+      const res = await fetch(`${API_BASE}/indicator-series/${col.key}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const d = await res.json();
+      const all = [];
+      for (const rows of Object.values(d.data)) for (const [y, v] of rows) if (y >= d.min_year) all.push(v);
+      d.scale = scaleFromValues(all, col.scale === "log");
+      return d;
+    })();
+    p.catch(() => choroSeriesCache.delete(col.key)); // hata: sonra tekrar denensin
+    choroSeriesCache.set(col.key, p);
+  }
+  return choroSeriesCache.get(col.key);
+}
+
+function stopChoroPlay() {
+  if (choroPlayTimer) clearInterval(choroPlayTimer);
+  choroPlayTimer = null;
+  document.getElementById("choro-play").textContent = "▶";
+}
+
 function setupChoroplethSelect() {
   const sel = document.getElementById("choropleth-select");
   for (const c of mapColumns()) {
@@ -537,54 +594,130 @@ function setupChoroplethSelect() {
     sel.appendChild(opt);
   }
   sel.addEventListener("change", () => applyChoropleth(sel.value));
+
+  const slider = document.getElementById("choro-year");
+  slider.addEventListener("input", () => {
+    stopChoroPlay();
+    choroYear = Number(slider.value);
+    recolorChoropleth();
+  });
+  document.getElementById("choro-latest").addEventListener("click", () => {
+    stopChoroPlay();
+    choroYear = null;
+    recolorChoropleth();
+  });
+  document.getElementById("choro-play").addEventListener("click", async () => {
+    if (choroPlayTimer) return stopChoroPlay();
+    const d = await choroSeriesFor(choroplethMode);
+    if (!d) return;
+    if (choroYear == null || choroYear >= d.max_year) choroYear = d.min_year;
+    document.getElementById("choro-play").textContent = "❚❚";
+    recolorChoropleth();
+    choroPlayTimer = setInterval(() => {
+      if (choroYear >= d.max_year) return stopChoroPlay();
+      choroYear += 1;
+      recolorChoropleth();
+    }, CHORO_PLAY_MS);
+  });
+}
+
+async function choroSeriesFor(key) {
+  if (!CHORO_SERIES_KEYS.has(key)) return null;
+  const col = mapColumns().find((c) => c.key === key);
+  try {
+    return await ensureIndicatorSeries(col);
+  } catch {
+    return null;
+  }
 }
 
 async function applyChoropleth(key) {
+  stopChoroPlay();
   choroplethMode = key;
+  choroYear = null;
   const sel = document.getElementById("choropleth-select");
   if (sel.value !== key) sel.value = key;
+  const col = mapColumns().find((c) => c.key === key);
+  const timeBox = document.getElementById("choro-time");
+  if (!col) {
+    choroColors = choroValues = choroYears = null;
+    timeBox.classList.add("hidden");
+    document.getElementById("choropleth-legend").classList.add("hidden");
+    document.getElementById("layer-status").textContent = "";
+    globe.polygonCapColor(globe.polygonCapColor());
+    return;
+  }
+  document.getElementById("layer-status").textContent = "Yükleniyor…";
+  const [, series] = await Promise.all([ensureCountryTable(), choroSeriesFor(key)]);
+  if (choroplethMode !== key) return; // bu arada baska gosterge secildi
+  timeBox.classList.toggle("hidden", !series);
+  if (series) {
+    const slider = document.getElementById("choro-year");
+    slider.min = series.min_year;
+    slider.max = series.max_year;
+    slider.step = 1;
+  }
+  await recolorChoropleth();
+}
+
+async function recolorChoropleth() {
+  const key = choroplethMode;
+  const col = mapColumns().find((c) => c.key === key);
+  if (!col) return;
   const legend = document.getElementById("choropleth-legend");
   const status = document.getElementById("layer-status");
-  const col = mapColumns().find((c) => c.key === key);
-  if (!col) {
-    choroColors = choroValues = null;
-    legend.classList.add("hidden");
-    status.textContent = "";
-    globe.polygonCapColor(globe.polygonCapColor());
-    return;
-  }
-  await ensureCountryTable();
   const log = col.scale === "log";
-  const entries = (countryTable || [])
-    .map((r) => [r.code, r[key]])
-    .filter(([, v]) => v != null && (!log || v > 0));
+  const series = await choroSeriesFor(key);
+  if (choroplethMode !== key) return;
+
+  // Degerler: secilen yil (seriden) ya da her ulkenin en son degeri (tablodan)
+  const entries = [];
+  if (choroYear != null && series) {
+    for (const [code, rows] of Object.entries(series.data)) {
+      const hit = seriesValueAt(rows, choroYear);
+      if (hit && (!log || hit[0] > 0)) entries.push([code, hit[0], hit[1]]);
+    }
+  } else {
+    for (const r of countryTable || []) {
+      const v = r[key];
+      if (v != null && (!log || v > 0)) entries.push([r.code, v, r.years && r.years[key]]);
+    }
+  }
   if (entries.length === 0) {
-    choroColors = choroValues = null;
+    choroColors = choroValues = choroYears = null;
     legend.classList.add("hidden");
-    status.textContent = "Bu gösterge için veri yok.";
+    status.textContent = choroYear != null ? `${choroYear} için veri yok.` : "Bu gösterge için veri yok.";
     globe.polygonCapColor(globe.polygonCapColor());
     return;
   }
-  // Uc degerler rengi bozmasin: %2–%98 araligina kirp
-  const sorted = entries.map(([, v]) => v).sort((a, b) => a - b);
-  const lo = sorted[Math.floor(0.02 * (sorted.length - 1))];
-  const hi = sorted[Math.ceil(0.98 * (sorted.length - 1))];
+  const scale =
+    (series && series.scale) || scaleFromValues(entries.map((e) => e[1]), log);
   const f = log ? Math.log : (x) => x;
-  const fLo = f(lo);
-  const fHi = f(hi);
+  const fLo = f(scale.lo);
+  const fHi = f(scale.hi);
   choroColors = {};
   choroValues = {};
-  for (const [code, v] of entries) {
+  choroYears = {};
+  for (const [code, v, y] of entries) {
     const t = fHi > fLo ? Math.min(1, Math.max(0, (f(v) - fLo) / (fHi - fLo))) : 0.5;
     choroColors[code] = rampColor(t);
     choroValues[code] = v;
+    if (y) choroYears[code] = y;
   }
-  document.getElementById("legend-min").textContent = "≤ " + fmtColVal(col, lo);
-  document.getElementById("legend-max").textContent = "≥ " + fmtColVal(col, hi);
+  document.getElementById("legend-min").textContent = "≤ " + fmtColVal(col, scale.lo);
+  document.getElementById("legend-max").textContent = "≥ " + fmtColVal(col, scale.hi);
   document.getElementById("legend-note").textContent =
-    `${col.label} · ${log ? "logaritmik" : "doğrusal"} ölçek`;
+    `${col.label} · ${log ? "logaritmik" : "doğrusal"} ölçek` +
+    (series ? " · renk aralığı tüm yıllarda sabit" : "");
   legend.classList.remove("hidden");
-  status.textContent = `${entries.length} ülke boyandı`;
+
+  const slider = document.getElementById("choro-year");
+  if (series) slider.value = choroYear ?? series.max_year;
+  document.getElementById("choro-latest").classList.toggle("active", choroYear == null);
+  status.textContent =
+    choroYear != null
+      ? `${choroYear} · ${entries.length} ülke`
+      : `Son değerler · ${entries.length} ülke (yıl ülkeye göre değişir)`;
   globe.polygonCapColor(globe.polygonCapColor());
 }
 
@@ -593,12 +726,11 @@ function countryTooltip(d) {
   const col = mapColumns().find((c) => c.key === choroplethMode);
   if (!col || !choroValues) return `<span class="globe-tooltip">${name}</span>`;
   const code = polyIso(d);
-  const row = countryRowByCode(code);
-  const year = row && row.years && row.years[col.key];
   const v = choroValues[code];
+  const year = choroYears && choroYears[code];
   return (
     `<span class="globe-tooltip">${name}<br><b>${col.label}:</b> ` +
-    `${fmtColVal(col, v)}${year ? ` (${year})` : ""}</span>`
+    `${fmtColVal(col, v)}${v != null && year ? ` (${year})` : ""}</span>`
   );
 }
 
@@ -1767,12 +1899,16 @@ function renderCountry(c, series) {
     },
   });
 
+  // Her sekmede gosterilecek zaman serileri (sutun tanimlarindan bicimlenir)
+  const colByKey = (k) => DATA_COLUMNS.countries.find((cc) => cc.key === k);
+  const seriesChart = (key) => {
+    const col = colByKey(key);
+    return [col.label.replace(/\s*\([^)]*\)$/, ""), series && series[key], col];
+  };
   const sectionCharts = {
-    Ekonomi: [
-      ["GSYH", series && series.gdp, "money"],
-      ["Enflasyon", series && series.inflation, "percent"],
-    ],
-    Askeri: [["Askeri harcama", series && series.military, "money"]],
+    Toplum: ["life_expectancy", "urbanization", "internet", "literacy", "co2_per_capita"].map(seriesChart),
+    Ekonomi: ["gdp", "gdp_per_capita", "inflation", "unemployment"].map(seriesChart),
+    Askeri: ["military", "military_pct_gdp", "armed_forces"].map(seriesChart),
   };
   for (const [label, data] of [
     ["Toplum", c.society],
@@ -1905,30 +2041,38 @@ function renderRankings(el, row) {
   }
 }
 
+// unit: "count" | "money" | "percent" ya da bir DATA_COLUMNS sutun tanimi
 function chartBlock(title, series, unit) {
   if (!series || series.length < 2) return null;
+  const col = typeof unit === "string" ? { fmt: unit === "percent" ? "pct" : unit } : unit;
   const w = 300;
   const h = 56;
   const vals = series.map((p) => p[1]);
   const vMin = Math.min(...vals);
   const vMax = Math.max(...vals);
   const span = vMax - vMin || 1;
-  const pts = series
-    .map((p, i) => {
-      const x = (i / (series.length - 1)) * w;
-      const y = h - 3 - ((p[1] - vMin) / span) * (h - 6);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(" ");
+  const y0 = series[0][0];
+  const ySpan = series[series.length - 1][0] - y0 || 1;
+  // x yila gore: seyrek serilerde (or. okuryazarlik) zaman ekseni carpilmasin
+  const xy = series.map(([yr, v]) => [
+    ((yr - y0) / ySpan) * w,
+    h - 3 - ((v - vMin) / span) * (h - 6),
+  ]);
+  const pts = xy.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  // Seyrek serilerde olculen yillari nokta olarak da goster
+  const dots =
+    series.length <= 20
+      ? xy.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" class="chart-dot"/>`).join("")
+      : "";
   const first = series[0];
   const last = series[series.length - 1];
   const el = document.createElement("div");
   el.className = "chart";
   el.innerHTML =
     `<div class="chart-head"><span>${title} · ${first[0]}–${last[0]}</span>` +
-    `<span class="chart-latest">${fmtColVal({ fmt: unit === "percent" ? "pct" : unit }, last[1])}</span></div>` +
+    `<span class="chart-latest">${fmtColVal(col, last[1])}</span></div>` +
     `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">` +
-    `<polyline points="${pts}" class="chart-line"/></svg>`;
+    `<polyline points="${pts}" class="chart-line"/>${dots}</svg>`;
   return el;
 }
 

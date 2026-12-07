@@ -15,9 +15,10 @@ Backend **FastAPI**, frontend ise build adımı gerektirmeyen saf JavaScript + [
 
 ### 🗺️ Ülkeler
 - Ülkeye tıklayınca bayrak, başkent, nüfus, yüzölçümü, para birimi, diller, saat dilimi ve yerel saat
-- **Toplum / Ekonomi / Askeri / Uzay** sekmeleri ve 1985'ten bugüne zaman serisi grafikleri (nüfus, GSYH, enflasyon, askeri harcama)
+- **Toplum / Ekonomi / Askeri / Uzay** sekmeleri ve 1985'ten bugüne 13 göstergenin zaman serisi grafikleri (nüfus, GSYH, kişi başı GSYH, enflasyon, işsizlik, yaşam beklentisi, kentleşme, internet, okuryazarlık, CO₂, askeri harcama, askeri/GSYH, silahlı kuvvet personeli)
 - Komşu ülkeler arasında tek tıkla geçiş, Türkçe ülke adlarıyla arama
 - **Harita boyama:** 18 göstergeden herhangi biri (nüfus, GSYH, enflasyon, işsizlik, yaşam beklentisi, internet kullanımı, CO₂, askeri harcama, uydu sayısı…); üzerine gelince değer ve yılı
+- **Yıl kaydırıcısı ve oynatma:** 15 gösterge için haritayı 1985'ten bugüne yıl yıl gösterme; renk aralığı tüm yıllarda sabit, böylece değişim doğrudan görülür
 - **Sıralama sekmesi:** ülkenin her göstergede dünyadaki sırası, yüzdelik çubuğu ve bölge medyanıyla karşılaştırma
 
 ### 🛰️ Uydular
@@ -117,6 +118,7 @@ frontend/
 | `GET /api/countries` | Ülke listesi |
 | `GET /api/countries/{iso3}` | Ülke detayı |
 | `GET /api/series/{iso3}` | Zaman serileri |
+| `GET /api/indicator-series/{gösterge}` | Bir göstergenin tüm ülkelerdeki yıllık serisi (harita yıl kaydırıcısı) |
 | `GET /api/gapminder` | Tüm ülkeler için kişi başı GSYH (PPP), yaşam beklentisi ve nüfus serileri |
 | `GET /api/table` | Ülke tablosu: tüm sayısal göstergeler ve her birinin yılı |
 | `GET /api/satellites` | TLE listesi |

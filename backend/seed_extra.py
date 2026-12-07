@@ -45,6 +45,14 @@ SERIES_INDICATORS = {
     "FP.CPI.TOTL.ZG": "inflation",
     "MS.MIL.XPND.CD": "military",
     "SP.DYN.LE00.IN": "life_expectancy",
+    "NY.GDP.PCAP.CD": "gdp_per_capita",
+    "SL.UEM.TOTL.ZS": "unemployment",
+    "SP.URB.TOTL.IN.ZS": "urbanization",
+    "IT.NET.USER.ZS": "internet",
+    "SE.ADT.LITR.ZS": "literacy",
+    "EN.GHG.CO2.PC.CE.AR5": "co2_per_capita",
+    "MS.MIL.XPND.GD.ZS": "military_pct_gdp",
+    "MS.MIL.TOTL.P1": "armed_forces",
     # Satin alma gucu paritesine gore, sabit 2021 uluslararasi $: yillar ve
     # ulkeler arasi karsilastirilabilir (Gapminder grafigi icin). 1990'dan itibaren.
     "NY.GDP.PCAP.PP.KD": "gdp_pc_ppp",
